@@ -476,6 +476,16 @@ def verify_attempt(
     elif "paired_deltas_file_digest" in core:
         raise ValidationError("core references paired deltas but the payload is absent", path=str(attempt_dir))
 
+    required_types = set(request.get("required_artifact_types", ())) if request is not None else set()
+    if (
+        score_rows_path.is_file() or "score-row" in required_types
+    ) and "score_rows_file_digest" not in core:
+        raise ValidationError("core does not bind sealed score rows", path=str(attempt_dir))
+    if (
+        paired_deltas_path.is_file() or "paired-delta" in required_types
+    ) and "paired_deltas_file_digest" not in core:
+        raise ValidationError("core does not bind sealed paired deltas", path=str(attempt_dir))
+
     if core["run_manifest_digest"] != sha256_bytes(run_bytes):
         raise ValidationError("core does not reference this run manifest", path=str(attempt_dir))
     if core["configuration_id"] != run["configuration_id"]:

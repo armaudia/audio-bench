@@ -153,10 +153,27 @@ def test_sealed_attempt_binds_score_rows_and_paired_deltas(tmp_path):
     assert verified["core"]["score_rows_file_digest"]
     assert verified["core"]["paired_deltas_file_digest"]
 
-    rows = canonical.parse_jsonl((attempt / "score-rows.jsonl").read_bytes())
+    original_score_rows = (attempt / "score-rows.jsonl").read_bytes()
+    rows = canonical.parse_jsonl(original_score_rows)
     (attempt / "score-rows.jsonl").write_bytes(canonical.jsonl_bytes(rows[:1]))
     with pytest.raises(ValidationError, match="score rows"):
         ledger.verify_attempt(attempt, request=request, validator=Validator())
+    (attempt / "score-rows.jsonl").write_bytes(original_score_rows)
+
+    original_core = (attempt / "core.json").read_bytes()
+    for field, message in (
+        ("score_rows_file_digest", "core does not bind sealed score rows"),
+        ("paired_deltas_file_digest", "core does not bind sealed paired deltas"),
+    ):
+        core = canonical.require_canonical(original_core)
+        core.pop(field)
+        core["core_digest"] = canonical.content_id(
+            dict(core, core_digest="sha256:" + "0" * 64), "core_digest"
+        )
+        (attempt / "core.json").write_bytes(canonical.dumps(core))
+        with pytest.raises(ValidationError, match=message):
+            ledger.verify_attempt(attempt, request=request, validator=Validator())
+    (attempt / "core.json").write_bytes(original_core)
 
 
 def test_legacy_context_attempt_without_score_rows_stays_valid(tmp_path):
