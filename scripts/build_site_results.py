@@ -103,6 +103,8 @@ def result_from_voicebank_bundle(bundle: Path) -> dict[str, Any]:
         "enh.wiener-reference.v0": "Classical Wiener reference",
         "bench.control.voicebank-passthrough.v0": "Noisy control (bit-exact passthrough)",
     }[provider_id]
+    if not deltas and provider_id != "bench.control.voicebank-passthrough.v0":
+        raise ValueError("non-control VoiceBank bundles require sealed paired deltas")
     baseline_ids = {
         delta["baseline_configuration_id"] for delta in deltas.values()
     }
