@@ -123,6 +123,15 @@ def setup(tmp_path):
     return tmp_path, cache, records
 
 
+def test_catalog_lists_the_voicebank_candidates():
+    from audio_bench.registry import load_catalog
+
+    catalog = load_catalog(ROOT / "registry/catalog.json")
+    ids = {entry["id"] for entry in catalog["entries"]}
+    assert {"speex.ns.v0", "enh.wiener-reference.v0",
+            "bench.control.voicebank-passthrough.v0"} <= ids
+
+
 def test_prepare_is_deterministic_and_schema_valid(setup):
     tmp_path, cache, records = setup
     first = _prepare(tmp_path, cache, records)
@@ -305,9 +314,15 @@ def test_run_seals_control_and_candidate_with_paired_deltas(setup):
                 candidates=[(bad_label, candidate)],
                 output=tmp_path / f"bad-{abs(hash(bad_label))}",
             )
+    bad_baseline = tmp_path / "bad-baseline"
     with pytest.raises(ValidationError, match="baseline must be the sealed noisy control"):
         voicebank.export_per_case(
-            baseline=candidate, candidates=[("speex", candidate)], output=tmp_path / "bad-baseline"
+            baseline=candidate, candidates=[("speex", candidate)], output=bad_baseline
+        )
+    assert not bad_baseline.exists()
+    with pytest.raises(ValidationError, match="does not match provider"):
+        voicebank.export_per_case(
+            baseline=control, candidates=[("speex", control)], output=tmp_path / "bad-provider"
         )
     with pytest.raises(ValidationError, match="baseline must be the sealed VoiceBank noisy control"):
         voicebank.compare_bundles(
@@ -320,6 +335,25 @@ def test_run_seals_control_and_candidate_with_paired_deltas(setup):
     assert report["media_bytes"] == 0
     assert report["rows"] == 1
     assert (tmp_path / "report/data/rows.csv").is_file()
+
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "build_site_results", ROOT / "scripts/build_site_results.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    site_row = module.result_from_bundle(candidate)
+    assert site_row["task"] == "Noise cancellation"
+    assert site_row["case_count"] == 2
+    assert site_row["suite_id"] == "voicebank-demand-paired-v1"
+    assert any(metric.get("paired_delta") is not None for metric in site_row["metrics"])
+    deltas_path = attempt / "paired-deltas.jsonl"
+    sealed = canonical.parse_jsonl(deltas_path.read_bytes())
+    assert site_row["baseline"]["configuration_id"] == sealed[0]["baseline_configuration_id"]
+    assert site_row["baseline"]["configuration_id"] != site_row["evidence"]["configuration_id"]
+    control_row = module.result_from_bundle(control)
+    assert control_row["baseline"]["configuration_id"] == control_row["evidence"]["configuration_id"]
 
 
 def test_comparison_identity_helper_rejects_mixed_cohorts_and_revisions():

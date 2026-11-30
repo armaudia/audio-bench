@@ -61,11 +61,14 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def _display(path: Path) -> str:
-    """Keep local run records portable when the output is under the current directory."""
-    try:
-        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
-    except ValueError:
-        return str(path)
+    """Keep local run records portable relative to the repository, then the cwd."""
+    resolved = path.resolve()
+    for base in (ROOT.resolve(), Path.cwd().resolve()):
+        try:
+            return resolved.relative_to(base).as_posix()
+        except ValueError:
+            continue
+    return str(path)
 
 
 def _run(name: str, **kwargs) -> dict:
@@ -140,8 +143,8 @@ def main(argv: list[str] | None = None) -> int:
         candidates=[("speex", bundles / "speex"), ("wiener", bundles / "wiener")],
         output=work / "per-case",
     )
-    for record in (control, speex, wiener):
-        record["bundle"] = _display(Path(record["bundle"]))
+    for candidate_record in (control, speex, wiener):
+        candidate_record["bundle"] = _display(Path(candidate_record["bundle"]))
     per_case["output"] = _display(Path(per_case["output"]))
     summary = {
         "schema_id": "audio-bench/voicebank-run/0.1",

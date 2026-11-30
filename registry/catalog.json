@@ -1,172 +1,242 @@
 {
-  "schema_id": "audio-bench/catalog/0.1",
   "entries": [
     {
-      "id": "raw.control.v0",
-      "type": "implementation",
-      "display_name": "Raw input control",
-      "upstream_url": null,
-      "upstream_revision": null,
+      "acquisition_instructions": "No provider package exists in audio-bench. Raw control is a future driver path; it has not been run through the SDK.",
+      "attempt_refs": [],
       "attribution": [
         "audio-bench synthetic/control protocol"
       ],
-      "license": "Apache-2.0",
-      "rights_refs": [],
-      "maintenance_owner": "Armaudia maintainer (@hovhannest)",
-      "maintenance_status": "unknown",
-      "source_availability": "control_only",
-      "vendor_endorsement": "not_applicable",
+      "blocked_reason": "Raw input control is not exposed as an executable SDK provider in the smoke workflow.",
       "contract_versions": [
         "audio-bench/0.1"
       ],
+      "dependencies": [],
+      "descriptor_digest": null,
+      "display_name": "Raw input control",
+      "id": "raw.control.v0",
+      "license": "Apache-2.0",
+      "maintenance_owner": "Armaudia maintainer (@hovhannest)",
+      "maintenance_status": "unknown",
+      "model_id": null,
       "platforms": [
         "synthetic-only"
       ],
+      "rights_refs": [],
+      "source_availability": "control_only",
+      "status": "blocked",
       "tasks": [
         "noise_suppression.synthetic.v1"
       ],
-      "descriptor_digest": null,
-      "acquisition_instructions": "No provider package exists in audio-bench. Raw control is a future driver path; it has not been run through the SDK.",
-      "attempt_refs": [],
-      "status": "blocked",
-      "blocked_reason": "Raw input control is not exposed as an executable SDK provider in the smoke workflow.",
-      "model_id": null,
-      "dependencies": []
+      "type": "implementation",
+      "upstream_revision": null,
+      "upstream_url": null,
+      "vendor_endorsement": "not_applicable"
     },
     {
-      "id": "speex.ns.v0",
-      "type": "provider",
-      "display_name": "Speex noise suppression v0",
-      "upstream_url": "https://github.com/armaudia/audio-sdk",
-      "upstream_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+      "acquisition_instructions": "Build the exact SDK source pin in deps/sdk-source.json using scripts/prepare_sdk.py. Available for local synthetic functional evaluation; target qualification is not assessed.",
+      "attempt_refs": [],
       "attribution": [],
+      "blocked_reason": null,
+      "contract_versions": [
+        "audio-sdk/0.1"
+      ],
+      "dependencies": [],
+      "descriptor_digest": "sha256:8dcfbd3ca87ae85f0c1d6390ede34b62b5a44461bef65d52c7bf0cf5c303b733",
+      "display_name": "Speex noise suppression v0",
+      "id": "speex.ns.v0",
       "license": "MPL-2.0 AND BSD-3-Clause",
+      "maintenance_owner": "Armaudia maintainer (@hovhannest)",
+      "maintenance_status": "active",
+      "model_id": null,
+      "platforms": [
+        "macOS arm64"
+      ],
       "rights_refs": [
         "audio-sdk/LICENSE",
         "audio-sdk/notices/NOTICE"
       ],
-      "maintenance_owner": "Armaudia maintainer (@hovhannest)",
-      "maintenance_status": "active",
       "source_availability": "public",
-      "vendor_endorsement": "not_evidenced",
-      "contract_versions": [
-        "audio-sdk/0.1"
-      ],
-      "platforms": [
-        "macOS arm64"
-      ],
+      "status": "available",
       "tasks": [
         "noise_suppression"
       ],
-      "descriptor_digest": "sha256:8dcfbd3ca87ae85f0c1d6390ede34b62b5a44461bef65d52c7bf0cf5c303b733",
-      "acquisition_instructions": "Build the exact SDK source pin in deps/sdk-source.json using scripts/prepare_sdk.py. Available for local synthetic functional evaluation; target qualification is not assessed.",
-      "attempt_refs": [],
-      "status": "available",
-      "blocked_reason": null,
-      "model_id": null,
-      "dependencies": []
+      "type": "provider",
+      "upstream_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+      "upstream_url": "https://github.com/armaudia/audio-sdk",
+      "vendor_endorsement": "not_evidenced"
     },
     {
-      "id": "dsp.highpass80.v0",
-      "type": "provider",
-      "display_name": "80 Hz high-pass switching example",
-      "upstream_url": "https://github.com/armaudia/audio-sdk",
-      "upstream_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+      "acquisition_instructions": "Build the exact SDK source pin in deps/sdk-source.json using scripts/prepare_sdk.py. Available for local synthetic functional evaluation; target qualification is not assessed.",
+      "attempt_refs": [],
       "attribution": [
         "Tsakanyan Hovhannes; first-party implementation"
       ],
+      "blocked_reason": null,
+      "contract_versions": [
+        "audio-sdk/0.1"
+      ],
+      "dependencies": [],
+      "descriptor_digest": "sha256:d664ddc7977b5ff193e184b12dca48f3923675e8a7f0d4feb79781b0ca7c77e3",
+      "display_name": "80 Hz high-pass switching example",
+      "id": "dsp.highpass80.v0",
       "license": "MPL-2.0",
+      "maintenance_owner": "Armaudia maintainer (@hovhannest)",
+      "maintenance_status": "active",
+      "model_id": null,
+      "platforms": [
+        "macOS arm64"
+      ],
       "rights_refs": [
         "audio-sdk/LICENSE",
         "audio-sdk/notices/NOTICE"
       ],
-      "maintenance_owner": "Armaudia maintainer (@hovhannest)",
-      "maintenance_status": "active",
       "source_availability": "public",
-      "vendor_endorsement": "not_applicable",
-      "contract_versions": [
-        "audio-sdk/0.1"
-      ],
-      "platforms": [
-        "macOS arm64"
-      ],
+      "status": "available",
       "tasks": [
         "noise_suppression"
       ],
-      "descriptor_digest": "sha256:d664ddc7977b5ff193e184b12dca48f3923675e8a7f0d4feb79781b0ca7c77e3",
-      "acquisition_instructions": "Build the exact SDK source pin in deps/sdk-source.json using scripts/prepare_sdk.py. Available for local synthetic functional evaluation; target qualification is not assessed.",
-      "attempt_refs": [],
-      "status": "available",
-      "blocked_reason": null,
-      "model_id": null,
-      "dependencies": []
+      "type": "provider",
+      "upstream_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+      "upstream_url": "https://github.com/armaudia/audio-sdk",
+      "vendor_endorsement": "not_applicable"
     },
     {
-      "id": "basic.v1.legacy-chain",
-      "type": "pipeline",
-      "display_name": "Legacy basic.v1 composed chain",
-      "upstream_url": null,
-      "upstream_revision": null,
+      "acquisition_instructions": "No legacy chain package has been migrated or executed by audio-bench.",
+      "attempt_refs": [],
       "attribution": [],
-      "license": null,
-      "rights_refs": [
-        "rights_unknown"
-      ],
-      "maintenance_owner": "Armaudia maintainer (@hovhannest)",
-      "maintenance_status": "unknown",
-      "source_availability": "unavailable",
-      "vendor_endorsement": "not_applicable",
+      "blocked_reason": "The legacy composed chain has not been migrated to the current SDK contract.",
       "contract_versions": [
         "legacy-application-abi-1.1"
       ],
-      "platforms": [],
-      "tasks": [
-        "noise_suppression"
-      ],
-      "descriptor_digest": null,
-      "acquisition_instructions": "No legacy chain package has been migrated or executed by audio-bench.",
-      "attempt_refs": [],
-      "status": "blocked",
-      "blocked_reason": "The legacy composed chain has not been migrated to the current SDK contract.",
-      "model_id": null,
       "dependencies": [
         "speex.ns.v0",
         "dsp.highpass80.v0"
-      ]
-    },
-    {
-      "id": "reference.sequential.v0",
-      "type": "engine",
-      "display_name": "Reference sequential v0",
-      "upstream_url": "https://github.com/armaudia/audio-sdk",
-      "upstream_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-      "attribution": [
-        "audio-sdk contract revision 0.1"
       ],
-      "license": "MPL-2.0",
-      "rights_refs": [
-        "audio-sdk/LICENSE"
-      ],
+      "descriptor_digest": null,
+      "display_name": "Legacy basic.v1 composed chain",
+      "id": "basic.v1.legacy-chain",
+      "license": null,
       "maintenance_owner": "Armaudia maintainer (@hovhannest)",
-      "maintenance_status": "active",
-      "source_availability": "public",
-      "vendor_endorsement": "not_applicable",
-      "contract_versions": [
-        "audio-sdk/0.1"
+      "maintenance_status": "unknown",
+      "model_id": null,
+      "platforms": [],
+      "rights_refs": [
+        "rights_unknown"
       ],
-      "platforms": [
-        "macOS arm64"
-      ],
+      "source_availability": "unavailable",
+      "status": "blocked",
       "tasks": [
         "noise_suppression"
       ],
-      "descriptor_digest": null,
+      "type": "pipeline",
+      "upstream_revision": null,
+      "upstream_url": null,
+      "vendor_endorsement": "not_applicable"
+    },
+    {
       "acquisition_instructions": "Included in the source-pinned installed SDK. This is a fixed one-provider runtime, not a separate engine plugin ABI.",
       "attempt_refs": [],
-      "status": "available",
+      "attribution": [
+        "audio-sdk contract revision 0.1"
+      ],
       "blocked_reason": null,
+      "contract_versions": [
+        "audio-sdk/0.1"
+      ],
+      "dependencies": [],
+      "descriptor_digest": null,
+      "display_name": "Reference sequential v0",
+      "id": "reference.sequential.v0",
+      "license": "MPL-2.0",
+      "maintenance_owner": "Armaudia maintainer (@hovhannest)",
+      "maintenance_status": "active",
       "model_id": null,
-      "dependencies": []
+      "platforms": [
+        "macOS arm64"
+      ],
+      "rights_refs": [
+        "audio-sdk/LICENSE"
+      ],
+      "source_availability": "public",
+      "status": "available",
+      "tasks": [
+        "noise_suppression"
+      ],
+      "type": "engine",
+      "upstream_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+      "upstream_url": "https://github.com/armaudia/audio-sdk",
+      "vendor_endorsement": "not_applicable"
+    },
+    {
+      "acquisition_instructions": "Build native/candidates/audio_bench_wiener_provider against the pinned SDK package; the DSP is compiled verbatim from the installed evidence source.",
+      "attempt_refs": [],
+      "attribution": [
+        "audio-sdk classical Wiener task evidence; bench wrapper only"
+      ],
+      "blocked_reason": null,
+      "contract_versions": [
+        "audio-sdk/0.1"
+      ],
+      "dependencies": [],
+      "descriptor_digest": "sha256:ea9decce1e752ad3e80ab7f699ecedb8bf8925ec68d8d6bedd0f7bd22b5a6f6d",
+      "display_name": "Classical Wiener reference (pinned SDK evidence DSP)",
+      "id": "enh.wiener-reference.v0",
+      "license": "Apache-2.0",
+      "maintenance_owner": "Armaudia maintainer (@hovhannest)",
+      "maintenance_status": "unknown",
+      "model_id": null,
+      "platforms": [
+        "macOS arm64",
+        "linux x86_64"
+      ],
+      "rights_refs": [
+        "audio-sdk/LICENSE"
+      ],
+      "source_availability": "public",
+      "status": "available",
+      "tasks": [
+        "noise_suppression"
+      ],
+      "type": "provider",
+      "upstream_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+      "upstream_url": "https://github.com/armaudia/audio-sdk",
+      "vendor_endorsement": "not_applicable"
+    },
+    {
+      "acquisition_instructions": "Build native/candidates/audio_bench_control_provider against the pinned SDK package; used only as the P1 noisy control.",
+      "attempt_refs": [],
+      "attribution": [
+        "audio-bench first-party control"
+      ],
+      "blocked_reason": null,
+      "contract_versions": [
+        "audio-sdk/0.1"
+      ],
+      "dependencies": [],
+      "descriptor_digest": "sha256:8a65e8980a3fe94e87e1dd60fc6d4aaaffd3da68706d4ef4cf0b0cacd79b0e32",
+      "display_name": "VoiceBank noisy control (bit-exact passthrough)",
+      "id": "bench.control.voicebank-passthrough.v0",
+      "license": "Apache-2.0",
+      "maintenance_owner": "Armaudia maintainer (@hovhannest)",
+      "maintenance_status": "unknown",
+      "model_id": null,
+      "platforms": [
+        "macOS arm64",
+        "linux x86_64"
+      ],
+      "rights_refs": [
+        "native/candidates/control/control_provider.c"
+      ],
+      "source_availability": "control_only",
+      "status": "available",
+      "tasks": [
+        "noise_suppression"
+      ],
+      "type": "implementation",
+      "upstream_revision": null,
+      "upstream_url": null,
+      "vendor_endorsement": "not_applicable"
     }
-  ]
+  ],
+  "schema_id": "audio-bench/catalog/0.1"
 }
