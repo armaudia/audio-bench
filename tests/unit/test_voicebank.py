@@ -354,6 +354,18 @@ def test_run_seals_control_and_candidate_with_paired_deltas(setup):
     assert site_row["baseline"]["configuration_id"] != site_row["evidence"]["configuration_id"]
     control_row = module.result_from_bundle(control)
     assert control_row["baseline"]["configuration_id"] == control_row["evidence"]["configuration_id"]
+    unpaired = tmp_path / "unpaired"
+    voicebank.run_candidate(
+        unpaired,
+        dataset_dir=prepared,
+        native_build=NATIVE_BUILD,
+        sdk_prefix=SDK_PREFIX,
+        provider_id="speex.ns.v0",
+        label="unpaired",
+        repository=ROOT,
+    )
+    with pytest.raises(ValueError, match="require sealed paired deltas"):
+        module.result_from_bundle(unpaired)
 
 
 def test_comparison_identity_helper_rejects_mixed_cohorts_and_revisions():
