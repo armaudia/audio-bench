@@ -183,7 +183,8 @@ def test_validate_bundle_rejects_descriptor_config_digest_mismatch(tmp_path):
 
 def test_validate_bundle_rejects_stale_provider_descriptor(tmp_path):
     bundle = _fake_bundle(tmp_path)
-    # Descriptor differs from config descriptor_digest and is not a known legacy hash.
+    # make descriptor stale by changing bytes but keep provider_digest reference?
+    # Simulate stale: descriptor file differs from config descriptor_digest and not known legacy.
     stale = json.loads((bundle / "provider-descriptor.json").read_bytes())
     stale["implementation_version"] = "9.9.9"
     (bundle / "provider-descriptor.json").write_bytes(canonical.dumps(stale))

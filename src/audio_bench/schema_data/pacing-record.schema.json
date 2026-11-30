@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.audio-bench.invalid/pacing-record/0.1",
+  "title": "Per-frame pacing evidence emitted by the native collector",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "frame", "scheduled_submit_ns", "send_begin_ns", "submitted_ns", "completed_ns",
+    "in_flight_at_send", "submission_lateness_ns", "completion_lateness_ns", "send_backpressure_ns"
+  ],
+  "properties": {
+    "frame": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/safe_uint" },
+    "scheduled_submit_ns": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/int64_string" },
+    "send_begin_ns": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/int64_string" },
+    "submitted_ns": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/int64_string" },
+    "completed_ns": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/int64_string" },
+    "in_flight_at_send": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/safe_uint" },
+    "submission_lateness_ns": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "completion_lateness_ns": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "send_backpressure_ns": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "case_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+    "stream_index": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "execution_context_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "workload_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" }
+  }
+}

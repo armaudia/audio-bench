@@ -16,6 +16,7 @@ from .report import build_report
 from .registry import load_catalog
 from .schemas import Validator, schema_index
 from .smoke import run_sdk_smoke
+from .workloads import all_shape_ids
 
 
 def _locked_sdk_prefix() -> Path | None:
@@ -67,6 +68,10 @@ def parser() -> argparse.ArgumentParser:
         default=_locked_sdk_prefix(),
     )
     smoke.add_argument("--provider", choices=("speex.ns.v0", "dsp.highpass80.v0"), default="dsp.highpass80.v0")
+    smoke.add_argument("--workload-shape", choices=all_shape_ids(), default="builtin.sequential.v1")
+    smoke.add_argument("--control-id")
+    smoke.add_argument("--ablation-id")
+    smoke.add_argument("--parent-configuration-id")
 
     return root
 
@@ -123,6 +128,10 @@ def main(argv: list[str] | None = None) -> int:
                 native_build=args.native_build,
                 sdk_prefix=args.sdk_prefix,
                 provider_id=args.provider,
+                workload_shape_id=args.workload_shape,
+                control_id=args.control_id,
+                ablation_id=args.ablation_id,
+                parent_configuration_id=args.parent_configuration_id,
             )
             print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
             return 0

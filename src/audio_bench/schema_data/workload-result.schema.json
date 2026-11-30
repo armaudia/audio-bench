@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.audio-bench.invalid/workload-result/0.1",
+  "title": "Versioned workload execution result (local evidence, not qualification)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "workload_shape_id",
+    "execution_context_id",
+    "execution_context_digest",
+    "protocol_id",
+    "required_artifacts",
+    "execution_status",
+    "claim_boundary"
+  ],
+  "properties": {
+    "schema_id": { "const": "audio-bench/workload-result/0.1" },
+    "workload_shape_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+    "execution_context_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "execution_context_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "protocol_id": { "enum": ["native-ipc/1", "audioml-adapter/1"] },
+    "required_artifacts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["observation", "output", "inventory", "summary", "collector-summary", "pacing"]
+      }
+    },
+    "execution_status": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/execution_status" },
+    "reason": {
+      "oneOf": [
+        { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/reason" },
+        { "type": "null" }
+      ]
+    },
+    "claim_boundary": { "const": "local execution evidence; not qualification" },
+    "configuration_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "provider_digest": {
+      "oneOf": [
+        { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+        { "type": "null" }
+      ]
+    },
+    "collector_summary_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "pacing_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "observation_count": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "output_count": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "mode": { "enum": ["sequential", "paced"] },
+    "pacing_profile_id": {
+      "oneOf": [
+        { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+        { "type": "null" }
+      ]
+    }
+  }
+}

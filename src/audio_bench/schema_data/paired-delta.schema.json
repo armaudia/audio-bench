@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.audio-bench.invalid/paired-delta/0.1",
+  "title": "Bounded paired mean delta from frozen within-speaker bootstrap",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id", "identity_algorithm", "paired_delta_id", "candidate_configuration_id",
+    "baseline_configuration_id", "comparison_cohort_id", "metric_id", "metric_revision",
+    "estimand", "delta", "confidence_interval", "seed", "draws", "quantile_rule",
+    "inference_scope", "finite_pair_count", "excluded", "complete", "label"
+  ],
+  "properties": {
+    "schema_id": { "const": "audio-bench/paired-delta/0.1" },
+    "identity_algorithm": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/identity_algorithm" },
+    "paired_delta_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "candidate_configuration_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "baseline_configuration_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "comparison_cohort_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "metric_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+    "metric_revision": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+    "estimand": { "const": "paired_mean_delta_within_speaker_bootstrap" },
+    "delta": { "type": ["number", "null"], "minimum": -1e12, "maximum": 1e12 },
+    "confidence_interval": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["low", "high"],
+          "properties": {
+            "low": { "type": "number", "minimum": -1e12, "maximum": 1e12 },
+            "high": { "type": "number", "minimum": -1e12, "maximum": 1e12 }
+          }
+        }
+      ]
+    },
+    "seed": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/safe_integer" },
+    "draws": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/safe_integer" },
+    "quantile_rule": { "const": "linear_2.5_97.5" },
+    "inference_scope": { "const": "conditional_on_observed_speakers" },
+    "finite_pair_count": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "excluded": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["missing", "failed", "blocked", "invalid", "undefined", "unpaired"],
+      "properties": {
+        "missing": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+        "failed": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+        "blocked": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+        "invalid": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+        "undefined": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+        "unpaired": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" }
+      }
+    },
+    "complete": { "type": "boolean" },
+    "label": {
+      "enum": [
+        "full cohort paired comparison",
+        "partial diagnostic comparison",
+        "insufficient paired evidence"
+      ]
+    }
+  }
+}
