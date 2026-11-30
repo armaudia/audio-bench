@@ -2,7 +2,7 @@
   "schema_id": "audio-bench/runner-calibration/0.1",
   "description": "Latency anchors used only to estimate submitter-run latency on the audio-bench runner. These are not public leaderboard entries or quality scores.",
   "source_result_store_revision": "46ffd62be236ac9175b895e501de75d4a3d5b021",
-  "source_sdk_revision": "84a102112ce83fb519303a832be15ad88e452d74",
+  "source_sdk_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
   "runner_fingerprint": "GitHub Actions ubuntu-24.04",
   "calibrations": [
     {

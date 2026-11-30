@@ -38,7 +38,7 @@
       "type": "provider",
       "display_name": "Speex noise suppression v0",
       "upstream_url": "https://github.com/armaudia/audio-sdk",
-      "upstream_revision": "84a102112ce83fb519303a832be15ad88e452d74",
+      "upstream_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
       "attribution": [],
       "license": "MPL-2.0 AND BSD-3-Clause",
       "rights_refs": [
@@ -71,7 +71,7 @@
       "type": "provider",
       "display_name": "80 Hz high-pass switching example",
       "upstream_url": "https://github.com/armaudia/audio-sdk",
-      "upstream_revision": "84a102112ce83fb519303a832be15ad88e452d74",
+      "upstream_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
       "attribution": [
         "Tsakanyan Hovhannes; first-party implementation"
       ],
@@ -139,7 +139,7 @@
       "type": "engine",
       "display_name": "Reference sequential v0",
       "upstream_url": "https://github.com/armaudia/audio-sdk",
-      "upstream_revision": "84a102112ce83fb519303a832be15ad88e452d74",
+      "upstream_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
       "attribution": [
         "audio-sdk contract revision 0.1"
       ],

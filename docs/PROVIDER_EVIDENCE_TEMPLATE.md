@@ -45,8 +45,9 @@ models, runners, redistribution, playback, or qualification claims.
 
 ## Worked example: extracted package, synthetic only
 
-Bench revision `e623e14a4e85a6be7f6061aa50a30bb8824af132`; SDK source
-`84a102112ce83fb519303a832be15ad88e452d74` from
+Bench baseline `42afffc88bfcd5afb857dc8789e01eb625a62e13` with B0 provenance
+changes identified by the immutable wheel and SDK artifact digests below;
+SDK source `cdd14373dbbd56072094f7b193345b667eff332a` from
 [`deps/sdk-source.json`](../deps/sdk-source.json). Local Darwin arm64,
 CPython 3.12.16, sequential (no workload condition). The
 [synthetic fixture grants](../LICENSES/LicenseRef-Synthetic-Fixtures.txt) cover
@@ -69,49 +70,46 @@ pairs (six synthetic speakers, four pairs each) use mono 16 kHz and the same
 
 Both providers completed functional smoke: 168/168 finite observations per
 provider (24 cases × seven metrics), one row per offline report and zero media
-bytes. The validator accepted both bundles despite the descriptor mismatch
-below. Label: **synthetic local functional evidence; not qualification**.
-Execution `passed`, review `pending`, reproduction `not_reproduced`, qualification
-`not_assessed`. The digests identify the recorded local artifacts, not
-byte-for-byte promises about reruns:
+bytes. The validator accepted both bundles with the driver-registered
+descriptor sealed as authoritative. Label: **synthetic local functional
+evidence; not qualification**. Execution `passed`, review `pending`,
+reproduction `reproduced` from the extracted package with no source checkout,
+qualification `not_assessed`. The digests identify the recorded local artifacts,
+not byte-for-byte promises about reruns:
 
 | Local artifact | Digest |
 | --- | --- |
-| `audio-bench-0.1.0-darwin-arm64.zip` | `sha256:51f5462af5ff69bf252455965b61f679e54af1110fd1cd400720de0de3509f0b` |
-| `audio_bench-0.1.0-py3-none-any.whl` | `sha256:5eae44fbe5da1f8f26543f144c45b43305dd27330708684646f004c3bd4716b0` |
-| `sdk/audio-sdk-0.1.0.tar.gz` | `sha256:9265196547dba1d74f6c05d00d87d23d36b0a86b38f1ad9feabc4945fe0ff372` |
-| `dsp.highpass80.v0` sealed core | `sha256:37b50f3fbe0e20470a35466815f48d610b2841870abf1a4db1d3e3b3f1a79f80` |
-| `speex.ns.v0` sealed core | `sha256:1d1c19186cf1828eee48d02ba30985eb6f15c38079b59deb7c18ee35e80bbda7` |
+| `audio-bench-0.1.0-darwin-arm64.zip` | `sha256:329642b4bb23785ea2a796f451c9f311b09de3d8ef2cafb8200366bc2f47ab5c` |
+| `audio_bench-0.1.0-py3-none-any.whl` | `sha256:9a23c38c10890ab62abdeb1b861b516ee5fdea44adca1f7034954efd865b233e` |
+| `sdk/audio-sdk-0.1.0.tar.gz` | `sha256:6786a1f91253637bbfa085ec05d9f6fd2f8e1e0913aa40c20f3a3813d4b7fe83` |
+| `dsp.highpass80.v0` sealed core | `sha256:1b4de7be21f86cc8c04b69bd61169eacca70b68a2574966c1365c53b5f7a8b71` |
+| `speex.ns.v0` sealed core | `sha256:42a91fd330acaacf2dd035b5d8107daf70d416e13151e5e2c11d4c64cb638c25` |
 
-### Descriptor provenance discrepancy
+### Descriptor provenance
 
-For both built-ins, `smoke` seals the wheel's stale
-`runtime_data/schemas/sdk/providers/` descriptor as `provider-descriptor.json`
-and records its hash as `provider_digest` in the request matrix and `run.json`.
-The extracted driver's `--descriptor` instead matches the pinned SDK's
-`share/audio-sdk/schemas/providers/` copy and the wheel's `schema_data/sdk/providers/`
-copy byte for byte after removing the driver's trailing LF. The SDK
-`descriptor_digest` inside `--effective-config` matches the **driver** digest,
-not the sealed one. The hash of the entire effective config is a separate
-identity (`configuration_id` and collector `sdk_config_digest`).
+`smoke` now reads the driver's `--descriptor`, removes the single LF frame
+delimiter, and checks that record against every available pinned copy (SDK
+prefix, packaged schema data, and an explicit candidate descriptor), plus the
+`descriptor_digest` inside `--effective-config`. Those authoritative bytes are sealed as
+`provider-descriptor.json`; their hash is `provider_digest` in the request
+matrix and `run.json`. Unknown mismatches fail. Only the two previously
+recorded pre-B0 mismatches remain readable as historical-bundle warnings.
+The hash of the entire effective config is a separate identity
+(`configuration_id` and collector `sdk_config_digest`).
 
 | Compared value (SHA-256) | `dsp.highpass80.v0` | `speex.ns.v0` |
 | --- | --- | --- |
-| Wheel runtime descriptor / sealed `provider_digest` | `6fcf3621a8d31ba6fe1eaed191ca4dcf71987718dd135b773925092dbac1219f` | `e8f9fdb91181f5ba68477028ffc55dfb0c5c06d2876bc8668a48c57f62297888` |
-| Driver / pinned SDK / wheel schema descriptor / effective-config `descriptor_digest` | `d664ddc7977b5ff193e184b12dca48f3923675e8a7f0d4feb79781b0ca7c77e3` | `8dcfbd3ca87ae85f0c1d6390ede34b62b5a44461bef65d52c7bf0cf5c303b733` |
+| Sealed `provider_digest` / driver / pinned SDK / packaged schema / effective-config `descriptor_digest` | `d664ddc7977b5ff193e184b12dca48f3923675e8a7f0d4feb79781b0ca7c77e3` | `8dcfbd3ca87ae85f0c1d6390ede34b62b5a44461bef65d52c7bf0cf5c303b733` |
+| Legacy pre-B0 sealed `provider_digest` (historical bundles only) | `6fcf3621a8d31ba6fe1eaed191ca4dcf71987718dd135b773925092dbac1219f` | `e8f9fdb91181f5ba68477028ffc55dfb0c5c06d2876bc8668a48c57f62297888` |
 | Entire effective config | `44c6304e693a8b1a46306e730757de7bc509de4fdb03f4e36282de2cf7d3c8d3` | `de37eff9dc87bd971925cc17f7d0c02366c83947859fa048499368e5838bda29` |
-| `source_digest` inside the sealed descriptor | `4942fa9083c0d42da76798a177fbaa1cf36d9fda995b7a4906e33b4105a9f337` | `b8e058907560dd08bcabd96a01d7a022869dbfb1093668ca9b487f1a2743277c` |
-| `source_digest` inside the SDK descriptor | `9da5ab40e8795dd32b4228674e7d851e054cfbe798034e76944a96e8cbf2538f` | `4f324b89c5dfa81001fe55759e09b939eb964ef3b7dd74f9e89caa4630ae647b` |
+| `source_digest` inside the sealed descriptor | `9da5ab40e8795dd32b4228674e7d851e054cfbe798034e76944a96e8cbf2538f` | `4f324b89c5dfa81001fe55759e09b939eb964ef3b7dd74f9e89caa4630ae647b` |
 
-High-pass's sealed descriptor says `MIT (existing first-party source; release
-license decision pending)` with notice `licenses/first-party-MIT.txt`; the
-pinned SDK descriptor says `MPL-2.0` with notice `licenses/MPL-2.0.txt`.
-Speex says `BSD-3-Clause` in both. The stale high-pass metadata is not evidence
-of the runtime's license. `validate` checks the bundle's internal records and
-hashes, but does not reconcile the sealed `provider_digest` with the SDK
-descriptor or the effective config's `descriptor_digest`. These runs establish
-functional smoke only, not provider provenance or qualification. Any packaging
-or validation fix requires a separate maintainer-approved task.
+The sealed high-pass descriptor now says `MPL-2.0` with notice
+`licenses/MPL-2.0.txt`; Speex says `BSD-3-Clause` with notice
+`licenses/third-party/speexdsp-COPYING.txt`. `validate` reconciles the sealed
+`provider_digest` with the SDK descriptor and the effective config's
+`descriptor_digest`. These runs establish functional smoke only, not provider
+provenance or qualification.
 
 ### Paired diagnostic
 

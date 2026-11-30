@@ -268,12 +268,9 @@ def test_collector_timeout_preserves_frozen_request_and_attempt(tmp_path, monkey
     import audio_bench.smoke as smoke
 
     original_run = smoke.subprocess.run
-    calls = 0
 
     def fail_collector(command, *args, **kwargs):
-        nonlocal calls
-        calls += 1
-        if calls == 1:  # effective-config query before request freeze
+        if "--output-dir" not in command:  # metadata queries before request freeze
             return original_run(command, *args, **kwargs)
         raise subprocess.TimeoutExpired(command, timeout=300)
 

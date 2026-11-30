@@ -230,21 +230,49 @@ def run_sdk_smoke(
     if provider_id not in configured_providers:
         raise ValidationError("effective config provider identity mismatch")
     configuration_id = "sha256:" + hashlib.sha256(effective_config).hexdigest()
-    provider_descriptor = descriptor_path or (repository / "schemas/sdk/providers" / f"{provider_id}.descriptor.json")
-    if not provider_descriptor.is_file():
+    driver_descriptor = subprocess.run(
+        [*metadata_command, "--descriptor"],
+        check=True, capture_output=True, text=True, timeout=10,
+    ).stdout
+    if not driver_descriptor.endswith("\n") or driver_descriptor.endswith("\n\n") or "\r" in driver_descriptor:
+        raise ValidationError("collector returned malformed provider-descriptor framing")
+    driver_descriptor_bytes = driver_descriptor[:-1].encode("utf-8")
+    driver_descriptor_record = canonical.require_canonical(driver_descriptor_bytes, path="<driver-descriptor>")
+    if driver_descriptor_record.get("provider_id") != provider_id:
+        raise ValidationError("driver descriptor identity does not match provider_id")
+
+    descriptor_name = f"{provider_id}.descriptor.json"
+    descriptor_candidates = [
+        path for path in (
+            descriptor_path,
+            sdk_prefix / "share/audio-sdk/schemas/providers" / descriptor_name,
+            repository / "schema_data/sdk/providers" / descriptor_name,
+            Path(__file__).resolve().parent / "schema_data/sdk/providers" / descriptor_name,
+        )
+        if path is not None and path.is_file()
+    ]
+    if not descriptor_candidates:
         raise ValidationError(f"pinned provider descriptor is missing: {provider_id}")
-    provider_descriptor_bytes = provider_descriptor.read_bytes()
-    descriptor_record = canonical.require_canonical(provider_descriptor_bytes, path=str(provider_descriptor))
-    if descriptor_record.get("provider_id") != provider_id:
-        raise ValidationError("provider descriptor identity does not match provider_id")
-    if plugin_path is not None:
-        registered = subprocess.run(
-            [*metadata_command, "--descriptor"],
-            check=True, capture_output=True, text=True, timeout=10,
-        ).stdout
-        if not registered.endswith("\n") or registered[:-1].encode("utf-8") != provider_descriptor_bytes:
-            raise ValidationError("candidate library descriptor differs from its pinned descriptor file")
-    provider_digest = "sha256:" + hashlib.sha256(provider_descriptor_bytes).hexdigest()
+
+    config_descriptor_digest = config_record.get("descriptor_digest")
+    driver_digest = "sha256:" + hashlib.sha256(driver_descriptor_bytes).hexdigest()
+    if config_descriptor_digest != driver_digest:
+        raise ValidationError(
+            "effective config descriptor_digest does not match the driver's registered descriptor"
+        )
+    for candidate in descriptor_candidates:
+        candidate_bytes = candidate.read_bytes()
+        candidate_record = canonical.require_canonical(candidate_bytes, path=str(candidate))
+        if candidate_record.get("provider_id") != provider_id:
+            raise ValidationError(f"provider descriptor identity does not match provider_id: {candidate}")
+        if "sha256:" + hashlib.sha256(candidate_bytes).hexdigest() != driver_digest:
+            raise ValidationError(
+                f"pinned provider descriptor does not match the driver's registered descriptor: {candidate}"
+            )
+
+    provider_descriptor_bytes = driver_descriptor_bytes
+    descriptor_record = driver_descriptor_record
+    provider_digest = driver_digest
     environment_snapshot = {
         "system": platform.platform(),
         "machine": platform.machine(),
@@ -351,7 +379,7 @@ def run_sdk_smoke(
             ]
             if plugin_path is not None:
                 command += ["--plugin", str(plugin_path), "--config-file", str(config_path),
-                            "--descriptor-file", str(provider_descriptor)]
+                            "--descriptor-file", str(staging / "provider-descriptor.json")]
             for path in input_files:
                 command += ["--input", str(path)]
             subprocess.run(command, check=True, capture_output=True, text=True, timeout=300)
