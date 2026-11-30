@@ -202202,27 +202202,27 @@
     "audited_sdk": {
       "dirty_tracked_files": 0,
       "head": "cdd14373dbbd56072094f7b193345b667eff332a",
-      "path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/worktrees/audio-sdk/audited-cdd1437"
+      "path": "worktrees/audio-sdk/audited-cdd1437"
     },
     "bench_sdk_pin": {
       "audited_head": "cdd14373dbbd56072094f7b193345b667eff332a",
       "bench_pin_contract": "0.1",
-      "bench_pin_path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/worktrees/audio-bench/ledger-b2-done/deps/sdk-source.json",
+      "bench_pin_path": "deps/sdk-source.json",
       "bench_pin_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
       "reopen_condition": "After independent provenance review, update deps/sdk-source.json to the audited revision, rebuild via scripts/prepare_sdk.py and re-run the sealed checks.",
       "stale": false
     },
     "evidence_spec": {
-      "path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/worktrees/audio-bench/ledger-b2-done/EVIDENCE_SPEC.md",
+      "path": "EVIDENCE_SPEC.md",
       "sha256": "sha256:33e73d6974ad5575dcab7762c7ca639de9bf97c8efd8d147f18e58150f6ea4ac"
     },
     "plan_inventory": {
       "components": 437,
-      "path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/plan/INVENTORY.json",
+      "path": "plan/INVENTORY.json",
       "sha256": "sha256:46d09945deb235cdd948eb48f827aa15fc24ddc8c902668810f7718fc00f889c"
     },
     "swarm_tasks": {
-      "path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/plan/swarm/TASKS.json",
+      "path": "plan/swarm/TASKS.json",
       "sha256": "sha256:de518b699cb007e0081cb8b3cf093c95a7b44e125c8fb17a283577816fd254c9",
       "status_counts": {
         "done": 510,

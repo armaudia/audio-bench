@@ -609,6 +609,19 @@ def project_record(
     return result
 
 
+def project_public_record(
+    record: Mapping[str, Any], *, record_type: str | None = None
+) -> dict[str, Any]:
+    """Project, schema-check and text-scan one private record for public, audio-free output."""
+    kind = record_type or _record_type(record)
+    if kind not in PUBLIC_RECORD_SCHEMAS:
+        raise ValidationError(f"no explicit public projection for record type {kind!r}")
+    projected = project_record(record, record_type=kind)
+    jsonschema.Draft202012Validator(PUBLIC_RECORD_SCHEMAS[kind]).validate(projected)
+    _scan_public_text(projected, path=kind)
+    return projected
+
+
 def build_offline_candidate(
     source: Path,
     destination: Path,

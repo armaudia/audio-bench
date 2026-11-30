@@ -28,7 +28,7 @@
   "limitations": [
     "Only two test speakers; useful as a canonical comparison cohort, not a demographic-generalization claim.",
     "Noisy signals are prepared mixtures using real noise recordings, not real-room re-recordings.",
-    "The current benchmark runtime does not score this cohort; this is dataset registration and acquisition evidence only.",
+    "The benchmark scores this cohort only through the sealed VoiceBank+DEMAND P1 comparison; this file remains acquisition and registration evidence.",
     "Audio bytes are fetched from the official DataShare record and excluded from Git."
   ],
   "partition": "official test set",
