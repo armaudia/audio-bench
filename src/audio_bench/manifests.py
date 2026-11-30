@@ -316,7 +316,9 @@ def _soundfile_version() -> str:
     return str(version)
 
 
-def make_case_set(case_records: list[Mapping[str, Any]], dataset_id: str) -> dict[str, Any]:
+def make_case_set(
+    case_records: list[Mapping[str, Any]], dataset_id: str, *, task: str = SYNTHETIC_TASK
+) -> dict[str, Any]:
     if not case_records:
         raise ValidationError("a case set needs at least one case")
     entries = [
@@ -333,14 +335,14 @@ def make_case_set(case_records: list[Mapping[str, Any]], dataset_id: str) -> dic
     protocol = {
         "case_set": "sorted_by_case_id",
         "selection": "deterministic round-robin speakers",
-        "task": SYNTHETIC_TASK,
+        "task": task,
     }
     case_set = {
         "schema_id": "audio-bench/case-set/0.1",
         "identity_algorithm": canonical.JCS_IDENTITY_ALGORITHM,
         "case_set_id": "sha256:" + "0" * 64,
         "dataset_id": dataset_id,
-        "task": SYNTHETIC_TASK,
+        "task": task,
         "cases": entries,
         "selection_script_digest": None,
         "protocol_digest": canonical.digest_of(protocol),

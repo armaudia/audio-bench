@@ -73,6 +73,34 @@ def parser() -> argparse.ArgumentParser:
     smoke.add_argument("--ablation-id")
     smoke.add_argument("--parent-configuration-id")
 
+    voicebank = sub.add_parser("voicebank", help="prepare and seal the pinned VoiceBank+DEMAND paired comparison")
+    voicebank_sub = voicebank.add_subparsers(dest="voicebank_command", required=True)
+    vb_prepare = voicebank_sub.add_parser("prepare", help="derive frozen 16 kHz paired manifests from the verified cache")
+    vb_prepare.add_argument("--output", required=True, type=Path)
+    vb_prepare.add_argument("--cache-root", type=Path, default=Path.home() / ".cache/audio-bench/datasets")
+    vb_prepare.add_argument("--repository", type=Path)
+    vb_run = voicebank_sub.add_parser("run", help="execute and seal one candidate over the prepared cohort")
+    vb_run.add_argument("--dataset", required=True, type=Path)
+    vb_run.add_argument("--output", required=True, type=Path)
+    vb_run.add_argument("--provider", required=True)
+    vb_run.add_argument("--label", required=True)
+    vb_run.add_argument("--native-build", type=Path, default=Path("build/ci/native"))
+    vb_run.add_argument("--sdk-prefix", type=Path, default=_locked_sdk_prefix())
+    vb_run.add_argument("--plugin", type=Path)
+    vb_run.add_argument("--workload-shape", choices=all_shape_ids(), default="builtin.sequential.v1")
+    vb_run.add_argument("--control-id")
+    vb_run.add_argument("--ablation-id")
+    vb_run.add_argument("--baseline-bundle", type=Path)
+    vb_compare = voicebank_sub.add_parser("compare", help="summarize sealed candidate bundles against the sealed noisy control")
+    vb_compare.add_argument("--baseline", required=True, type=Path)
+    vb_compare.add_argument("--candidate", action="append", required=True, metavar="LABEL=PATH")
+    vb_compare.add_argument("--output", required=True, type=Path)
+    vb_repro = voicebank_sub.add_parser(
+        "verify-repro", help="compare a sealed reference run with a rerun from the extracted package"
+    )
+    vb_repro.add_argument("--pair", action="append", required=True, metavar="LABEL=REFERENCE=RERUN")
+    vb_repro.add_argument("--output", required=True, type=Path)
+
     return root
 
 
@@ -117,6 +145,61 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "catalog":
             catalog = load_catalog(args.catalog)
             print(json.dumps({"valid": True, "entries": len(catalog["entries"]), "executed_candidate_code": False}, indent=2))
+            return 0
+        if args.command == "voicebank":
+            from .voicebank import (
+                compare_bundles,
+                prepare_dataset,
+                run_candidate,
+                verify_reproduction,
+            )
+
+            if args.voicebank_command == "prepare":
+                result = prepare_dataset(
+                    cache_root=args.cache_root, output=args.output, repository=args.repository
+                )
+            elif args.voicebank_command == "run":
+                if args.sdk_prefix is None:
+                    raise InvocationError(
+                        "an installed audio-bench wheel requires --sdk-prefix; its SDK package is external"
+                    )
+                result = run_candidate(
+                    args.output,
+                    dataset_dir=args.dataset,
+                    native_build=args.native_build,
+                    sdk_prefix=args.sdk_prefix,
+                    provider_id=args.provider,
+                    label=args.label,
+                    plugin_path=args.plugin,
+                    workload_shape_id=args.workload_shape,
+                    control_id=args.control_id,
+                    ablation_id=args.ablation_id,
+                    baseline_bundle=args.baseline_bundle,
+                )
+            elif args.voicebank_command == "compare":
+                candidates = []
+                for item in args.candidate:
+                    if "=" not in item:
+                        raise InvocationError("--candidate must be LABEL=PATH")
+                    label, path = item.split("=", 1)
+                    candidates.append((label, Path(path)))
+                result = compare_bundles(
+                    baseline=args.baseline, candidates=candidates, output=args.output
+                )
+                result = {
+                    "output": str(args.output),
+                    "candidates": len(result["candidates"]),
+                    "case_count": result["case_count"],
+                }
+            else:
+                pairs = []
+                for item in args.pair:
+                    parts = item.split("=", 2)
+                    if len(parts) != 3 or not all(parts):
+                        raise InvocationError("--pair must be LABEL=REFERENCE=RERUN")
+                    pairs.append((parts[0], Path(parts[1]), Path(parts[2])))
+                result = verify_reproduction(pairs=pairs, output=args.output)
+            print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
             return 0
         if args.command == "smoke":
             if args.sdk_prefix is None:

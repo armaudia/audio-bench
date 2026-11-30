@@ -873,6 +873,23 @@ def simple_row(component_id: str, row_kind: str, state: str, evidence_path: str,
 
 def build_ledger(sdk_root: Path, inventory_path: Path, tasks_path: Path,
                  evidence_spec_path: Path, bench_pin_path: Path) -> dict[str, Any]:
+    # The checked-in ledger must be identical from any checkout or worktree. Record only
+    # workspace-relative input paths; external paths stay absolute because they are not portable.
+    workspace = inventory_path.resolve().parent.parent
+    repository = bench_pin_path.resolve().parent.parent
+
+    def portable(path: Path) -> str:
+        try:
+            return path.resolve().relative_to(workspace).as_posix()
+        except ValueError:
+            return str(path)
+
+    def repo_relative(path: Path) -> str:
+        try:
+            return path.resolve().relative_to(repository).as_posix()
+        except ValueError:
+            return str(path)
+
     head, tracked, dirty = git_tracked(sdk_root)
     inventory = load_json(inventory_path) or {}
     task_doc = load_json(tasks_path) or {}
@@ -934,7 +951,7 @@ def build_ledger(sdk_root: Path, inventory_path: Path, tasks_path: Path,
 
     pin = load_json(bench_pin_path) or {}
     sdk_pin = {
-        "bench_pin_path": str(bench_pin_path),
+        "bench_pin_path": repo_relative(bench_pin_path),
         "bench_pin_revision": pin.get("revision"),
         "bench_pin_contract": pin.get("contract"),
         "audited_head": head,
@@ -1145,19 +1162,19 @@ def build_ledger(sdk_root: Path, inventory_path: Path, tasks_path: Path,
 
     input_hashes = {
         "audited_sdk": {
-            "path": str(sdk_root),
+            "path": portable(sdk_root),
             "head": head,
             "dirty_tracked_files": len([line for line in dirty.splitlines() if line]),
         },
-        "plan_inventory": {"path": str(inventory_path), "sha256": file_sha256(inventory_path),
+        "plan_inventory": {"path": portable(inventory_path), "sha256": file_sha256(inventory_path),
                            "components": len(inventory_components)},
-        "swarm_tasks": {"path": str(tasks_path), "sha256": file_sha256(tasks_path),
+        "swarm_tasks": {"path": portable(tasks_path), "sha256": file_sha256(tasks_path),
                         "tasks": len(tasks),
                         "status_counts": {status: sum(1 for row in tasks.values()
                                                       if row.get("status") == status)
                                           for status in sorted({row.get("status")
                                                                 for row in tasks.values()})}},
-        "evidence_spec": {"path": str(evidence_spec_path),
+        "evidence_spec": {"path": repo_relative(evidence_spec_path),
                           "sha256": file_sha256(evidence_spec_path)},
         "bench_sdk_pin": sdk_pin,
     }
