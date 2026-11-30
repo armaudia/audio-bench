@@ -25,9 +25,22 @@ from typing import Any, Iterable, Mapping, Sequence
 
 from filelock import FileLock
 
-from . import aggregate, canonical
+from . import aggregate, canonical, schemas
 from .errors import ImmutableViolation, ValidationError
+from .legacy import LEGACY_DESCRIPTOR_MISMATCHES as _LEGACY_DESCRIPTOR_MISMATCHES
 from .schemas import Validator
+
+
+def _is_legacy_descriptor_mismatch(config_record: Mapping[str, Any], *, run_digest: str) -> bool:
+    processors = config_record.get("processors")
+    if not isinstance(processors, list) or len(processors) != 1 or not isinstance(processors[0], dict):
+        return False
+    known = _LEGACY_DESCRIPTOR_MISMATCHES.get(processors[0].get("id"))
+    return bool(
+        known
+        and run_digest == known["sealed_provider_digest"]
+        and config_record.get("descriptor_digest") == known["driver_descriptor_digest"]
+    )
 
 PAYLOAD_NAMES = ("observations.jsonl", "outputs.jsonl", "summary.json")
 CONTROL_NAMES = ("run.json", "core.json", "inventory.json", "attestation.json")
@@ -289,9 +302,31 @@ def verify_attempt(
         if canonical.digest_of(environment) != run["environment_digest"]:
             raise ValidationError("environment snapshot does not match run environment_digest")
     descriptor_path = attempt_dir / "provider-descriptor.json"
+    descriptor_bytes = None
     if run["provider_digest"] is not None:
-        if not descriptor_path.is_file() or sha256_bytes(descriptor_path.read_bytes()) != run["provider_digest"]:
+        if not descriptor_path.is_file():
             raise ValidationError("provider descriptor bytes do not match run provider_digest")
+        descriptor_bytes = descriptor_path.read_bytes()
+        if sha256_bytes(descriptor_bytes) != run["provider_digest"]:
+            raise ValidationError("provider descriptor bytes do not match run provider_digest")
+    descriptor_record = None
+    if descriptor_bytes is not None:
+        descriptor_record = canonical.require_canonical(descriptor_bytes, path="provider-descriptor.json")
+        schemas.validate_sdk_record("descriptor", descriptor_record)
+    config_record = canonical.require_canonical(config_bytes, path="effective-config.json")
+    config_schema = config_record.get("schema_id")
+    if config_schema == "audio-sdk/effective-config/0.1":
+        schemas.validate_sdk_record("effective-config", config_record)
+        config_descriptor_digest = config_record.get("descriptor_digest")
+        if not isinstance(config_descriptor_digest, str) or not canonical.is_digest(config_descriptor_digest):
+            raise ValidationError("effective config descriptor_digest is missing or invalid", path="effective-config.json")
+        if descriptor_record is not None and config_descriptor_digest != run["provider_digest"]:
+            if not _is_legacy_descriptor_mismatch(config_record, run_digest=run["provider_digest"]):
+                raise ValidationError(
+                    "effective config descriptor_digest does not match run provider_digest; "
+                    "sealed descriptor, effective config, and runtime identity must be consistent",
+                    path=str(attempt_dir),
+                )
     core = canonical.require_canonical((attempt_dir / "core.json").read_bytes(), path="core.json")
     validator.validate("core", core)
     inventory = canonical.require_canonical((attempt_dir / "inventory.json").read_bytes(), path="inventory.json")

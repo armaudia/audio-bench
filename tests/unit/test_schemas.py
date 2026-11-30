@@ -59,3 +59,11 @@ def test_pinned_sdk_schema_bytes_and_actual_provider_descriptors_validate():
     for provider in ("speex.ns.v0", "dsp.highpass80.v0"):
         record = json.loads(Path(f"schemas/sdk/providers/{provider}.descriptor.json").read_text())
         validate_sdk_record("descriptor", record)
+
+
+def test_packaged_native_sources_mirror_repository():
+    for name in ("CMakeLists.txt", "src/collect.cpp", "src/driver.cpp", "src/provider_plugin.hpp",
+                 "src/wire.cpp", "src/wire.hpp"):
+        source = Path("native") / name
+        packaged = Path("src/audio_bench/runtime_data/native") / name
+        assert packaged.read_bytes() == source.read_bytes()

@@ -103,7 +103,7 @@ def test_disabled_submission_template_packages_to_an_empty_marker(tmp_path):
 
 
 def test_enabled_pinned_sdk_provider_packages_as_builtin_without_candidate_checkout(monkeypatch, tmp_path):
-    revision = "84a102112ce83fb519303a832be15ad88e452d74"
+    revision = "cdd14373dbbd56072094f7b193345b667eff332a"
     submission = json.loads((ROOT / "submissions/_template.json").read_text())
     submission["source"]["revision"] = revision
     submission["execution"]["enabled"] = True

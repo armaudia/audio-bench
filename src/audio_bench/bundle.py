@@ -22,6 +22,7 @@ from typing import Any, Mapping
 
 from . import aggregate, audio, canonical, ledger, metrics, schemas
 from .errors import ValidationError
+from .legacy import LEGACY_DESCRIPTOR_MISMATCHES as _LEGACY_DESCRIPTOR_MISMATCHES
 from .schemas import Validator
 
 ALLOWED_TOP_LEVEL_FILES = {
@@ -58,6 +59,39 @@ class BundleReport:
 
 def _rel(path: Path, root: Path) -> str:
     return str(path.relative_to(root))
+
+
+def _is_legacy_descriptor_mismatch(
+    root: Path, *, config_record: Mapping[str, Any], descriptor_digest: str
+) -> bool:
+    processors = config_record.get("processors")
+    if not isinstance(processors, list) or len(processors) != 1 or not isinstance(processors[0], dict):
+        return False
+    provider_id = processors[0].get("id")
+    known = _LEGACY_DESCRIPTOR_MISMATCHES.get(provider_id)
+    if not known:
+        return False
+    if (
+        config_record.get("descriptor_digest") != known["driver_descriptor_digest"]
+        or descriptor_digest != known["sealed_provider_digest"]
+    ):
+        return False
+    attempts = ledger.find_attempts(root)
+    if not attempts:
+        return False
+    for attempt_dir in attempts:
+        try:
+            run = canonical.require_canonical((attempt_dir / "run.json").read_bytes(), path="run.json")
+        except ValidationError:
+            return False
+        if run.get("provider_digest") != known["sealed_provider_digest"]:
+            return False
+        descriptor_path = attempt_dir / "provider-descriptor.json"
+        if not descriptor_path.is_file():
+            return False
+        if "sha256:" + hashlib.sha256(descriptor_path.read_bytes()).hexdigest() != known["sealed_provider_digest"]:
+            return False
+    return True
 
 
 def _check_layout(root: Path, report: BundleReport) -> None:
@@ -273,17 +307,34 @@ def validate_bundle(root: Path, *, validator: Validator | None = None) -> Bundle
         except ValidationError as exc:
             report.add(str(exc))
     descriptor_path = root / "provider-descriptor.json"
+    descriptor_digest = None
     if descriptor_path.exists():
         try:
-            descriptor = canonical.require_canonical(
-                descriptor_path.read_bytes(), path=_rel(descriptor_path, root)
-            )
-            descriptor_digest = "sha256:" + hashlib.sha256(descriptor_path.read_bytes()).hexdigest()
+            descriptor_bytes = descriptor_path.read_bytes()
+            descriptor = canonical.require_canonical(descriptor_bytes, path=_rel(descriptor_path, root))
+            descriptor_digest = "sha256:" + hashlib.sha256(descriptor_bytes).hexdigest()
             for request in requests.values():
                 if not any(row["provider_digest"] == descriptor_digest for row in request["matrix"]):
                     report.add(f"{_rel(descriptor_path, root)} digest is not referenced by a request matrix")
             if descriptor.get("schema_id") != "audio-sdk/descriptor/0.1":
                 report.add(f"{_rel(descriptor_path, root)} is not an SDK provider descriptor")
+        except ValidationError as exc:
+            report.add(str(exc))
+    if config_path.exists() and descriptor_digest is not None:
+        try:
+            config_record = canonical.require_canonical(config_path.read_bytes(), path=_rel(config_path, root))
+            config_descriptor = config_record.get("descriptor_digest")
+            if config_descriptor != descriptor_digest:
+                legacy = _is_legacy_descriptor_mismatch(
+                    root, config_record=config_record, descriptor_digest=descriptor_digest
+                )
+                message = (
+                    f"{_rel(config_path, root)} descriptor_digest differs from bundled provider descriptor"
+                )
+                if legacy:
+                    report.warnings.append(message + " (preserved legacy bundle identity)")
+                else:
+                    report.add(message)
         except ValidationError as exc:
             report.add(str(exc))
 

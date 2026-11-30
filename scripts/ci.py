@@ -30,12 +30,22 @@ def main() -> None:
     )
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
+    os.environ["PYTHONPATH"] = str(root / "src")
     output = root / "build/ci"
     output.mkdir(parents=True, exist_ok=True)
+    for name in ("wheels", "package", "dist", "extracted", "python", "sdk", "highpass", "speex",
+                 "highpass-report", "speex-report", "installed-smoke", "installed-report"):
+        shutil.rmtree(output / name, ignore_errors=True)
     lock = json.loads((root / "deps/lock.json").read_text())
     sdk = next(item for item in lock["dependencies"] if item["id"] == "audio-sdk-installed-package")
-    candidate = (root / sdk["artifact"]).resolve().parent
-    prefix = candidate / "audio-sdk-0.1.0"
+    archive = (root / sdk["artifact"]).resolve()
+    candidate = archive.parent
+    sdk_extract = output / "sdk"
+    sdk_extract.mkdir(parents=True)
+    run("tar", "-xzf", str(archive), "-C", str(sdk_extract))
+    for name in ("audio-sdk-0.1.0.tar.gz", "audio-sdk-0.1.0.files.sha256"):
+        shutil.copy2(candidate / name, sdk_extract / name)
+    prefix = sdk_extract / "audio-sdk-0.1.0"
     native = output / "native"
     run("cmake", "-S", str(root / "native"), "-B", str(native),
         "-DCMAKE_BUILD_TYPE=Release", f"-DPython3_EXECUTABLE={sys.executable}",
@@ -43,7 +53,10 @@ def main() -> None:
     run("cmake", "--build", str(native), "--parallel", "2")
     run("ctest", "--test-dir", str(native), "--output-on-failure", "--timeout", "60",
         "--output-junit", str(output / "native-tests.xml"))
-    env = dict(os.environ, AUDIO_BENCH_NATIVE_BUILD=str(native), AUDIO_SDK_PREFIX=str(prefix))
+    env = dict(os.environ,
+               AUDIO_BENCH_NATIVE_BUILD=str(native),
+               AUDIO_SDK_PREFIX=str(prefix),
+               PYTHONPATH=str(root / "src"))
     test_command = [sys.executable, "-m", "pytest", "tests/unit", "-q"]
     if args.skip_benchmarks:
         test_command.extend(["-m", "not sdk"])
@@ -66,7 +79,8 @@ def main() -> None:
             *bundles, cwd=root)
         run(sys.executable, "scripts/validate_site.py", str(output / "results.json"), cwd=root)
     wheels = output / "wheels"
-    run(sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", "--wheel-dir", str(wheels), str(root))
+    wheel_env = dict(os.environ, SOURCE_DATE_EPOCH="1735689600")
+    run(sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", "--wheel-dir", str(wheels), str(root), env=wheel_env)
     wheel = next(wheels.glob("audio_bench-*.whl"))
     package = output / "package"
     (package / "bin").mkdir(parents=True)
@@ -82,6 +96,8 @@ def main() -> None:
         "From this extracted directory, run:\n"
         "python -m audio_bench smoke --output /path/to/new-bundle --native-build bin --sdk-prefix sdk/audio-sdk-0.1.0\n"
         "Synthetic functional evaluation only; no workload qualification or public audio gallery.\n")
+    for path in package.rglob("*"):
+        os.utime(path, (1735689600, 1735689600), follow_symlinks=False)
     dist = output / "dist"
     dist.mkdir()
     target = f"{platform.system().lower()}-{platform.machine().lower()}"
