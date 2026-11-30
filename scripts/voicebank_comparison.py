@@ -60,6 +60,14 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _display(path: Path) -> str:
+    """Keep local run records portable when the output is under the current directory."""
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def _run(name: str, **kwargs) -> dict:
     print(f"[voicebank] sealing {name}", file=sys.stderr)
     result = voicebank.run_candidate(**kwargs)
@@ -132,10 +140,13 @@ def main(argv: list[str] | None = None) -> int:
         candidates=[("speex", bundles / "speex"), ("wiener", bundles / "wiener")],
         output=work / "per-case",
     )
+    for record in (control, speex, wiener):
+        record["bundle"] = _display(Path(record["bundle"]))
+    per_case["output"] = _display(Path(per_case["output"]))
     summary = {
         "schema_id": "audio-bench/voicebank-run/0.1",
         "identity_algorithm": canonical.JCS_IDENTITY_ALGORITHM,
-        "work_dir": str(work),
+        "work_dir": _display(work),
         "control": control,
         "speex": speex,
         "wiener": wiener,

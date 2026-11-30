@@ -22,6 +22,7 @@ import io
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import tempfile
@@ -64,6 +65,8 @@ PROVENANCE = Path("manifests/voicebank-demand/voicebank-demand-test-v1/provenanc
 RIGHTS_STATUS = Path("manifests/voicebank.status.json")
 PROTOCOL = Path("suites/voicebank-demand-paired-v1/protocol.json")
 REFERENCE_ARCHIVE = "noisy_testset_wav"
+CONTROL_PROVIDER_ID = "bench.control.voicebank-passthrough.v0"
+LABEL_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]{0,127}$")
 EXPECTED_RESAMPLING = (
     "scipy.signal.resample_poly(up=1, down=3, window=('kaiser', 5.0), padtype='constant')"
 )
@@ -901,15 +904,16 @@ def run_candidate(
                 registry_snapshot_id=request["registry_snapshot_id"],
                 validator=validator,
             )
-        os.rename(staging, destination)
-    from .bundle import validate_bundle
+            from .bundle import validate_bundle
 
-    final_report = validate_bundle(destination)
-    if not final_report.valid:
-        raise ValidationError(
-            "sealed VoiceBank bundle failed validation: " + "; ".join(final_report.errors[:5]),
-            path=str(destination),
-        )
+            final_report = validate_bundle(staging)
+            if not final_report.valid:
+                raise ValidationError(
+                    "sealed VoiceBank bundle failed validation: "
+                    + "; ".join(final_report.errors[:5]),
+                    path=str(staging),
+                )
+        os.rename(staging, destination)
     return {
         "bundle": str(destination),
         "provider_id": provider_id,
@@ -998,6 +1002,13 @@ def compare_bundles(
     baseline_run = canonical.require_canonical((baseline_attempt / "run.json").read_bytes())
     baseline_dataset = canonical.require_canonical((baseline / "dataset.json").read_bytes())
     baseline_cohort = canonical.require_canonical((baseline / "cohort.json").read_bytes())
+    baseline_summary = canonical.require_canonical(
+        (baseline_attempt / "summary.json").read_bytes()
+    )
+    if baseline_summary.get("provider_id") != CONTROL_PROVIDER_ID:
+        raise ValidationError(
+            "comparison baseline must be the sealed VoiceBank noisy control provider"
+        )
     records = []
     for label, bundle in candidates:
         observations = load_observations(bundle)
@@ -1113,7 +1124,8 @@ def compare_bundles(
         f"- dataset: `{record['dataset_id']}`",
         f"- cohort: `{record['comparison_cohort_id']}`",
         f"- cases: {record['case_count']}",
-        "- baseline: noisy control (bit-exact passthrough), candidate minus baseline",
+        f"- baseline: {baseline_summary.get('label')} (`{baseline_summary.get('provider_id')}`), "
+        "candidate minus baseline",
         f"- bootstrap: seed {record['bootstrap']['seed']}, {record['bootstrap']['draws']} draws, "
         f"{record['bootstrap']['quantile_rule']}",
         "",
@@ -1170,20 +1182,54 @@ def export_per_case(
     labels = ["noisy-control", *[label for label, _ in candidates]]
     if len(set(labels)) != len(labels):
         raise ValidationError("per-case export labels must be unique")
+    for label in labels:
+        if not LABEL_PATTERN.fullmatch(label):
+            raise ValidationError(f"per-case export label is not a bounded identifier: {label!r}")
     if output.exists() and any(output.iterdir()):
         raise ValidationError(f"per-case export output must be fresh/empty: {output}")
     output.mkdir(parents=True, exist_ok=True)
     files: list[dict[str, Any]] = []
     records: list[dict[str, Any]] = []
+    baseline_dataset = canonical.require_canonical((baseline / "dataset.json").read_bytes())
+    baseline_cohort = canonical.require_canonical((baseline / "cohort.json").read_bytes())
+    baseline_attempt = ledger.find_attempts(baseline)[0]
+    baseline_run = canonical.require_canonical((baseline_attempt / "run.json").read_bytes())
+    baseline_summary = canonical.require_canonical((baseline_attempt / "summary.json").read_bytes())
+    if baseline_summary.get("provider_id") != CONTROL_PROVIDER_ID:
+        raise ValidationError("per-case export baseline must be the sealed noisy control provider")
     baseline_observations, baseline_scores, baseline_deltas = rows_for("baseline", baseline)
     for label, bundle in (("noisy-control", baseline), *candidates):
         if label == "noisy-control" and bundle != baseline:
             raise ValidationError("the noisy-control label is reserved for the sealed baseline")
         if label == "noisy-control":
             observations, score_rows, deltas = baseline_observations, baseline_scores, baseline_deltas
+            provider_id = baseline_summary.get("provider_id")
+            configuration_id = baseline_run["configuration_id"]
         else:
+            attempt = ledger.find_attempts(bundle)[0]
+            run = canonical.require_canonical((attempt / "run.json").read_bytes())
+            dataset = canonical.require_canonical((bundle / "dataset.json").read_bytes())
+            cohort = canonical.require_canonical((bundle / "cohort.json").read_bytes())
+            _require_same_comparison_identity(
+                baseline_dataset=baseline_dataset,
+                baseline_cohort=baseline_cohort,
+                dataset=dataset,
+                cohort=cohort,
+                run=run,
+                label=label,
+            )
+            provider_id = canonical.require_canonical(
+                (attempt / "summary.json").read_bytes()
+            ).get("provider_id")
+            configuration_id = run["configuration_id"]
             observations, score_rows, deltas = rows_for(label, bundle)
-        entry: dict[str, Any] = {"label": label, "counts": {}, "files": {}}
+        entry: dict[str, Any] = {
+            "label": label,
+            "provider_id": provider_id,
+            "configuration_id": configuration_id,
+            "counts": {},
+            "files": {},
+        }
         for kind, rows in (
             ("observations", observations),
             ("score-rows", score_rows),
@@ -1293,8 +1339,10 @@ def _metric_rows_match(left: Sequence[Mapping[str, Any]], right: Sequence[Mappin
 
 def _max_abs_float_delta(
     left_rows: Sequence[Mapping[str, Any]], right_rows: Sequence[Mapping[str, Any]]
-) -> float:
+) -> float | None:
     """Largest absolute float difference between matching metric rows (0.0 when aligned exactly)."""
+    if len(left_rows) != len(right_rows):
+        return None
     maximum = 0.0
     for a, b in zip(left_rows, right_rows):
         for key in ("value", "delta"):
@@ -1407,10 +1455,14 @@ def verify_reproduction(
 
         checks["paired_deltas"] = deltas_match(left["paired_deltas"], right["paired_deltas"])
         checks["summary"] = left["summary"] == right["summary"]
-        max_float_delta = max(
+        deltas_observed = [
             _max_abs_float_delta(left["observations"], right["observations"]),
             _max_abs_float_delta(left["score_rows"], right["score_rows"]),
             _max_abs_float_delta(left["paired_deltas"], right["paired_deltas"]),
+        ]
+        max_float_delta = (
+            None if any(value is None for value in deltas_observed)
+            else max(deltas_observed)  # type: ignore[type-var]
         )
         results.append(
             {
@@ -1428,8 +1480,10 @@ def verify_reproduction(
         "schema_id": "audio-bench/voicebank-reproduction/0.1",
         "identity_algorithm": canonical.JCS_IDENTITY_ALGORITHM,
         "float_tolerance_absolute": "1e-9",
-        "max_abs_float_delta_observed": max(
-            (item["max_abs_float_delta"] for item in results), default=0.0
+        "max_abs_float_delta_observed": (
+            None
+            if any(item["max_abs_float_delta"] is None for item in results)
+            else max(item["max_abs_float_delta"] for item in results)
         ),
         "all_matched": all(item["matched"] for item in results),
         "claim_boundary": (

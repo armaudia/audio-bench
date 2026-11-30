@@ -297,6 +297,22 @@ def test_run_seals_control_and_candidate_with_paired_deltas(setup):
     assert projected[0]["schema_id"] == "audio-bench/public-score-row/0.1"
     assert "attempt_id" in projected[0] and "run_id" in projected[0]
     assert str(tmp_path) not in (tmp_path / "per-case/index.json").read_text()
+    assert index["candidates"][1]["provider_id"] == "speex.ns.v0"
+    for bad_label in ("../escape", "/tmp/p1-escape", "bad/label", "", "UPPER"):
+        with pytest.raises(ValidationError, match="bounded identifier"):
+            voicebank.export_per_case(
+                baseline=control,
+                candidates=[(bad_label, candidate)],
+                output=tmp_path / f"bad-{abs(hash(bad_label))}",
+            )
+    with pytest.raises(ValidationError, match="baseline must be the sealed noisy control"):
+        voicebank.export_per_case(
+            baseline=candidate, candidates=[("speex", candidate)], output=tmp_path / "bad-baseline"
+        )
+    with pytest.raises(ValidationError, match="baseline must be the sealed VoiceBank noisy control"):
+        voicebank.compare_bundles(
+            baseline=candidate, candidates=[("speex", control)], output=tmp_path / "bad-compare"
+        )
 
     from audio_bench.report import build_report
 
