@@ -359,8 +359,9 @@ def run_sdk_smoke(
                 "expected_artifact_paths": sorted([
                     "attempt-start.json", "effective-config.json", "environment.json",
                     "provider-descriptor.json", "execution-context.json", "workload-result.json",
-                    "observations.jsonl", "outputs.jsonl",
-                    "summary.json", "collector-summary.json", "collector-output/collector-summary.json",
+                    "observations.jsonl", "score-rows.jsonl", "outputs.jsonl",
+                    "summary.json", "paired-deltas.jsonl", "collector-summary.json",
+                    "collector-output/collector-summary.json",
                     *[f"rendered/{case_id}.wav" for case_id in case_ids],
                     *[f"source-maps/{case_id}.jsonl" for case_id in case_ids],
                     *[f"collector-output/{case_id}.raw.f32" for case_id in case_ids],
@@ -368,7 +369,9 @@ def run_sdk_smoke(
                     *[f"collector-output/{case_id}.pacing.jsonl" for case_id in case_ids],
                 ]),
             }],
-            "required_artifact_types": ["observation", "output", "inventory", "summary"],
+            "required_artifact_types": [
+                "observation", "score-row", "output", "summary", "paired-delta", "inventory",
+            ],
             "created_at": _utc_now(),
             "resource_profile_id": "local-functional-smoke",
             "requested_target_id": "personal-workstation-not-qualified",

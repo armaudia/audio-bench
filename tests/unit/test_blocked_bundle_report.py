@@ -147,6 +147,10 @@ def test_blocked_attempt_survives_sealing_validation_and_report(tmp_path):
     with pytest.raises(ValidationError, match="above"):
         build_report(root, failed_output, site_cap_bytes=1)
     assert not failed_output.exists()
+    oversize_index = tmp_path / "oversize-index"
+    with pytest.raises(ValidationError, match="compressed report index"):
+        build_report(root, oversize_index, index_cap_bytes=1)
+    assert not oversize_index.exists()
     linked_output = tmp_path / "linked-report"
     linked_output.symlink_to(tmp_path / "report", target_is_directory=True)
     with pytest.raises(ValidationError, match="symlink"):

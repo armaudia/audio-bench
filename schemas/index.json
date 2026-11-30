@@ -38,7 +38,7 @@
     },
     {
       "file": "core.schema.json",
-      "sha256": "sha256:a996a7737124d5cf32c9f96cc501962c9feaab18080707692eed40d7642c00d6"
+      "sha256": "sha256:118ca0c563568c8e87cab3e2752ca358833ff6427f02f2c001de245ffc9374f5"
     },
     {
       "file": "dataset.schema.json",
@@ -62,7 +62,7 @@
     },
     {
       "file": "inventory.schema.json",
-      "sha256": "sha256:e4d3b036ab7eef4134294ceca2d86b5f892bf24a6b5f92ee884c37116c6e94e6"
+      "sha256": "sha256:60d01a7cff4c6fa3a0da83469a27a7042f5ec150696a7617fac7de0e38aae46a"
     },
     {
       "file": "latest-snapshot.schema.json",
@@ -102,7 +102,7 @@
     },
     {
       "file": "request.schema.json",
-      "sha256": "sha256:8f22713d7d15f014f24b0bf057eb9317d4e41c566463a69b3b9105a01d74d2bf"
+      "sha256": "sha256:b4eacf90f055eb8b657ee5fd4287ce4e76b445c3fd0c40d61a6ca9a2242101a5"
     },
     {
       "file": "review.schema.json",
@@ -111,6 +111,10 @@
     {
       "file": "run.schema.json",
       "sha256": "sha256:7b94f95856b4fc777acec108ff80fd79899910241b95b81a659549b13fc60b33"
+    },
+    {
+      "file": "score-row.schema.json",
+      "sha256": "sha256:a4e8c15ab9e0794ee98444a849266eb8ab0235dd8eda9f5cf182eb51d46ebad0"
     },
     {
       "file": "scored-intervals.schema.json",

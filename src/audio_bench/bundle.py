@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Mapping
 
-from . import aggregate, audio, canonical, ledger, metrics, schemas
+from . import aggregate, audio, canonical, ledger, metrics, schemas, scoring
 from .errors import ValidationError
 from .legacy import LEGACY_DESCRIPTOR_MISMATCHES as _LEGACY_DESCRIPTOR_MISMATCHES
 from .schemas import Validator
@@ -366,6 +366,48 @@ def validate_bundle(root: Path, *, validator: Validator | None = None) -> Bundle
                 for metric_id in entry["expected_metric_ids"]
             }
             matrix = aggregate.check_matrix(expected, observations)
+            score_rows_path = attempt_dir / "score-rows.jsonl"
+            if score_rows_path.is_file():
+                context_path = attempt_dir / "execution-context.json"
+                if not context_path.is_file():
+                    report.add(f"{relative}: score rows exist without a frozen execution context")
+                else:
+                    try:
+                        context = canonical.require_canonical(
+                            context_path.read_bytes(), path=f"{relative}/execution-context.json"
+                        )
+                        validator.validate("execution-context", context, path=f"{relative}/execution-context.json")
+                        score_rows = canonical.parse_jsonl(
+                            score_rows_path.read_bytes(), path=f"{relative}/score-rows.jsonl"
+                        )
+                        for row in score_rows:
+                            validator.validate("score-row", row, path=f"{relative}/score-rows.jsonl")
+                        expected_rows = scoring.score_rows_from_observations(
+                            observations, context=context, validator=validator
+                        )
+                        if score_rows != expected_rows:
+                            report.add(f"{relative}: score rows do not match observations and context")
+                        matrix = aggregate.check_matrix(
+                            expected, score_rows, context_id=context["execution_context_id"]
+                        )
+                    except ValidationError as exc:
+                        report.add(str(exc))
+            else:
+                matrix = aggregate.check_matrix(expected, observations)
+            paired_deltas_path = attempt_dir / "paired-deltas.jsonl"
+            if paired_deltas_path.is_file():
+                try:
+                    deltas = canonical.parse_jsonl(
+                        paired_deltas_path.read_bytes(), path=f"{relative}/paired-deltas.jsonl"
+                    )
+                    for delta in deltas:
+                        validator.validate("paired-delta", delta, path=f"{relative}/paired-deltas.jsonl")
+                        if delta["candidate_configuration_id"] != run["configuration_id"]:
+                            report.add(f"{relative}: paired delta candidate configuration differs from run")
+                        if delta["comparison_cohort_id"] != run["comparison_cohort_id"]:
+                            report.add(f"{relative}: paired delta cohort differs from run")
+                except ValidationError as exc:
+                    report.add(str(exc))
             if not matrix["complete"]:
                 report.add(
                     f"{relative}: incomplete expected matrix (missing {matrix['missing']}, "

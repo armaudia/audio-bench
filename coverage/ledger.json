@@ -202207,14 +202207,14 @@
     "bench_sdk_pin": {
       "audited_head": "cdd14373dbbd56072094f7b193345b667eff332a",
       "bench_pin_contract": "0.1",
-      "bench_pin_path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/worktrees/audio-bench/ledger/deps/sdk-source.json",
+      "bench_pin_path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/worktrees/audio-bench/B2-scores/deps/sdk-source.json",
       "bench_pin_revision": "cdd14373dbbd56072094f7b193345b667eff332a",
       "reopen_condition": "After independent provenance review, update deps/sdk-source.json to the audited revision, rebuild via scripts/prepare_sdk.py and re-run the sealed checks.",
       "stale": false
     },
     "evidence_spec": {
-      "path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/worktrees/audio-bench/ledger/EVIDENCE_SPEC.md",
-      "sha256": "sha256:cf53b2db7c4cdb6b4e229858970d52209c0f7bad159eebd24b6a4357d96163da"
+      "path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/worktrees/audio-bench/B2-scores/EVIDENCE_SPEC.md",
+      "sha256": "sha256:33e73d6974ad5575dcab7762c7ca639de9bf97c8efd8d147f18e58150f6ea4ac"
     },
     "plan_inventory": {
       "components": 437,
@@ -202223,11 +202223,11 @@
     },
     "swarm_tasks": {
       "path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/plan/swarm/TASKS.json",
-      "sha256": "sha256:c041906307e7dc21667f2438027b97c717f86b8caa5631c13ddf5796193068bb",
+      "sha256": "sha256:eb1723d77f81c97ea735dfc3960c971549fc007911e4c28e13837ef6813d3dfe",
       "status_counts": {
         "done": 509,
-        "in_progress": 1,
-        "queued": 10
+        "queued": 10,
+        "review": 1
       },
       "tasks": 520
     }

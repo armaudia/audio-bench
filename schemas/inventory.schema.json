@@ -43,7 +43,7 @@
           "bytes": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
           "sha256": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
           "classification": {
-            "enum": ["observation", "output", "summary", "source_map", "attestation", "preview"]
+            "enum": ["observation", "score_row", "output", "summary", "paired_delta", "source_map", "attestation", "preview"]
           },
           "parent_digests": {
             "type": "array",

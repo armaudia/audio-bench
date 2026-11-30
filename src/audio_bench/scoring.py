@@ -14,7 +14,7 @@ from typing import Any, Iterable, Mapping, Sequence
 
 import numpy as np
 
-from . import audio, metrics
+from . import audio, canonical, metrics
 from .errors import ValidationError
 
 
@@ -98,6 +98,71 @@ def observation(
         },
         "output_pcm_digest": output_pcm_digest,
     }
+
+
+#: Exact observation fields carried into a sealed score row. ``observation/0.1`` is unchanged;
+#: the context-bound fields below are added only in ``score-row/0.1``.
+_SCORE_OBSERVATION_FIELDS = (
+    "run_id", "attempt_id", "configuration_id", "comparison_cohort_id", "case_id", "metric_id",
+    "metric_revision", "execution_status", "reason", "value", "unit", "direction", "numerator",
+    "denominator", "valid_interval", "output_pcm_digest",
+)
+
+_COMPATIBILITY_FIELDS = (
+    "sdk_package_digest", "sdk_config_digest", "native_protocol_version", "adapter_protocol_id",
+    "worker_command_digest", "runtime_target_id",
+)
+
+
+def score_row(
+    observation_record: Mapping[str, Any],
+    *,
+    context: Mapping[str, Any],
+    validator: Any | None = None,
+) -> dict[str, Any]:
+    """Seal one observation under its frozen execution context.
+
+    The row is a content-addressed projection, not a mutation of ``observation/0.1``. A missing
+    context or a row whose status/value semantics contradict EVIDENCE_SPEC fails here rather than
+    being silently dropped.
+    """
+    missing = [name for name in _SCORE_OBSERVATION_FIELDS if name not in observation_record]
+    if missing:
+        raise ValidationError(f"observation lacks score-row field(s): {sorted(missing)}")
+    compatibility = context.get("compatibility_identity")
+    if not isinstance(compatibility, Mapping) or any(
+        name not in compatibility for name in _COMPATIBILITY_FIELDS
+    ):
+        raise ValidationError("execution context lacks a complete compatibility identity")
+    row: dict[str, Any] = {name: observation_record[name] for name in _SCORE_OBSERVATION_FIELDS}
+    row.update(
+        {
+            "schema_id": "audio-bench/score-row/0.1",
+            "identity_algorithm": canonical.JCS_IDENTITY_ALGORITHM,
+            "score_row_id": None,
+            "execution_context_id": context["execution_context_id"],
+            "workload_shape_id": context["workload_shape_id"],
+            "control_id": context["control_id"],
+            "ablation_id": context["ablation_id"],
+            "eligibility": context["eligibility"],
+            "compatibility_identity": {
+                name: compatibility[name] for name in _COMPATIBILITY_FIELDS
+            },
+        }
+    )
+    row["score_row_id"] = canonical.content_id(row, "score_row_id")
+    if validator is not None:
+        validator.validate("score-row", row)
+    return row
+
+
+def score_rows_from_observations(
+    observations: Sequence[Mapping[str, Any]],
+    *,
+    context: Mapping[str, Any],
+    validator: Any | None = None,
+) -> list[dict[str, Any]]:
+    return [score_row(record, context=context, validator=validator) for record in observations]
 
 
 def failure_observations(

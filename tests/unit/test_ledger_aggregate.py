@@ -35,18 +35,24 @@ def test_matrix_missing_and_duplicate_rows_are_not_hidden():
 
 def test_finite_pair_intersection_shows_excluded_rows():
     candidate = [
-        {"case_id": "a", "metric_id": "si_sdr", "execution_status": "passed", "value": 2.0},
-        {"case_id": "b", "metric_id": "si_sdr", "execution_status": "failed", "value": None},
+        {"case_id": "a", "metric_id": "si_sdr_db", "execution_status": "passed", "value": 2.0},
+        {"case_id": "b", "metric_id": "si_sdr_db", "execution_status": "failed", "value": None},
     ]
     baseline = [
-        {"case_id": "a", "metric_id": "si_sdr", "execution_status": "passed", "value": 1.0},
-        {"case_id": "b", "metric_id": "si_sdr", "execution_status": "passed", "value": 0.0},
+        {"case_id": "a", "metric_id": "si_sdr_db", "execution_status": "passed", "value": 1.0},
+        {"case_id": "b", "metric_id": "si_sdr_db", "execution_status": "passed", "value": 0.0},
     ]
-    result = aggregate.paired_summary(candidate, baseline, speakers={"a": "s1", "b": "s1"}, metric_id="si_sdr", draws=10)
+    result = aggregate.paired_summary(
+        candidate, baseline, speakers={"a": "s1", "b": "s1"}, metric_id="si_sdr_db",
+        candidate_configuration_id=canonical.digest_of({"config": "candidate"}),
+        baseline_configuration_id=canonical.digest_of({"config": "baseline"}),
+        comparison_cohort_id=canonical.digest_of({"cohort": "test"}),
+    )
     assert result["delta"] == 1.0
     assert result["complete"] is False
-    assert result["excluded"]["candidate_failed"] == 1
+    assert result["excluded"]["failed"] == "1"
     assert result["label"] == "partial diagnostic comparison"
+    assert result["seed"] == 20261111 and result["draws"] == 10000
 
 
 def test_seal_and_recompute_synthetic_bundle_without_hash_cycles(tmp_path):

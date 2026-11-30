@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Tsakanyan Hovhannes
 # SPDX-License-Identifier: Apache-2.0
-"""Run and score the pinned VoiceBank+DEMAND paired test cohort.
+"""Run the pinned VoiceBank+DEMAND cohort with the legacy per-metric research scorer.
 
 Audio is read only from the external verified corpus cache and temporary runner storage. The
 returned/public record contains aggregates and provenance hashes, never waveform data.
+
+This script is explicitly non-authoritative for paired comparisons: its 5000-draw median
+bootstrap does not implement the sealed ``paired-delta/0.1`` estimand. Official comparisons must
+use ``audio_bench.aggregate.paired_summary()`` with ``audio_bench.stats.paired_bootstrap()`` and
+the frozen seed/draws. Do not mix this script's intervals into sealed comparison evidence.
 """
 
 from __future__ import annotations
@@ -259,6 +264,8 @@ def run_voicebank_candidate(*, native_build: Path, sdk_prefix: Path, cache_root:
             "dataset_manifest_digest": dataset_digest,
             "case_manifest_digest": sha256_file(case_manifest),
             "protocol_digest": protocol_digest,
+            "comparison_authority": PROTOCOL["comparison_authority"],
+            "authoritative_comparison": PROTOCOL["authoritative_comparison"],
             "harness_digest": harness_digest,
             "case_count": len(cases),
             "speaker_count": len(set(speakers)),
