@@ -42,6 +42,106 @@ def _bundle_manifest_digest(bundle: Path) -> str:
     return canonical.digest_of({"root_manifest_records": records})
 
 
+def result_from_voicebank_bundle(bundle: Path) -> dict[str, Any]:
+    """Public aggregate row for a validated VoiceBank paired-comparison bundle.
+
+    No audio is copied. This is a fixed-cohort aggregate presentation, not qualification.
+    """
+    report = validate_bundle(bundle)
+    if not report.valid:
+        raise ValueError(f"invalid benchmark bundle {bundle}: {'; '.join(report.errors)}")
+    attempts = sorted((bundle / "runs").glob("*/*"))
+    if len(attempts) != 1:
+        raise ValueError(f"expected exactly one attempt in VoiceBank bundle {bundle}")
+    attempt = attempts[0]
+    run = json.loads((attempt / "run.json").read_text(encoding="utf-8"))
+    summary = json.loads((attempt / "summary.json").read_text(encoding="utf-8"))
+    observations = _load_jsonl(attempt / "observations.jsonl")
+    dataset = json.loads((bundle / "dataset.json").read_text(encoding="utf-8"))
+    cohort = json.loads((bundle / "cohort.json").read_text(encoding="utf-8"))
+    request = json.loads(sorted((bundle / "requests").glob("*.json"))[0].read_text(encoding="utf-8"))
+    provider_id = summary.get("provider_id")
+    if provider_id not in ("speex.ns.v0", "enh.wiener-reference.v0", "bench.control.voicebank-passthrough.v0"):
+        raise ValueError("unsupported VoiceBank provider")
+    deltas_path = attempt / "paired-deltas.jsonl"
+    deltas = {
+        row["metric_id"]: row for row in (
+            _load_jsonl(deltas_path) if deltas_path.is_file() else []
+        )
+    }
+    metrics = []
+    for metric_id in sorted({row["metric_id"] for row in observations}):
+        rows = [row for row in observations if row["metric_id"] == metric_id]
+        stats = aggregate.summarize_metric(rows)
+        if stats["finite_count"] == 0 or stats["median"] is None:
+            continue
+        unit = rows[0]["unit"]
+        metric = {
+            "metric_id": metric_id,
+            "label": metric_id,
+            "unit": unit,
+            "median": stats["median"],
+            "mean": stats["mean"],
+            "finite_count": stats["finite_count"],
+            "display_value": f"{stats['median']:.4g} {unit}".strip(),
+            "raw_display_value": f"{stats['median']:.4g} {unit}".strip(),
+            "normalized_display_value": None,
+        }
+        delta = deltas.get(metric_id)
+        if delta:
+            interval = delta.get("confidence_interval") or {}
+            metric.update({
+                "paired_delta": delta.get("delta"),
+                "paired_ci_low": interval.get("low"),
+                "paired_ci_high": interval.get("high"),
+                "paired_finite_count": delta.get("finite_pair_count"),
+                "paired_complete": delta.get("complete"),
+            })
+        metrics.append(metric)
+    display = {
+        "speex.ns.v0": "SpeexDSP noise suppression",
+        "enh.wiener-reference.v0": "Classical Wiener reference",
+        "bench.control.voicebank-passthrough.v0": "Noisy control (bit-exact passthrough)",
+    }[provider_id]
+    return {
+        "submission_id": f"voicebank-{provider_id}",
+        "result_id": run["run_id"] + ":" + run["attempt_id"],
+        "display_name": display,
+        "task": "Noise cancellation",
+        "category_id": "speech-enhancement",
+        "runner_mode": "audio-bench",
+        "result_status": "VoiceBank fixed-cohort comparison · not qualification",
+        "provider_id": provider_id,
+        "suite_id": "voicebank-demand-paired-v1",
+        "dataset_id": dataset["dataset_id"],
+        "dataset_label": dataset["label"],
+        "case_count": len({row["case_id"] for row in observations}),
+        "model_digest": None,
+        "source": {
+            "repository": "armaudia/audio-sdk",
+            "revision": json.loads((ROOT / "deps/sdk-source.json").read_text(encoding="utf-8"))["revision"],
+            "url": "https://github.com/armaudia/audio-sdk",
+        },
+        "metrics": metrics,
+        "baseline": {
+            "configuration_id": run["configuration_id"],
+            "paired_deltas": len(deltas),
+            "claim_boundary": cohort.get("target_semantics"),
+        },
+        "protocol_url": "https://github.com/armaudia/audio-bench/blob/main/suites/voicebank-demand-paired-v1/protocol.json",
+        "dataset_source_url": "https://datashare.ed.ac.uk/handle/10283/2791",
+        "evidence": {
+            "run_id": run["run_id"],
+            "attempt_id": run["attempt_id"],
+            "configuration_id": run["configuration_id"],
+            "sdk_package_digest": run["sdk_package_digest"],
+            "harness_digest": request["harness_digest"],
+            "bundle_manifest_digest": _bundle_manifest_digest(bundle),
+            "machine_fingerprint": run["machine_fingerprint"],
+        },
+    }
+
+
 def result_from_bundle(bundle: Path, category_id: str | None = None) -> dict[str, Any]:
     """Create a public summary row from an intact, valid bundle; never copy its audio."""
     report = validate_bundle(bundle)
@@ -51,6 +151,9 @@ def result_from_bundle(bundle: Path, category_id: str | None = None) -> dict[str
     if len(attempts) != 1:
         raise ValueError(f"expected exactly one attempt in smoke bundle {bundle}")
     attempt = attempts[0]
+    dataset = json.loads((bundle / "dataset.json").read_text(encoding="utf-8"))
+    if "VoiceBank" in dataset.get("label", ""):
+        return result_from_voicebank_bundle(bundle)
     run = json.loads((attempt / "run.json").read_text(encoding="utf-8"))
     summary = json.loads((attempt / "summary.json").read_text(encoding="utf-8"))
     observations = _load_jsonl(attempt / "observations.jsonl")
@@ -117,7 +220,6 @@ def result_from_bundle(bundle: Path, category_id: str | None = None) -> dict[str
                         "unit": "bytes", "median": rss_bytes, "mean": rss_bytes, "finite_count": 1,
                         "display_value": f"{rss_bytes / (1024 * 1024):.3g} MiB",
                         "raw_display_value": f"{rss_bytes} bytes", "normalized_display_value": None})
-    dataset = json.loads((bundle / "dataset.json").read_text(encoding="utf-8"))
     request_files = sorted((bundle / "requests").glob("*.json"))
     request = json.loads(request_files[0].read_text(encoding="utf-8"))
     suite_id = request.get("suite_id", "synthetic-smoke-v1")

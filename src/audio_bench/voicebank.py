@@ -24,6 +24,7 @@ import os
 import platform
 import re
 import shutil
+import sys
 import subprocess
 import tempfile
 import uuid
@@ -997,6 +998,9 @@ def compare_bundles(
     labels = [label for label, _ in candidates]
     if len(set(labels)) != len(labels):
         raise ValidationError("comparison candidate labels must be unique")
+    for label in labels:
+        if not LABEL_PATTERN.fullmatch(label):
+            raise ValidationError(f"comparison label is not a bounded identifier: {label!r}")
     baseline_observations = load_observations(baseline)
     baseline_attempt = ledger.find_attempts(baseline)[0]
     baseline_run = canonical.require_canonical((baseline_attempt / "run.json").read_bytes())
@@ -1153,6 +1157,7 @@ def export_per_case(
 
     This is a projection, not a publishing approval: it copies no audio, keeps no host paths and
     reuses the exact allowlisted public record schemas. The separate publishing gate stays closed.
+    All inputs are validated before a staging directory is written and atomically published.
     """
     from . import export
     from .bundle import validate_bundle
@@ -1185,11 +1190,9 @@ def export_per_case(
     for label in labels:
         if not LABEL_PATTERN.fullmatch(label):
             raise ValidationError(f"per-case export label is not a bounded identifier: {label!r}")
-    if output.exists() and any(output.iterdir()):
-        raise ValidationError(f"per-case export output must be fresh/empty: {output}")
-    output.mkdir(parents=True, exist_ok=True)
-    files: list[dict[str, Any]] = []
-    records: list[dict[str, Any]] = []
+    if output.exists() or output.is_symlink():
+        raise ValidationError(f"per-case export destination must be new: {output}")
+
     baseline_dataset = canonical.require_canonical((baseline / "dataset.json").read_bytes())
     baseline_cohort = canonical.require_canonical((baseline / "cohort.json").read_bytes())
     baseline_attempt = ledger.find_attempts(baseline)[0]
@@ -1197,6 +1200,13 @@ def export_per_case(
     baseline_summary = canonical.require_canonical((baseline_attempt / "summary.json").read_bytes())
     if baseline_summary.get("provider_id") != CONTROL_PROVIDER_ID:
         raise ValidationError("per-case export baseline must be the sealed noisy control provider")
+
+    known_label_providers = {
+        "noisy-control": CONTROL_PROVIDER_ID,
+        "speex": "speex.ns.v0",
+        "wiener": "enh.wiener-reference.v0",
+    }
+    planned: list[tuple[str, str, str, list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]] = []
     baseline_observations, baseline_scores, baseline_deltas = rows_for("baseline", baseline)
     for label, bundle in (("noisy-control", baseline), *candidates):
         if label == "noisy-control" and bundle != baseline:
@@ -1223,52 +1233,62 @@ def export_per_case(
             ).get("provider_id")
             configuration_id = run["configuration_id"]
             observations, score_rows, deltas = rows_for(label, bundle)
-        entry: dict[str, Any] = {
-            "label": label,
-            "provider_id": provider_id,
-            "configuration_id": configuration_id,
-            "counts": {},
-            "files": {},
+        if label in known_label_providers and provider_id != known_label_providers[label]:
+            raise ValidationError(
+                f"per-case export label {label!r} does not match provider {provider_id!r}"
+            )
+        planned.append((label, provider_id, configuration_id, observations, score_rows, deltas))
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".voicebank-per-case-", dir=output.parent) as temporary:
+        staging = Path(temporary) / "per-case"
+        staging.mkdir()
+        files: list[dict[str, Any]] = []
+        records: list[dict[str, Any]] = []
+        for label, provider_id, configuration_id, observations, score_rows, deltas in planned:
+            entry: dict[str, Any] = {
+                "label": label,
+                "provider_id": provider_id,
+                "configuration_id": configuration_id,
+                "counts": {},
+                "files": {},
+            }
+            for kind, rows in (
+                ("observations", observations),
+                ("score-rows", score_rows),
+                ("paired-deltas", deltas),
+            ):
+                payload = canonical.jsonl_bytes(rows)
+                name = f"{label}.{kind}.jsonl"
+                (staging / name).write_bytes(payload)
+                digest = "sha256:" + hashlib.sha256(payload).hexdigest()
+                entry["counts"][kind] = str(len(rows))
+                entry["files"][kind] = {"path": name, "sha256": digest, "bytes": str(len(payload))}
+                files.append(entry["files"][kind])
+            records.append(entry)
+        index = {
+            "schema_id": "audio-bench/voicebank-per-case-export/0.1",
+            "identity_algorithm": canonical.JCS_IDENTITY_ALGORITHM,
+            "dataset_id": baseline_dataset["dataset_id"],
+            "comparison_cohort_id": baseline_cohort["comparison_cohort_id"],
+            "audio_included": False,
+            "public_playback": "not_authorized",
+            "candidates": records,
+            "files": files,
+            "claim_boundary": (
+                "audio-free per-case projection of sealed local evidence; not a publishing "
+                "approval, qualification, population inference or public-playback grant"
+            ),
         }
-        for kind, rows in (
-            ("observations", observations),
-            ("score-rows", score_rows),
-            ("paired-deltas", deltas),
-        ):
-            payload = canonical.jsonl_bytes(rows)
-            name = f"{label}.{kind}.jsonl"
-            (output / name).write_bytes(payload)
-            digest = "sha256:" + hashlib.sha256(payload).hexdigest()
-            entry["counts"][kind] = str(len(rows))
-            entry["files"][kind] = {"path": name, "sha256": digest, "bytes": str(len(payload))}
-            files.append(entry["files"][kind])
-        records.append(entry)
-    cohort = canonical.require_canonical((baseline / "cohort.json").read_bytes())
-    index = {
-        "schema_id": "audio-bench/voicebank-per-case-export/0.1",
-        "identity_algorithm": canonical.JCS_IDENTITY_ALGORITHM,
-        "dataset_id": canonical.require_canonical((baseline / "dataset.json").read_bytes())[
-            "dataset_id"
-        ],
-        "comparison_cohort_id": cohort["comparison_cohort_id"],
-        "audio_included": False,
-        "public_playback": "not_authorized",
-        "candidates": records,
-        "files": files,
-        "claim_boundary": (
-            "audio-free per-case projection of sealed local evidence; not a publishing approval, "
-            "qualification, population inference or public-playback grant"
-        ),
-    }
-    index_payload = canonical.dumps(index)
-    (output / "index.json").write_bytes(index_payload)
+        (staging / "index.json").write_bytes(canonical.dumps(index))
+        os.rename(staging, output)
     return {
         "output": str(output),
         "candidates": [entry["label"] for entry in records],
         "observations": sum(int(entry["counts"]["observations"]) for entry in records),
         "score_rows": sum(int(entry["counts"]["score-rows"]) for entry in records),
         "paired_deltas": sum(int(entry["counts"]["paired-deltas"]) for entry in records),
-        "index_digest": "sha256:" + hashlib.sha256(index_payload).hexdigest(),
+        "index_digest": "sha256:" + hashlib.sha256((output / "index.json").read_bytes()).hexdigest(),
     }
 
 
@@ -1292,6 +1312,8 @@ def _attempt_payloads(bundle: Path) -> dict[str, Any]:
     return {
         "configuration_id": run["configuration_id"],
         "provider_digest": run["provider_digest"],
+        "sdk_package_digest": run["sdk_package_digest"],
+        "source_build_digest": run["source_build_digest"],
         "effective_config": (attempt / "effective-config.json").read_bytes(),
         "execution_context": (attempt / "execution-context.json").read_bytes(),
         "observations": observations,
@@ -1396,6 +1418,8 @@ def verify_reproduction(
         )
         checks["configuration_id"] = left["configuration_id"] == right["configuration_id"]
         checks["provider_digest"] = left["provider_digest"] == right["provider_digest"]
+        checks["sdk_package_digest"] = left["sdk_package_digest"] == right["sdk_package_digest"]
+        checks["source_build_digest"] = left["source_build_digest"] == right["source_build_digest"]
         checks["effective_config"] = left["effective_config"] == right["effective_config"]
         checks["execution_context"] = left["execution_context"] == right["execution_context"]
         checks["observations"] = _metric_rows_match(left["observations"], right["observations"])
@@ -1474,11 +1498,27 @@ def verify_reproduction(
                 "observations": len(right["observations"]),
                 "paired_deltas": len(right["paired_deltas"]),
                 "max_abs_float_delta": max_float_delta,
+                "sdk_package_digest": right["sdk_package_digest"],
+                "source_build_digest": right["source_build_digest"],
             }
         )
+    package_dir = Path(__file__).resolve().parent
+    package_files = {
+        path.name: _digest_file(path) for path in sorted(package_dir.glob("*.py"))
+    }
+    executable = Path(sys.executable).resolve()
     record = {
         "schema_id": "audio-bench/voicebank-reproduction/0.1",
         "identity_algorithm": canonical.JCS_IDENTITY_ALGORITHM,
+        "environment": {
+            "python_version": platform.python_version(),
+            "python_implementation": platform.python_implementation(),
+            "platform": platform.platform(),
+            "executable_name": executable.name,
+            "executable_sha256": _digest_file(executable),
+            "audio_bench_package_sha256": canonical.digest_of(package_files),
+            "audio_bench_package_files": str(len(package_files)),
+        },
         "float_tolerance_absolute": "1e-9",
         "max_abs_float_delta_observed": (
             None
