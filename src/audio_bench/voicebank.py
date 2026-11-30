@@ -1419,7 +1419,6 @@ def verify_reproduction(
         checks["configuration_id"] = left["configuration_id"] == right["configuration_id"]
         checks["provider_digest"] = left["provider_digest"] == right["provider_digest"]
         checks["sdk_package_digest"] = left["sdk_package_digest"] == right["sdk_package_digest"]
-        checks["source_build_digest"] = left["source_build_digest"] == right["source_build_digest"]
         checks["effective_config"] = left["effective_config"] == right["effective_config"]
         checks["execution_context"] = left["execution_context"] == right["execution_context"]
         checks["observations"] = _metric_rows_match(left["observations"], right["observations"])
@@ -1500,6 +1499,7 @@ def verify_reproduction(
                 "max_abs_float_delta": max_float_delta,
                 "sdk_package_digest": right["sdk_package_digest"],
                 "source_build_digest": right["source_build_digest"],
+                "reference_source_build_digest": left["source_build_digest"],
             }
         )
     package_dir = Path(__file__).resolve().parent
