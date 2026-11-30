@@ -23,7 +23,7 @@ from referencing import Registry, Resource
 from referencing.exceptions import NoSuchResource
 from referencing.jsonschema import DRAFT202012
 
-from . import canonical
+from . import canonical, stats
 from .errors import ValidationError
 
 SCHEMA_FILE_NAMES = {
@@ -37,6 +37,7 @@ SCHEMA_FILE_NAMES = {
     "request": "request.schema.json",
     "run": "run.schema.json",
     "observation": "observation.schema.json",
+    "score-row": "score-row.schema.json",
     "output": "output.schema.json",
     "inventory": "inventory.schema.json",
     "core": "core.schema.json",
@@ -71,6 +72,7 @@ IDENTITY_ID_FIELD = {
     "execution-context": "execution_context_id",
     "adapter-descriptor": "adapter_descriptor_id",
     "paired-delta": "paired_delta_id",
+    "score-row": "score_row_id",
 }
 
 #: Dataset identity omits only its own ID. Encoded asset shards contain no dataset_id, and the
@@ -108,6 +110,11 @@ DIGEST_FIELDS = {
         "environment_digest",
     ),
     "observation": ("comparison_cohort_id", "output_pcm_digest"),
+    "score-row": (
+        "score_row_id", "configuration_id", "comparison_cohort_id", "execution_context_id",
+        "output_pcm_digest", "compatibility_identity.sdk_package_digest",
+        "compatibility_identity.sdk_config_digest", "compatibility_identity.worker_command_digest",
+    ),
     "output": ("native_container_sha", "decoded_pcm_sha", "source_map_digest", "source_input_digest", "sdk_config_digest"),
     "inventory": ("expected_artifact_set_id", "actual_artifact_set_id", "files[].sha256", "files[].parent_digests[]"),
     "core": (
@@ -123,6 +130,8 @@ DIGEST_FIELDS = {
         "outputs_file_digest",
         "summary_digest",
         "inventory_digest",
+        "score_rows_file_digest",
+        "paired_deltas_file_digest",
         "predecessor_core_digest",
     ),
     "review": ("result_core_digest",),
@@ -413,10 +422,36 @@ def check_semantics(kind: str, record: Any, *, path: str | None = None) -> None:
         if record["status"] != "proposal_only_not_qualified":
             raise ValidationError("adapter descriptors cannot assert qualification", path=path)
 
+    if kind == "score-row":
+        status = record["execution_status"]
+        value = record["value"]
+        reason = record["reason"]
+        if status == "passed":
+            if value is None and reason is None:
+                raise ValidationError("passed score row with a null value requires a reason", path=path)
+            if value is not None and reason is not None:
+                raise ValidationError("passed finite score row must not carry a reason", path=path)
+        else:
+            if value is not None:
+                raise ValidationError(f"{status} score row cannot carry a finite value", path=path)
+            if reason is None:
+                raise ValidationError(f"{status} score row requires a reason", path=path)
+        if (record["control_id"] is None) != (record["ablation_id"] is None):
+            raise ValidationError("score row control_id and ablation_id must be supplied together", path=path)
+        eligibility = record["eligibility"]
+        if record["control_id"] is None and eligibility == "control":
+            raise ValidationError("control eligibility requires a control_id", path=path)
+        if record["ablation_id"] is None and eligibility == "ablation":
+            raise ValidationError("ablation eligibility requires an ablation_id", path=path)
+        if record["control_id"] is not None and eligibility not in ("control", "ablation"):
+            raise ValidationError("control score row must have control or ablation eligibility", path=path)
+
     if kind == "paired-delta":
         finite = int(record["finite_pair_count"])
         complete = bool(record["complete"])
         label = record["label"]
+        if int(record["seed"]) != stats.BOOTSTRAP_SEED or int(record["draws"]) != stats.BOOTSTRAP_DRAWS:
+            raise ValidationError("paired delta must use the frozen bootstrap seed and draw count", path=path)
         if (finite == 0) != (record["delta"] is None):
             raise ValidationError("paired delta must be null exactly when no finite pairs exist", path=path)
         if complete != (label == "full cohort paired comparison"):

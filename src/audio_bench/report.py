@@ -89,19 +89,30 @@ def collect_rows(bundle: Path) -> list[ReportRow]:
         run = canonical.require_canonical((attempt_dir / "run.json").read_bytes())
         core = canonical.require_canonical((attempt_dir / "core.json").read_bytes())
         observations = canonical.parse_jsonl((attempt_dir / "observations.jsonl").read_bytes())
+        score_rows_path = attempt_dir / "score-rows.jsonl"
+        reported = (
+            canonical.parse_jsonl(score_rows_path.read_bytes())
+            if score_rows_path.is_file() else observations
+        )
+        paired_deltas_path = attempt_dir / "paired-deltas.jsonl"
+        paired_deltas = (
+            canonical.parse_jsonl(paired_deltas_path.read_bytes())
+            if paired_deltas_path.is_file() else []
+        )
+        dimensions = reported[0] if reported and reported[0].get("schema_id") == "audio-bench/score-row/0.1" else {}
         key = (run["configuration_id"], run["comparison_cohort_id"])
         row = rows.setdefault(
             key,
             ReportRow(configuration_id=key[0], comparison_cohort_id=key[1]),
         )
-        metric_ids = sorted({row_data["metric_id"] for row_data in observations})
+        metric_ids = sorted({row_data["metric_id"] for row_data in reported})
         attempt_metrics = {
             metric_id: aggregate.summarize_metric(
-                [item for item in observations if item["metric_id"] == metric_id]
+                [item for item in reported if item["metric_id"] == metric_id]
             )
             for metric_id in metric_ids
         }
-        attempt_status = aggregate.aggregate_status([item["execution_status"] for item in observations])
+        attempt_status = aggregate.aggregate_status([item["execution_status"] for item in reported])
         review = reviews_by_core.get(core["core_digest"])
         row.attempts.append(
             {
@@ -111,11 +122,31 @@ def collect_rows(bundle: Path) -> list[ReportRow]:
                 "core_digest": core["core_digest"],
                 "started_at": run["started_at"],
                 "hardware": run["machine_fingerprint"],
+                "workload": {
+                    "shape_id": dimensions.get("workload_shape_id"),
+                    "control_id": dimensions.get("control_id"),
+                    "ablation_id": dimensions.get("ablation_id"),
+                    "eligibility": dimensions.get("eligibility"),
+                },
+                "compatibility": dimensions.get("compatibility_identity", {}),
+                "paired_deltas": [
+                    {
+                        "metric_id": delta["metric_id"],
+                        "baseline_configuration_id": delta["baseline_configuration_id"],
+                        "delta": delta["delta"],
+                        "confidence_interval": delta["confidence_interval"],
+                        "finite_pair_count": delta["finite_pair_count"],
+                        "excluded": delta["excluded"],
+                        "complete": delta["complete"],
+                        "label": delta["label"],
+                    }
+                    for delta in paired_deltas
+                ],
                 "evidence_complete": all(
-                    record["execution_status"] in ("passed", "not_applicable") for record in observations
+                    record["execution_status"] in ("passed", "not_applicable") for record in reported
                 ),
                 "counts": {
-                    status: sum(1 for item in observations if item["execution_status"] == status)
+                    status: sum(1 for item in reported if item["execution_status"] == status)
                     for status in ("passed", "failed", "blocked", "invalid", "not_applicable", "not_run")
                 },
                 "metrics": attempt_metrics,
@@ -220,6 +251,19 @@ def _write_report(
             "median",
             "min",
             "max",
+            "workload_shape_id",
+            "control_id",
+            "ablation_id",
+            "eligibility",
+            "compatibility_identity",
+            "paired_baseline",
+            "paired_delta",
+            "paired_ci_low",
+            "paired_ci_high",
+            "paired_finite_pairs",
+            "paired_excluded",
+            "paired_complete",
+            "paired_label",
             "execution_status",
             "review",
             "reproduction",
@@ -228,7 +272,16 @@ def _write_report(
     )
     for row in rows:
         for attempt in row["attempts"]:
+            paired = {
+                item["metric_id"]: item for item in attempt.get("paired_deltas", [])
+            }
+            compatibility = json.dumps(
+                attempt.get("compatibility", {}), sort_keys=True, separators=(",", ":")
+            )
+            workload = attempt.get("workload", {})
             for metric_id, stats in sorted(attempt["metrics"].items()):
+                delta = paired.get(metric_id, {})
+                interval = delta.get("confidence_interval") or {}
                 writer.writerow(
                     [
                         _safe_cell(row["configuration_id"]),
@@ -240,6 +293,19 @@ def _write_report(
                         _safe_cell(stats.get("median", "")),
                         _safe_cell(stats.get("min", "")),
                         _safe_cell(stats.get("max", "")),
+                        _safe_cell(workload.get("shape_id", "")),
+                        _safe_cell(workload.get("control_id", "")),
+                        _safe_cell(workload.get("ablation_id", "")),
+                        _safe_cell(workload.get("eligibility", "")),
+                        _safe_cell(compatibility),
+                        _safe_cell(delta.get("baseline_configuration_id", "")),
+                        _safe_cell(delta.get("delta", "")),
+                        _safe_cell(interval.get("low", "")),
+                        _safe_cell(interval.get("high", "")),
+                        _safe_cell(delta.get("finite_pair_count", "")),
+                        _safe_cell(json.dumps(delta.get("excluded", {}), sort_keys=True) if delta else ""),
+                        _safe_cell(delta.get("complete", "")),
+                        _safe_cell(delta.get("label", "")),
                         _safe_cell(attempt["status"]),
                         _safe_cell(attempt["badges"]["review"]),
                         _safe_cell(attempt["badges"]["reproduction"]),
@@ -282,6 +348,20 @@ def _render_html(rows: Iterable[Mapping[str, Any]]) -> str:
             f'<span class="badge badge-{html.escape(value)}">{html.escape(kind)}: {html.escape(value)}</span>'
             for kind, value in sorted(row["badges"].items())
         )
+        comparisons = " ".join(
+            " ".join(
+                f'{html.escape(str(delta["metric_id"]))}: '
+                f'delta {html.escape(str(delta["delta"]))} '
+                f'CI {html.escape(str(delta["confidence_interval"]))} '
+                f'n={html.escape(str(delta["finite_pair_count"]))} '
+                f'excluded {html.escape(json.dumps(delta["excluded"], sort_keys=True))} '
+                f'{html.escape(delta["label"])}'
+                for delta in item.get("paired_deltas", [])
+            )
+            + f' workload {html.escape(str(item.get("workload", {})))} '
+            + f'compatibility {html.escape(str(item.get("compatibility", {})))}'
+            for item in row["attempts"]
+        )
         attempts = " ".join(
             f'<p>Attempt {html.escape(item["attempt_id"])}: '
             + " ".join(
@@ -298,6 +378,7 @@ def _render_html(rows: Iterable[Mapping[str, Any]]) -> str:
             f'<td>{html.escape(row["task"])}</td>'
             f'<td>{html.escape(row["hardware"])}</td>'
             f'<td>{metrics}</td>'
+            f'<td>{comparisons}</td>'
             f'<td>{badges}{attempts}</td>'
             "</tr>"
         )
@@ -354,6 +435,20 @@ def build_public_report(
         row = canonical.strict_loads(line, path="observations.jsonl")
         jsonschema.Draft202012Validator(PUBLIC_RECORD_SCHEMAS["observation"]).validate(row)
         observations.append(row)
+    public_score_rows = []
+    score_rows_path = public_bundle / "score-rows.jsonl"
+    if score_rows_path.is_file():
+        for line in _read_beneath(public_bundle, "score-rows.jsonl", limit=100_000_000).splitlines():
+            row = canonical.strict_loads(line, path="score-rows.jsonl")
+            jsonschema.Draft202012Validator(PUBLIC_RECORD_SCHEMAS["score-row"]).validate(row)
+            public_score_rows.append(row)
+    public_paired_deltas = []
+    paired_path = public_bundle / "paired-deltas.jsonl"
+    if paired_path.is_file():
+        for line in _read_beneath(public_bundle, "paired-deltas.jsonl", limit=100_000_000).splitlines():
+            row = canonical.strict_loads(line, path="paired-deltas.jsonl")
+            jsonschema.Draft202012Validator(PUBLIC_RECORD_SCHEMAS["paired-delta"]).validate(row)
+            public_paired_deltas.append(row)
     public_run = None
     public_outputs = []
     for kind in ("run", "output", "summary"):
@@ -373,6 +468,17 @@ def build_public_report(
     configs = {row["configuration_id"] for row in observations}
     configs.update(row["configuration_id"] for row in public_outputs)
     configs.add(public_run["configuration_id"])
+    for row in public_score_rows:
+        configs.add(row["configuration_id"])
+        if (row.get("configuration_id") != public_run["configuration_id"]
+                or row.get("comparison_cohort_id") != public_run["comparison_cohort_id"]):
+            raise ValidationError("public score row does not bind to the approved run")
+    for delta in public_paired_deltas:
+        configs.add(delta["candidate_configuration_id"])
+        if delta.get("comparison_cohort_id") != public_run["comparison_cohort_id"]:
+            raise ValidationError("public paired delta cohort differs from the approved run")
+        if delta.get("candidate_configuration_id") != public_run["configuration_id"]:
+            raise ValidationError("public paired delta candidate differs from the approved run")
     if configs != {approval["public_config_digest"]}:
         raise ValidationError("approval configuration digest does not match public records")
     provider_digest = public_run.get("provider_digest")
@@ -412,6 +518,13 @@ def build_public_report(
         f"<p>Public core <code>{html.escape(core['core_digest'])}</code></p>"
         f"<p>Approved by {html.escape(approval['approval_actor'])} at "
         f"{html.escape(approval['approved_at'])}</p>"
+        "<p>Paired comparisons: "
+        + (", ".join(
+            f"{html.escape(delta['metric_id'])}: {html.escape(delta['label'])}; "
+            f"excluded {html.escape(json.dumps(delta['excluded'], sort_keys=True))}"
+            for delta in public_paired_deltas
+        ) if public_paired_deltas else "none")
+        + "</p>"
         "<table><thead><tr><th>Case</th><th>Metric</th><th>Status</th><th>Value</th><th>Unit</th>"
         "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></body></html>"
     )

@@ -62,6 +62,24 @@ function render(rows) {
       }
     }
     tr.append(metricCell);
+    const comparisonCell = document.createElement('td');
+    for (const attempt of row.attempts) {
+      const workload = attempt.workload || {};
+      const compatibility = attempt.compatibility || {};
+      const p = document.createElement('p');
+      p.textContent = `Workload ${workload.shape_id ?? 'unknown'} / ${workload.eligibility ?? 'unknown'}; `
+        + `control ${workload.control_id ?? 'none'}; ablation ${workload.ablation_id ?? 'none'}; `
+        + `compatibility ${JSON.stringify(compatibility)}`;
+      comparisonCell.append(p);
+      for (const delta of attempt.paired_deltas || []) {
+        const line = document.createElement('p');
+        line.textContent = `${delta.metric_id}: delta ${delta.delta ?? 'undefined'} `
+          + `CI ${JSON.stringify(delta.confidence_interval)} n=${delta.finite_pair_count}; `
+          + `excluded ${JSON.stringify(delta.excluded)}; ${delta.label}`;
+        comparisonCell.append(line);
+      }
+    }
+    tr.append(comparisonCell);
     const badgeCell = document.createElement('td');
     for (const [key, value] of Object.entries(row.badges)) badgeCell.append(badge(key, value));
     for (const attempt of row.attempts) {
@@ -82,12 +100,20 @@ function csvCell(value) {
 function exportVisibleCsv() {
   const visible = visibleRows(allRows);
   const lines = [['configuration_id', 'comparison_cohort_id', 'task', 'attempt_id', 'metric_id',
-    'finite_count', 'mean', 'median', 'execution', 'review', 'reproduction', 'qualification']];
+    'finite_count', 'mean', 'median', 'workload_shape_id', 'control_id', 'ablation_id',
+    'eligibility', 'compatibility_identity', 'paired_label', 'paired_delta',
+    'paired_excluded', 'execution', 'review', 'reproduction', 'qualification']];
   for (const row of visible) {
     for (const attempt of row.attempts) {
+      const workload = attempt.workload || {};
+      const paired = Object.fromEntries((attempt.paired_deltas || []).map(item => [item.metric_id, item]));
       for (const [metric, value] of Object.entries(attempt.metrics)) {
+        const delta = paired[metric] || {};
         lines.push([row.configuration_id, row.comparison_cohort_id, row.task, attempt.attempt_id, metric,
-          value.finite_count, value.mean, value.median, attempt.badges.execution, attempt.badges.review,
+          value.finite_count, value.mean, value.median, workload.shape_id ?? '', workload.control_id ?? '',
+          workload.ablation_id ?? '', workload.eligibility ?? '', JSON.stringify(attempt.compatibility || {}),
+          delta.label ?? '', delta.delta ?? '', JSON.stringify(delta.excluded || {}),
+          attempt.badges.execution, attempt.badges.review,
           attempt.badges.reproduction, attempt.badges.qualification]);
       }
     }

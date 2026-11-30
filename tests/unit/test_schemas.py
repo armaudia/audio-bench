@@ -12,7 +12,7 @@ from audio_bench.schemas import Validator, load_sdk_schema, validate_sdk_record
 
 def test_all_schema_documents_load_offline():
     validator = Validator()
-    for kind in ("dataset", "case", "case-set", "recipe", "cohort", "scored-intervals", "request", "run", "observation", "output", "inventory", "core", "review", "export"):
+    for kind in ("dataset", "case", "case-set", "recipe", "cohort", "scored-intervals", "request", "run", "observation", "score-row", "paired-delta", "output", "inventory", "core", "review", "export"):
         assert validator.schema(kind)["$schema"].endswith("2020-12/schema")
 
 

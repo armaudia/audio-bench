@@ -65,7 +65,7 @@
     "required_artifact_types": {
       "type": "array",
       "minItems": 1,
-      "items": { "enum": ["observation", "output", "inventory", "summary"] }
+      "items": { "enum": ["observation", "score-row", "output", "summary", "paired-delta", "inventory"] }
     },
     "created_at": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/utc" },
     "resource_profile_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },

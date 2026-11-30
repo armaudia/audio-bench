@@ -39,6 +39,8 @@
     "outputs_file_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
     "summary_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
     "inventory_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "score_rows_file_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "paired_deltas_file_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
     "predecessor_core_digest": {
       "oneOf": [
         { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
