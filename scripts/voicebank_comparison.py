@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from audio_bench import canonical, voicebank  # noqa: E402
+from audio_bench.report import build_report  # noqa: E402
 from audio_bench.errors import BenchError  # noqa: E402
 
 CONTROL_ID = "voicebank-noisy-passthrough"
@@ -42,6 +43,11 @@ WIENER_LABEL = "classical Wiener reference (pinned SDK evidence DSP)"
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", required=True, type=Path)
+    parser.add_argument(
+        "--dataset",
+        type=Path,
+        help="reuse an already prepared dataset directory instead of preparing inside --work-dir",
+    )
     parser.add_argument(
         "--cache-root", type=Path, default=Path.home() / ".cache/audio-bench/datasets"
     )
@@ -64,14 +70,14 @@ def _run(name: str, **kwargs) -> dict:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     work = args.work_dir.resolve()
-    prepared = work / "prepared"
+    prepared = args.dataset.resolve() if args.dataset is not None else work / "prepared"
     bundles = work / "bundles"
     comparison = work / "comparison"
     work.mkdir(parents=True, exist_ok=True)
 
-    if args.skip_prepare:
+    if args.dataset is not None or args.skip_prepare:
         if not (prepared / "dataset.json").is_file():
-            raise SystemExit(f"--skip-prepare needs a prepared dataset at {prepared}")
+            raise SystemExit(f"a prepared dataset is required at {prepared}")
     else:
         print("[voicebank] preparing frozen 16 kHz cohort", file=sys.stderr)
         voicebank.prepare_dataset(cache_root=args.cache_root, output=prepared)
@@ -114,6 +120,18 @@ def main(argv: list[str] | None = None) -> int:
         candidates=[("speex", bundles / "speex"), ("wiener", bundles / "wiener")],
         output=comparison,
     )
+    reports = {
+        "noisy-control": build_report(bundles / "noisy-control", work / "reports/noisy-control"),
+        "speex": build_report(bundles / "speex", work / "reports/speex"),
+        "wiener": build_report(bundles / "wiener", work / "reports/wiener"),
+    }
+    if any(item["media_bytes"] != 0 for item in reports.values()):
+        raise SystemExit("VoiceBank report unexpectedly copied audio; playback is not authorized")
+    per_case = voicebank.export_per_case(
+        baseline=bundles / "noisy-control",
+        candidates=[("speex", bundles / "speex"), ("wiener", bundles / "wiener")],
+        output=work / "per-case",
+    )
     summary = {
         "schema_id": "audio-bench/voicebank-run/0.1",
         "identity_algorithm": canonical.JCS_IDENTITY_ALGORITHM,
@@ -127,6 +145,9 @@ def main(argv: list[str] | None = None) -> int:
             "case_count": record["case_count"],
             "bootstrap": record["bootstrap"],
         },
+        "reports": {label: {"rows": item["rows"], "media_bytes": item["media_bytes"]}
+                    for label, item in reports.items()},
+        "per_case": per_case,
     }
     (work / "run.json").write_bytes(canonical.dumps(summary))
     result: dict = {"work_dir": str(work), "comparison": record["comparison_cohort_id"]}

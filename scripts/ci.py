@@ -86,6 +86,13 @@ def main() -> None:
     (package / "bin").mkdir(parents=True)
     for name in ("audio_bench_driver", "audio_bench_collect"):
         shutil.copy2(native / name, package / "bin" / name)
+    # Bench-owned candidate plugins ship next to the native programs so the extracted package is
+    # self-contained for the VoiceBank rerun. They are never installed by the SDK package.
+    candidate_plugins = sorted((native / "candidates").glob("audio_bench_*_provider.so"))
+    if candidate_plugins:
+        (package / "bin/candidates").mkdir()
+        for plugin in candidate_plugins:
+            shutil.copy2(plugin, package / "bin/candidates" / plugin.name)
     shutil.copy2(wheel, package / wheel.name)
     shutil.copy2(root / "locks/requirements-ci.txt", package / "requirements-ci.txt")
     shutil.copytree(prefix, package / "sdk/audio-sdk-0.1.0")
@@ -95,6 +102,13 @@ def main() -> None:
         "Install the wheel with Python 3.12 and: pip install --constraint requirements-ci.txt audio_bench-*.whl\n"
         "From this extracted directory, run:\n"
         "python -m audio_bench smoke --output /path/to/new-bundle --native-build bin --sdk-prefix sdk/audio-sdk-0.1.0\n"
+        "python -m audio_bench voicebank run --dataset PREPARED --output NEW_BUNDLE \\\n"
+        "  --provider bench.control.voicebank-passthrough.v0 \\\n"
+        "  --plugin bin/candidates/audio_bench_control_provider.so \\\n"
+        "  --workload-shape control.passthrough.v1 \\\n"
+        "  --control-id voicebank-noisy-passthrough \\\n"
+        "  --ablation-id voicebank-noisy-passthrough-reference \\\n"
+        "  --native-build bin --sdk-prefix sdk/audio-sdk-0.1.0\n"
         "Synthetic functional evaluation only; no workload qualification or public audio gallery.\n")
     for path in package.rglob("*"):
         os.utime(path, (1735689600, 1735689600), follow_symlinks=False)

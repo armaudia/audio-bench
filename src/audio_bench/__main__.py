@@ -100,6 +100,12 @@ def parser() -> argparse.ArgumentParser:
     )
     vb_repro.add_argument("--pair", action="append", required=True, metavar="LABEL=REFERENCE=RERUN")
     vb_repro.add_argument("--output", required=True, type=Path)
+    vb_export = voicebank_sub.add_parser(
+        "export-cases", help="write audio-free public per-case rows from sealed bundles"
+    )
+    vb_export.add_argument("--baseline", required=True, type=Path)
+    vb_export.add_argument("--candidate", action="append", required=True, metavar="LABEL=PATH")
+    vb_export.add_argument("--output", required=True, type=Path)
 
     return root
 
@@ -149,6 +155,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "voicebank":
             from .voicebank import (
                 compare_bundles,
+                export_per_case,
                 prepare_dataset,
                 run_candidate,
                 verify_reproduction,
@@ -191,6 +198,16 @@ def main(argv: list[str] | None = None) -> int:
                     "candidates": len(result["candidates"]),
                     "case_count": result["case_count"],
                 }
+            elif args.voicebank_command == "export-cases":
+                candidates = []
+                for item in args.candidate:
+                    if "=" not in item:
+                        raise InvocationError("--candidate must be LABEL=PATH")
+                    label, path = item.split("=", 1)
+                    candidates.append((label, Path(path)))
+                result = export_per_case(
+                    baseline=args.baseline, candidates=candidates, output=args.output
+                )
             else:
                 pairs = []
                 for item in args.pair:

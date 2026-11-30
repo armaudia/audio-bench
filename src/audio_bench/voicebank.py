@@ -16,7 +16,9 @@ The legacy ``scripts/evaluate_voicebank.py`` runner stays research-only. This mo
 
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 import os
 import platform
@@ -62,6 +64,9 @@ PROVENANCE = Path("manifests/voicebank-demand/voicebank-demand-test-v1/provenanc
 RIGHTS_STATUS = Path("manifests/voicebank.status.json")
 PROTOCOL = Path("suites/voicebank-demand-paired-v1/protocol.json")
 REFERENCE_ARCHIVE = "noisy_testset_wav"
+EXPECTED_RESAMPLING = (
+    "scipy.signal.resample_poly(up=1, down=3, window=('kaiser', 5.0), padtype='constant')"
+)
 
 BUNDLE_INPUTS = (
     "dataset.json",
@@ -159,6 +164,10 @@ def prepare_dataset(
     protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
     if protocol.get("dataset_id") != DATASET_ID or protocol.get("sample_rate_hz") != 16000:
         raise ValidationError("VoiceBank protocol does not describe the 16 kHz paired cohort")
+    if protocol.get("resampling") != EXPECTED_RESAMPLING:
+        raise ValidationError(
+            "VoiceBank protocol resampling differs from the implemented 1/3 Kaiser resampler"
+        )
 
     cases = canonical.parse_jsonl(cases_manifest.read_bytes())
     if len(cases) != expected_cases or len({case["case_id"] for case in cases}) != len(cases):
@@ -512,12 +521,24 @@ def run_candidate(
     checked_sdk = _verify_sdk_snapshot(sdk_prefix, repository)
     validator = Validator()
     dataset = canonical.require_canonical((dataset_dir / "dataset.json").read_bytes())
+    validator.validate("dataset", dataset)
     if dataset["rights"]["evaluation"]["decision"] != "allowed":
         raise ValidationError("VoiceBank dataset does not declare local evaluation allowed")
     cases = canonical.parse_jsonl((dataset_dir / "cases-0000.jsonl").read_bytes())
+    for case in cases:
+        validator.validate("case", case)
     case_set = canonical.require_canonical((dataset_dir / "case-set.json").read_bytes())
+    validator.validate("case-set", case_set)
     intervals = canonical.require_canonical((dataset_dir / "scored-intervals.json").read_bytes())
+    validator.validate("scored-intervals", intervals)
     cohort = canonical.require_canonical((dataset_dir / "cohort.json").read_bytes())
+    validator.validate("cohort", cohort)
+    if cohort["dataset_manifest_id"] != dataset["dataset_id"]:
+        raise ValidationError("VoiceBank cohort references a different dataset")
+    if cohort["case_set_id"] != case_set["case_set_id"]:
+        raise ValidationError("VoiceBank cohort references a different case set")
+    if cohort["scored_interval_set_id"] != intervals["scored_interval_set_id"]:
+        raise ValidationError("VoiceBank cohort references a different scored interval set")
     case_ids = [row["case_id"] for row in case_set["cases"]]
     if case_ids != sorted(case_ids) or {row["case_id"] for row in cases} != set(case_ids):
         raise ValidationError("VoiceBank case manifest does not match the frozen case set")
@@ -881,6 +902,14 @@ def run_candidate(
                 validator=validator,
             )
         os.rename(staging, destination)
+    from .bundle import validate_bundle
+
+    final_report = validate_bundle(destination)
+    if not final_report.valid:
+        raise ValidationError(
+            "sealed VoiceBank bundle failed validation: " + "; ".join(final_report.errors[:5]),
+            path=str(destination),
+        )
     return {
         "bundle": str(destination),
         "provider_id": provider_id,
@@ -928,6 +957,27 @@ def compute_paired_deltas(
     ]
 
 
+def _require_same_comparison_identity(
+    *,
+    baseline_dataset: Mapping[str, Any],
+    baseline_cohort: Mapping[str, Any],
+    dataset: Mapping[str, Any],
+    cohort: Mapping[str, Any],
+    run: Mapping[str, Any],
+    label: str,
+) -> None:
+    if dataset["dataset_id"] != baseline_dataset["dataset_id"]:
+        raise ValidationError(f"candidate {label} was sealed on a different dataset")
+    if cohort["comparison_cohort_id"] != baseline_cohort["comparison_cohort_id"]:
+        raise ValidationError(f"candidate {label} belongs to a different comparison cohort")
+    if run["comparison_cohort_id"] != baseline_cohort["comparison_cohort_id"]:
+        raise ValidationError(f"candidate {label} run cohort differs from its bundle")
+    if canonical.digest_of(cohort["metric_set"]) != canonical.digest_of(
+        baseline_cohort["metric_set"]
+    ):
+        raise ValidationError(f"candidate {label} cohort metric revisions/settings differ")
+
+
 def compare_bundles(
     *, baseline: Path, candidates: Sequence[tuple[str, Path]], output: Path
 ) -> dict[str, Any]:
@@ -940,15 +990,29 @@ def compare_bundles(
             raise ValidationError(
                 f"cannot compare an invalid bundle {bundle}: " + "; ".join(report.errors[:5])
             )
+    labels = [label for label, _ in candidates]
+    if len(set(labels)) != len(labels):
+        raise ValidationError("comparison candidate labels must be unique")
     baseline_observations = load_observations(baseline)
     baseline_attempt = ledger.find_attempts(baseline)[0]
     baseline_run = canonical.require_canonical((baseline_attempt / "run.json").read_bytes())
+    baseline_dataset = canonical.require_canonical((baseline / "dataset.json").read_bytes())
     baseline_cohort = canonical.require_canonical((baseline / "cohort.json").read_bytes())
     records = []
     for label, bundle in candidates:
         observations = load_observations(bundle)
         attempt = ledger.find_attempts(bundle)[0]
         run = canonical.require_canonical((attempt / "run.json").read_bytes())
+        dataset = canonical.require_canonical((bundle / "dataset.json").read_bytes())
+        cohort = canonical.require_canonical((bundle / "cohort.json").read_bytes())
+        _require_same_comparison_identity(
+            baseline_dataset=baseline_dataset,
+            baseline_cohort=baseline_cohort,
+            dataset=dataset,
+            cohort=cohort,
+            run=run,
+            label=label,
+        )
         deltas_path = attempt / "paired-deltas.jsonl"
         if not deltas_path.is_file():
             raise ValidationError(
@@ -961,11 +1025,19 @@ def compare_bundles(
             item["metric_id"] for item in baseline_cohort["metric_set"]
         }:
             raise ValidationError(f"candidate {label} deltas do not cover the cohort metric set")
+        revisions = {
+            item["metric_id"]: item["metric_revision"] for item in baseline_cohort["metric_set"]
+        }
         if any(
             row["baseline_configuration_id"] != baseline_run["configuration_id"]
             for row in deltas
         ):
             raise ValidationError(f"candidate {label} deltas use a different baseline configuration")
+        if any(
+            row.get("metric_revision") not in (None, revisions[row["metric_id"]])
+            for row in deltas
+        ):
+            raise ValidationError(f"candidate {label} deltas use a different metric revision")
         summary = canonical.require_canonical((attempt / "summary.json").read_bytes())
         attempt_context = canonical.require_canonical(
             (attempt / "execution-context.json").read_bytes()
@@ -1013,19 +1085,28 @@ def compare_bundles(
     if (output / "comparison.json").exists() and (output / "comparison.json").read_bytes() != payload:
         raise ValidationError("comparison output already exists with different bytes", path=str(output))
     (output / "comparison.json").write_bytes(payload)
-    rows = ["candidate,metric_id,mean,median,finite_count,delta,ci_low,ci_high,pairs,excluded,complete,label"]
+    buffer = io.StringIO(newline="")
+    writer = csv.writer(buffer)
+    writer.writerow(
+        [
+            "candidate", "metric_id", "mean", "median", "finite_count", "delta", "ci_low",
+            "ci_high", "pairs", "excluded", "complete", "label",
+        ]
+    )
     for candidate in records:
         for item in candidate["metrics"]:
             stats, delta = item["stats"], item["paired_delta"]
             interval = delta.get("confidence_interval") or {}
-            rows.append(",".join([
-                candidate["label"], item["metric_id"], str(stats.get("mean")), str(stats.get("median")),
-                str(stats.get("finite_count")), str(delta.get("delta")), str(interval.get("low")),
-                str(interval.get("high")), delta.get("finite_pair_count", ""),
-                json.dumps(delta.get("excluded", {}), sort_keys=True, separators=(",", ":")),
-                str(delta.get("complete")), str(delta.get("label")),
-            ]))
-    (output / "comparison.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+            writer.writerow(
+                [
+                    candidate["label"], item["metric_id"], stats.get("mean"), stats.get("median"),
+                    stats.get("finite_count"), delta.get("delta"), interval.get("low"),
+                    interval.get("high"), delta.get("finite_pair_count", ""),
+                    json.dumps(delta.get("excluded", {}), sort_keys=True, separators=(",", ":")),
+                    delta.get("complete"), delta.get("label"),
+                ]
+            )
+    (output / "comparison.csv").write_text(buffer.getvalue(), encoding="utf-8")
     markdown = [
         "# VoiceBank+DEMAND sealed paired comparison",
         "",
@@ -1051,6 +1132,98 @@ def compare_bundles(
     markdown.extend(["", record["claim_boundary"], ""])
     (output / "comparison.md").write_text("\n".join(markdown), encoding="utf-8")
     return record
+
+
+def export_per_case(
+    *, baseline: Path, candidates: Sequence[tuple[str, Path]], output: Path
+) -> dict[str, Any]:
+    """Write audio-free public per-case rows for the sealed comparison.
+
+    This is a projection, not a publishing approval: it copies no audio, keeps no host paths and
+    reuses the exact allowlisted public record schemas. The separate publishing gate stays closed.
+    """
+    from . import export
+    from .bundle import validate_bundle
+
+    def rows_for(label: str, bundle: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+        report = validate_bundle(bundle)
+        if not report.valid:
+            raise ValidationError(
+                f"cannot export an invalid bundle {label}: " + "; ".join(report.errors[:5])
+            )
+        attempts = ledger.find_attempts(bundle)
+        if len(attempts) != 1:
+            raise ValidationError(f"per-case export needs exactly one attempt in {label}")
+        attempt = attempts[0]
+        observations = canonical.parse_jsonl((attempt / "observations.jsonl").read_bytes())
+        score_rows = canonical.parse_jsonl((attempt / "score-rows.jsonl").read_bytes())
+        deltas_path = attempt / "paired-deltas.jsonl"
+        deltas = (
+            canonical.parse_jsonl(deltas_path.read_bytes()) if deltas_path.is_file() else []
+        )
+        return (
+            [export.project_public_record(row) for row in observations],
+            [export.project_public_record(row) for row in score_rows],
+            [export.project_public_record(row) for row in deltas],
+        )
+
+    labels = ["noisy-control", *[label for label, _ in candidates]]
+    if len(set(labels)) != len(labels):
+        raise ValidationError("per-case export labels must be unique")
+    if output.exists() and any(output.iterdir()):
+        raise ValidationError(f"per-case export output must be fresh/empty: {output}")
+    output.mkdir(parents=True, exist_ok=True)
+    files: list[dict[str, Any]] = []
+    records: list[dict[str, Any]] = []
+    baseline_observations, baseline_scores, baseline_deltas = rows_for("baseline", baseline)
+    for label, bundle in (("noisy-control", baseline), *candidates):
+        if label == "noisy-control" and bundle != baseline:
+            raise ValidationError("the noisy-control label is reserved for the sealed baseline")
+        if label == "noisy-control":
+            observations, score_rows, deltas = baseline_observations, baseline_scores, baseline_deltas
+        else:
+            observations, score_rows, deltas = rows_for(label, bundle)
+        entry: dict[str, Any] = {"label": label, "counts": {}, "files": {}}
+        for kind, rows in (
+            ("observations", observations),
+            ("score-rows", score_rows),
+            ("paired-deltas", deltas),
+        ):
+            payload = canonical.jsonl_bytes(rows)
+            name = f"{label}.{kind}.jsonl"
+            (output / name).write_bytes(payload)
+            digest = "sha256:" + hashlib.sha256(payload).hexdigest()
+            entry["counts"][kind] = str(len(rows))
+            entry["files"][kind] = {"path": name, "sha256": digest, "bytes": str(len(payload))}
+            files.append(entry["files"][kind])
+        records.append(entry)
+    cohort = canonical.require_canonical((baseline / "cohort.json").read_bytes())
+    index = {
+        "schema_id": "audio-bench/voicebank-per-case-export/0.1",
+        "identity_algorithm": canonical.JCS_IDENTITY_ALGORITHM,
+        "dataset_id": canonical.require_canonical((baseline / "dataset.json").read_bytes())[
+            "dataset_id"
+        ],
+        "comparison_cohort_id": cohort["comparison_cohort_id"],
+        "audio_included": False,
+        "public_playback": "not_authorized",
+        "candidates": records,
+        "files": files,
+        "claim_boundary": (
+            "audio-free per-case projection of sealed local evidence; not a publishing approval, "
+            "qualification, population inference or public-playback grant"
+        ),
+    }
+    index_payload = canonical.dumps(index)
+    (output / "index.json").write_bytes(index_payload)
+    return {
+        "output": str(output),
+        "candidates": [entry["label"] for entry in records],
+        "observations": sum(int(entry["counts"]["observations"]) for entry in records),
+        "score_rows": sum(int(entry["counts"]["score-rows"]) for entry in records),
+        "paired_deltas": sum(int(entry["counts"]["paired-deltas"]) for entry in records),
+        "index_digest": "sha256:" + hashlib.sha256(index_payload).hexdigest(),
+    }
 
 
 def _attempt_payloads(bundle: Path) -> dict[str, Any]:
@@ -1118,6 +1291,30 @@ def _metric_rows_match(left: Sequence[Mapping[str, Any]], right: Sequence[Mappin
     return True
 
 
+def _max_abs_float_delta(
+    left_rows: Sequence[Mapping[str, Any]], right_rows: Sequence[Mapping[str, Any]]
+) -> float:
+    """Largest absolute float difference between matching metric rows (0.0 when aligned exactly)."""
+    maximum = 0.0
+    for a, b in zip(left_rows, right_rows):
+        for key in ("value", "delta"):
+            if a.get(key) is None or b.get(key) is None:
+                continue
+            maximum = max(maximum, abs(float(a[key]) - float(b[key])))
+        for key in ("confidence_interval", "excluded"):
+            first, second = a.get(key) or {}, b.get(key) or {}
+            if not isinstance(first, Mapping) or not isinstance(second, Mapping):
+                continue
+            for name in first:
+                if name not in second:
+                    continue
+                try:
+                    maximum = max(maximum, abs(float(first[name]) - float(second[name])))
+                except (TypeError, ValueError):
+                    continue
+    return maximum
+
+
 def verify_reproduction(
     *, pairs: Sequence[tuple[str, Path, Path]], output: Path
 ) -> dict[str, Any]:
@@ -1129,12 +1326,26 @@ def verify_reproduction(
     schedules; audio digests, config/context bytes, cases, statuses and paired-delta structure
     must match exactly.
     """
+    if not pairs:
+        raise ValidationError("reproduction comparison needs at least one reference/rerun pair")
     results = []
     for label, reference, rerun in pairs:
         left = _attempt_payloads(reference)
         right = _attempt_payloads(rerun)
+        left_dataset = canonical.require_canonical((reference / "dataset.json").read_bytes())
+        right_dataset = canonical.require_canonical((rerun / "dataset.json").read_bytes())
+        left_cohort = canonical.require_canonical((reference / "cohort.json").read_bytes())
+        right_cohort = canonical.require_canonical((rerun / "cohort.json").read_bytes())
         checks: dict[str, bool] = {}
 
+        checks["dataset_id"] = left_dataset["dataset_id"] == right_dataset["dataset_id"]
+        checks["comparison_cohort_id"] = (
+            left_cohort["comparison_cohort_id"] == right_cohort["comparison_cohort_id"]
+        )
+        checks["metric_set"] = (
+            canonical.digest_of(left_cohort["metric_set"])
+            == canonical.digest_of(right_cohort["metric_set"])
+        )
         checks["configuration_id"] = left["configuration_id"] == right["configuration_id"]
         checks["provider_digest"] = left["provider_digest"] == right["provider_digest"]
         checks["effective_config"] = left["effective_config"] == right["effective_config"]
@@ -1196,6 +1407,11 @@ def verify_reproduction(
 
         checks["paired_deltas"] = deltas_match(left["paired_deltas"], right["paired_deltas"])
         checks["summary"] = left["summary"] == right["summary"]
+        max_float_delta = max(
+            _max_abs_float_delta(left["observations"], right["observations"]),
+            _max_abs_float_delta(left["score_rows"], right["score_rows"]),
+            _max_abs_float_delta(left["paired_deltas"], right["paired_deltas"]),
+        )
         results.append(
             {
                 "label": label,
@@ -1205,12 +1421,16 @@ def verify_reproduction(
                 "matched": all(checks.values()),
                 "observations": len(right["observations"]),
                 "paired_deltas": len(right["paired_deltas"]),
+                "max_abs_float_delta": max_float_delta,
             }
         )
     record = {
         "schema_id": "audio-bench/voicebank-reproduction/0.1",
         "identity_algorithm": canonical.JCS_IDENTITY_ALGORITHM,
         "float_tolerance_absolute": "1e-9",
+        "max_abs_float_delta_observed": max(
+            (item["max_abs_float_delta"] for item in results), default=0.0
+        ),
         "all_matched": all(item["matched"] for item in results),
         "claim_boundary": (
             "payload-level reproduction of a local sealed comparison; run ids, attempt ids, "

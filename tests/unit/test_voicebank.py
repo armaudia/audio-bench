@@ -256,9 +256,103 @@ def test_run_seals_control_and_candidate_with_paired_deltas(setup):
     assert all(item["paired_delta"]["finite_pair_count"] == "2" for item in comparison["candidates"][0]["metrics"])
     for name in ("comparison.json", "comparison.csv", "comparison.md"):
         assert (tmp_path / "comparison" / name).is_file()
+    import csv as csv_module
+
+    with (tmp_path / "comparison/comparison.csv").open(newline="") as handle:
+        parsed = list(csv_module.DictReader(handle))
+    assert len(parsed) == 4
+    assert set(parsed[0]) == {
+        "candidate", "metric_id", "mean", "median", "finite_count", "delta", "ci_low",
+        "ci_high", "pairs", "excluded", "complete", "label",
+    }
+    assert json.loads(parsed[0]["excluded"])["missing"] == "0"
     with pytest.raises(ValidationError, match="no sealed paired deltas"):
         voicebank.compare_bundles(
             baseline=control, candidates=[("control", control)], output=tmp_path / "bad"
+        )
+
+    exported = voicebank.export_per_case(
+        baseline=control,
+        candidates=[("speex", candidate)],
+        output=tmp_path / "per-case",
+    )
+    assert exported["observations"] == 16
+    assert exported["paired_deltas"] == 4
+    index = json.loads((tmp_path / "per-case/index.json").read_text())
+    assert index["audio_included"] is False
+    assert index["public_playback"] == "not_authorized"
+    assert index["candidates"][1]["label"] == "speex"
+    assert sorted(path.name for path in (tmp_path / "per-case").iterdir()) == [
+        "index.json",
+        "noisy-control.observations.jsonl",
+        "noisy-control.paired-deltas.jsonl",
+        "noisy-control.score-rows.jsonl",
+        "speex.observations.jsonl",
+        "speex.paired-deltas.jsonl",
+        "speex.score-rows.jsonl",
+    ]
+    projected = canonical.parse_jsonl(
+        (tmp_path / "per-case/speex.score-rows.jsonl").read_bytes()
+    )
+    assert projected[0]["schema_id"] == "audio-bench/public-score-row/0.1"
+    assert "attempt_id" in projected[0] and "run_id" in projected[0]
+    assert str(tmp_path) not in (tmp_path / "per-case/index.json").read_text()
+
+    from audio_bench.report import build_report
+
+    report = build_report(candidate, tmp_path / "report")
+    assert report["media_bytes"] == 0
+    assert report["rows"] == 1
+    assert (tmp_path / "report/data/rows.csv").is_file()
+
+
+def test_comparison_identity_helper_rejects_mixed_cohorts_and_revisions():
+    digest = lambda tag: "sha256:" + (tag * 64)[:64]
+    baseline_dataset = {"dataset_id": digest("a")}
+    baseline_cohort = {
+        "comparison_cohort_id": digest("b"),
+        "metric_set": [{"metric_id": "stoi", "metric_revision": "v1"}],
+    }
+    same = {
+        "dataset": {**baseline_dataset},
+        "cohort": {**baseline_cohort},
+        "run": {"comparison_cohort_id": digest("b")},
+    }
+    voicebank._require_same_comparison_identity(
+        baseline_dataset=baseline_dataset,
+        baseline_cohort=baseline_cohort,
+        label="ok",
+        **same,
+    )
+    with pytest.raises(ValidationError, match="different dataset"):
+        voicebank._require_same_comparison_identity(
+            baseline_dataset=baseline_dataset,
+            baseline_cohort=baseline_cohort,
+            dataset={"dataset_id": digest("c")},
+            cohort=same["cohort"],
+            run=same["run"],
+            label="bad",
+        )
+    with pytest.raises(ValidationError, match="different comparison cohort"):
+        voicebank._require_same_comparison_identity(
+            baseline_dataset=baseline_dataset,
+            baseline_cohort=baseline_cohort,
+            dataset=baseline_dataset,
+            cohort={"comparison_cohort_id": digest("c"), "metric_set": baseline_cohort["metric_set"]},
+            run=same["run"],
+            label="bad",
+        )
+    with pytest.raises(ValidationError, match="metric revisions"):
+        voicebank._require_same_comparison_identity(
+            baseline_dataset=baseline_dataset,
+            baseline_cohort=baseline_cohort,
+            dataset=baseline_dataset,
+            cohort={
+                "comparison_cohort_id": digest("b"),
+                "metric_set": [{"metric_id": "stoi", "metric_revision": "v2"}],
+            },
+            run=same["run"],
+            label="bad",
         )
 
 
@@ -275,6 +369,8 @@ def test_float_tolerance_and_status_are_checked():
     assert not voicebank._metric_rows_match(
         [row], [{**row, "execution_status": "failed", "reason": "backend_failure"}]
     )
+    with pytest.raises(ValidationError, match="at least one"):
+        voicebank.verify_reproduction(pairs=[], output=Path("/tmp/never-written"))
 
 
 @pytest.mark.sdk
