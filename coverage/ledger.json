@@ -202214,7 +202214,7 @@
     },
     "evidence_spec": {
       "path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/worktrees/audio-bench/ledger/EVIDENCE_SPEC.md",
-      "sha256": "sha256:f37ff1c0083f99387548b5369cdad0f55c2d31a9b75e422073b570cd80ca009c"
+      "sha256": "sha256:cf53b2db7c4cdb6b4e229858970d52209c0f7bad159eebd24b6a4357d96163da"
     },
     "plan_inventory": {
       "components": 437,
@@ -202223,12 +202223,11 @@
     },
     "swarm_tasks": {
       "path": "/Users/htsakanyan/workspace/audio/audioml/audio-benchmark-platform/plan/swarm/TASKS.json",
-      "sha256": "sha256:c18c1577f36a4e0b481c5ddd194bd81782278efe11a2d0a9be75faaf2237a75e",
+      "sha256": "sha256:c041906307e7dc21667f2438027b97c717f86b8caa5631c13ddf5796193068bb",
       "status_counts": {
-        "done": 506,
+        "done": 509,
         "in_progress": 1,
-        "queued": 12,
-        "review": 1
+        "queued": 10
       },
       "tasks": 520
     }
