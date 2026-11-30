@@ -103,6 +103,14 @@ def result_from_voicebank_bundle(bundle: Path) -> dict[str, Any]:
         "enh.wiener-reference.v0": "Classical Wiener reference",
         "bench.control.voicebank-passthrough.v0": "Noisy control (bit-exact passthrough)",
     }[provider_id]
+    baseline_ids = {
+        delta["baseline_configuration_id"] for delta in deltas.values()
+    }
+    if deltas and len(baseline_ids) != 1:
+        raise ValueError("VoiceBank paired deltas name different baseline configurations")
+    baseline_configuration_id = (
+        next(iter(baseline_ids)) if baseline_ids else run["configuration_id"]
+    )
     return {
         "submission_id": f"voicebank-{provider_id}",
         "result_id": run["run_id"] + ":" + run["attempt_id"],
@@ -124,7 +132,7 @@ def result_from_voicebank_bundle(bundle: Path) -> dict[str, Any]:
         },
         "metrics": metrics,
         "baseline": {
-            "configuration_id": run["configuration_id"],
+            "configuration_id": baseline_configuration_id,
             "paired_deltas": len(deltas),
             "claim_boundary": cohort.get("target_semantics"),
         },

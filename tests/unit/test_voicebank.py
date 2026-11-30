@@ -348,6 +348,12 @@ def test_run_seals_control_and_candidate_with_paired_deltas(setup):
     assert site_row["case_count"] == 2
     assert site_row["suite_id"] == "voicebank-demand-paired-v1"
     assert any(metric.get("paired_delta") is not None for metric in site_row["metrics"])
+    deltas_path = attempt / "paired-deltas.jsonl"
+    sealed = canonical.parse_jsonl(deltas_path.read_bytes())
+    assert site_row["baseline"]["configuration_id"] == sealed[0]["baseline_configuration_id"]
+    assert site_row["baseline"]["configuration_id"] != site_row["evidence"]["configuration_id"]
+    control_row = module.result_from_bundle(control)
+    assert control_row["baseline"]["configuration_id"] == control_row["evidence"]["configuration_id"]
 
 
 def test_comparison_identity_helper_rejects_mixed_cohorts_and_revisions():

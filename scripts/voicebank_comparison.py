@@ -61,11 +61,14 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def _display(path: Path) -> str:
-    """Keep local run records portable when the output is under the current directory."""
-    try:
-        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
-    except ValueError:
-        return str(path)
+    """Keep local run records portable relative to the repository, then the cwd."""
+    resolved = path.resolve()
+    for base in (ROOT.resolve(), Path.cwd().resolve()):
+        try:
+            return resolved.relative_to(base).as_posix()
+        except ValueError:
+            continue
+    return str(path)
 
 
 def _run(name: str, **kwargs) -> dict:

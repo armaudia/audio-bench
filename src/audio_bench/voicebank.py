@@ -1070,7 +1070,6 @@ def compare_bundles(
         records.append({
             "label": label,
             "provider_id": summary.get("provider_id"),
-            "bundle": str(bundle),
             "configuration_id": run["configuration_id"],
             "execution_context_id": attempt_context["execution_context_id"],
             "core_digest": canonical.require_canonical((attempt / "core.json").read_bytes())["core_digest"],
