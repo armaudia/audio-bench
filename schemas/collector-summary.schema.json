@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.audio-bench.invalid/collector-summary/0.1",
+  "title": "Local collector summary emitted by the native collector",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id", "sdk_build_id", "sdk_package_digest", "sdk_config_digest",
+    "provider_id", "mode", "frame_period_ns", "warmup_ms", "protocol_version",
+    "clock", "wall_ns", "collector_cpu_ns", "direct_child_cpu_ns",
+    "direct_child_max_rss_bytes", "collector_max_rss_bytes", "rss_semantics", "cases",
+    "execution_context_id", "workload_id", "stream_index", "label"
+  ],
+  "properties": {
+    "schema_id": { "const": "audio-bench/local-collector-summary/0.1" },
+    "sdk_build_id": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "sdk_package_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "sdk_config_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "provider_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+    "mode": { "enum": ["sequential", "paced"] },
+    "frame_period_ns": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "warmup_ms": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/safe_integer" },
+    "protocol_version": { "const": 1 },
+    "clock": { "const": "collector CLOCK_MONOTONIC" },
+    "wall_ns": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "collector_cpu_ns": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "direct_child_cpu_ns": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "direct_child_max_rss_bytes": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "collector_max_rss_bytes": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+    "rss_semantics": { "const": "per-process high-water marks; not process-tree peak" },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "source_samples", "accepted_samples", "produced_samples", "output_messages", "coverage"],
+        "properties": {
+          "case_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+          "source_samples": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+          "accepted_samples": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+          "produced_samples": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+          "output_messages": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/safe_integer" },
+          "coverage": { "enum": ["complete", "incomplete"] }
+        }
+      }
+    },
+    "execution_context_id": { "oneOf": [{ "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" }, { "type": "null" }] },
+    "workload_id": { "oneOf": [{ "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" }, { "type": "null" }] },
+    "stream_index": { "oneOf": [{ "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" }, { "type": "null" }] },
+    "label": { "const": "synthetic local collector evidence; not qualification" }
+  }
+}

@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from audio_bench.bundle import validate_bundle
-from audio_bench import __main__ as cli
+from audio_bench import __main__ as cli, canonical
 from audio_bench.report import build_report
 from audio_bench.smoke import run_sdk_smoke
 from audio_bench.errors import ValidationError
@@ -137,6 +137,47 @@ def test_installed_sdk_smoke_seals_valid_bundle_and_report(tmp_path):
     assert report["rows"] == 1
     assert report["media_bytes"] == 0
     assert "not_assessed" in (tmp_path / "report/index.html").read_text()
+
+
+@pytest.mark.sdk
+@pytest.mark.skipif(
+    not (SDK_PREFIX / "bin/audio_sdk_conformance").is_file()
+    or not (NATIVE_BUILD / "audio_bench_collect").is_file(),
+    reason="verified installed SDK/native build is not available",
+)
+@pytest.mark.parametrize("tampered", ["context", "collector", "pacing"])
+def test_bundle_rejects_tampered_execution_evidence(tmp_path, tampered):
+    bundle = tmp_path / "bundle"
+    run_sdk_smoke(
+        bundle,
+        native_build=NATIVE_BUILD,
+        sdk_prefix=SDK_PREFIX,
+        repository=ROOT,
+        workload_shape_id="paced.continuous.v1",
+    )
+    assert validate_bundle(bundle).valid
+
+    attempt = next((bundle / "runs").glob("*/*"))
+    if tampered == "context":
+        path = attempt / "execution-context.json"
+        record = json.loads(path.read_bytes())
+        record["eligibility"] = "diagnostic"
+        record["execution_context_id"] = canonical.content_id(record, "execution_context_id")
+        path.write_bytes(canonical.dumps(record))
+    elif tampered == "collector":
+        path = attempt / "collector-summary.json"
+        record = json.loads(path.read_bytes())
+        record["mode"] = "BOGUS"
+        path.write_bytes(canonical.dumps(record))
+    else:
+        path = next((attempt / "collector-output").glob("*.pacing.jsonl"))
+        record = json.loads(path.read_bytes().splitlines()[0])
+        record["frame"] = -1
+        path.write_bytes(canonical.dumps(record) + b"\n")
+
+    checked = validate_bundle(bundle)
+    assert not checked.valid
+    assert checked.errors
 
 
 @pytest.mark.sdk

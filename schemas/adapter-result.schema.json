@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.audio-bench.invalid/adapter-result/0.1",
+  "title": "Bounded audioml-adapter/1 single-attempt result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "protocol_id", "request_id", "status", "reason", "result_manifest_digest", "metrics", "assets"],
+  "properties": {
+    "schema_id": { "const": "audio-bench/adapter-result/0.1" },
+    "protocol_id": { "const": "audioml-adapter/1" },
+    "request_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+    "status": { "enum": ["completed", "failed", "blocked", "invalid", "not_run"] },
+    "reason": { "oneOf": [{ "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/reason" }, { "type": "null" }] },
+    "result_manifest_digest": { "oneOf": [{ "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" }, { "type": "null" }] },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": { "type": "number", "minimum": -1e12, "maximum": 1e12 }
+    },
+    "assets": { "type": "array", "uniqueItems": true, "items": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" } }
+  }
+}

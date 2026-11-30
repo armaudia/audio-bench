@@ -33,6 +33,7 @@ ALLOWED_TOP_LEVEL_FILES = {
     "export-candidate.json",
     "effective-config.json",
     "provider-descriptor.json",
+    "execution-context.json",
     "failure-evidence.json",
     "manifest.json",
 }
@@ -137,6 +138,14 @@ def validate_bundle(root: Path, *, validator: Validator | None = None) -> Bundle
     case_set = load("case-set.json", "case-set")
     intervals = load("scored-intervals.json", "scored-intervals")
     cohort = load("cohort.json", "cohort")
+    context_path = root / "execution-context.json"
+    if context_path.is_file():
+        try:
+            context = canonical.require_canonical(context_path.read_bytes(), path="execution-context.json")
+            validator.validate("execution-context", context, path="execution-context.json")
+            records["execution-context"] = context
+        except ValidationError as exc:
+            report.add(str(exc))
 
     shard_files = sorted(root.glob("cases-*.jsonl"))
     if not shard_files:
@@ -371,6 +380,77 @@ def validate_bundle(root: Path, *, validator: Validator | None = None) -> Bundle
                 report.add(f"{relative}: run cohort does not match cohort.json")
             if cohort is not None and core["comparison_cohort_id"] != cohort["comparison_cohort_id"]:
                 report.add(f"{relative}: core cohort does not match cohort.json")
+
+            root_context = records.get("execution-context")
+            if root_context is not None:
+                context_id = root_context["execution_context_id"]
+
+                def read_attempt_record(name: str, kind: str | None = None) -> tuple[dict[str, Any] | None, bytes]:
+                    path = attempt_dir / name
+                    label = f"{relative}/{name}"
+                    if not path.is_file():
+                        report.add(f"{label}: missing required execution-context record")
+                        return None, b""
+                    try:
+                        payload = path.read_bytes()
+                        record = canonical.require_canonical(payload, path=label)
+                        if kind is not None:
+                            validator.validate(kind, record, path=label)
+                        return record, payload
+                    except ValidationError as exc:
+                        report.add(str(exc))
+                        return None, b""
+
+                attempt_context, _ = read_attempt_record("execution-context.json", "execution-context")
+                attempt_start, _ = read_attempt_record("attempt-start.json")
+                workload_result, _ = read_attempt_record("workload-result.json", "workload-result")
+                collector_summary, collector_bytes = read_attempt_record(
+                    "collector-summary.json", "collector-summary"
+                )
+                summary_record, _ = read_attempt_record("summary.json")
+                if attempt_context is not None:
+                    if attempt_context["execution_context_id"] != context_id:
+                        report.add(f"{relative}: attempt execution context differs from bundle context")
+                    compatibility = root_context["compatibility_identity"]
+                    if compatibility["sdk_package_digest"] != run["sdk_package_digest"]:
+                        report.add(f"{relative}: context SDK package digest differs from run")
+                    if compatibility["sdk_config_digest"] != run["configuration_id"]:
+                        report.add(f"{relative}: context SDK config digest differs from run")
+                for name, record in (
+                    ("attempt-start.json", attempt_start),
+                    ("summary.json", summary_record),
+                ):
+                    if record is not None and record.get("execution_context_id") != context_id:
+                        report.add(f"{relative}/{name} does not reference the bundle execution context")
+                if collector_summary is not None:
+                    if collector_summary.get("execution_context_id") != context_id:
+                        report.add(f"{relative}: collector summary does not reference the bundle execution context")
+                    if collector_summary.get("workload_id") != root_context["workload_shape_id"]:
+                        report.add(f"{relative}: collector summary workload disagrees with the execution context")
+                pacing_digests: list[str] = []
+                for path in sorted((attempt_dir / "collector-output").glob("*.pacing.jsonl")):
+                    label = _rel(path, root)
+                    try:
+                        payload = path.read_bytes()
+                        for record in canonical.parse_jsonl(payload, path=label):
+                            validator.validate("pacing-record", record, path=label)
+                        pacing_digests.append("sha256:" + hashlib.sha256(payload).hexdigest())
+                    except ValidationError as exc:
+                        report.add(str(exc))
+                if workload_result is not None:
+                    if workload_result["execution_context_id"] != context_id:
+                        report.add(f"{relative}: workload result does not reference the bundle execution context")
+                    if attempt_context is not None:
+                        expected_digest = canonical.digest_of(attempt_context)
+                        if workload_result["execution_context_digest"] != expected_digest:
+                            report.add(f"{relative}: workload result context digest differs from the attempt context")
+                    if collector_bytes:
+                        expected = "sha256:" + hashlib.sha256(collector_bytes).hexdigest()
+                        if workload_result.get("collector_summary_digest") != expected:
+                            report.add(f"{relative}: workload result collector digest differs from the sealed summary")
+                    expected_pacing = canonical.digest_of(sorted(pacing_digests))
+                    if workload_result.get("pacing_digest") != expected_pacing:
+                        report.add(f"{relative}: workload result pacing digest differs from the sealed pacing rows")
             if case_set is not None:
                 missing_cases = set(entry["expected_case_ids"]) - {case["case_id"] for case in case_set["cases"]}
                 if missing_cases:

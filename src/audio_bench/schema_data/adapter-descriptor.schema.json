@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.audio-bench.invalid/adapter-descriptor/0.1",
+  "title": "Frozen audioml-adapter/1 descriptor; no host executable paths",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id", "identity_algorithm", "adapter_descriptor_id", "protocol_id",
+    "descriptor_id", "descriptor_digest", "entrypoint_id", "worker_command_id",
+    "cli", "workspace_root_id", "attempt_root_id", "writable_roots", "read_grants",
+    "sandbox_profile_digest", "deny_network", "downloads", "nested_sandbox_policy",
+    "production_callback", "registration", "assets", "status", "release_gate"
+  ],
+  "properties": {
+    "schema_id": { "const": "audio-bench/adapter-descriptor/0.1" },
+    "identity_algorithm": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/identity_algorithm" },
+    "adapter_descriptor_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "protocol_id": { "const": "audioml-adapter/1" },
+    "descriptor_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+    "descriptor_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "entrypoint_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+    "worker_command_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+    "cli": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["single_attempt", "request_flag", "result_flag"],
+      "properties": {
+        "single_attempt": { "const": true },
+        "request_flag": { "const": "--request" },
+        "result_flag": { "const": "--result" }
+      }
+    },
+    "workspace_root_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+    "attempt_root_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+    "writable_roots": { "type": "array", "uniqueItems": true, "items": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" } },
+    "read_grants": { "type": "array", "uniqueItems": true, "items": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" } },
+    "sandbox_profile_digest": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+    "deny_network": { "const": true },
+    "downloads": { "const": "denied" },
+    "nested_sandbox_policy": { "const": "fail_closed" },
+    "production_callback": { "const": "none" },
+    "registration": { "enum": ["registered", "unregistered"] },
+    "assets": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asset_id", "sha256", "byte_count", "rights_ref", "location_prefix"],
+        "properties": {
+          "asset_id": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+          "sha256": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" },
+          "byte_count": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" },
+          "rights_ref": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" },
+          "location_prefix": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._/-]{0,255}$" }
+        }
+      }
+    },
+    "status": { "const": "proposal_only_not_qualified" },
+    "release_gate": { "const": "DEFER" }
+  }
+}

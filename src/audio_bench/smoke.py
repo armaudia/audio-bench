@@ -20,7 +20,7 @@ from typing import Any
 
 import numpy as np
 
-from . import audio, canonical, ledger
+from . import audio, canonical, ledger, workloads
 from .errors import ValidationError
 from .scoring import case_input_from_arrays, score_case
 from .schemas import Validator
@@ -152,9 +152,16 @@ def _reconstruct_output(raw_path: Path, map_path: Path, count: int) -> np.ndarra
     raw = np.fromfile(raw_path, dtype="<f4")
     result = np.zeros(count, dtype=np.float32)
     covered = np.zeros(count, dtype=np.bool_)
-    for line in map_path.read_text(encoding="utf-8").splitlines():
-        interval = json.loads(line)
-        begin, end = int(interval["source_start"]), int(interval["source_end"])
+    intervals = [json.loads(line) for line in map_path.read_text(encoding="utf-8").splitlines()]
+    if not intervals:
+        raise ValidationError("collector source map is empty")
+    # Paced cases may reserve leading warm-up samples in the IPC sequence. The
+    # collector records that as a source-map origin; output reconstruction is
+    # relative to the first retained source sample, not to absolute sample zero.
+    origin = min(int(item["source_start"]) for item in intervals)
+    for interval in intervals:
+        begin = int(interval["source_start"]) - origin
+        end = int(interval["source_end"]) - origin
         output_offset = int(interval["output_offset_samples"]) + int(interval["valid_offset"])
         valid_count = int(interval["valid_count"])
         if begin < 0 or end > count or end - begin != valid_count or output_offset + valid_count > len(raw):
@@ -179,6 +186,10 @@ def run_sdk_smoke(
     repository: Path | None = None,
     plugin_path: Path | None = None,
     descriptor_path: Path | None = None,
+    workload_shape_id: str = "builtin.sequential.v1",
+    control_id: str | None = None,
+    ablation_id: str | None = None,
+    parent_configuration_id: str | None = None,
 ) -> dict[str, Any]:
     """Execute only an explicitly selected pinned built-in provider on synthetic fixtures.
 
@@ -197,6 +208,9 @@ def run_sdk_smoke(
         raise ValidationError("candidate plugins require both a library and descriptor")
     if plugin_path is None and provider_id not in {"speex.ns.v0", "dsp.highpass80.v0"}:
         raise ValidationError("non-built-in providers require an explicit candidate plugin")
+    shape = workloads.resolve(workload_shape_id)
+    if shape.protocol_id != workloads.NATIVE_PROTOCOL:
+        raise ValidationError("smoke supports only the frozen native workload contract")
     if plugin_path is not None:
         plugin_path = plugin_path.resolve(strict=True)
         descriptor_path = descriptor_path.resolve(strict=True)
@@ -230,6 +244,18 @@ def run_sdk_smoke(
     if provider_id not in configured_providers:
         raise ValidationError("effective config provider identity mismatch")
     configuration_id = "sha256:" + hashlib.sha256(effective_config).hexdigest()
+    validator = Validator()
+    execution_context = workloads.build_context(
+        workload_shape_id=workload_shape_id,
+        sdk_package_digest=checked_sdk["sha256"],
+        sdk_config_digest=configuration_id,
+        control_id=control_id,
+        ablation_id=ablation_id,
+        parent_configuration_id=parent_configuration_id,
+        validator=validator,
+    )
+    context_payload = canonical.dumps(execution_context)
+    context_id = execution_context["execution_context_id"]
     driver_descriptor = subprocess.run(
         [*metadata_command, "--descriptor"],
         check=True, capture_output=True, text=True, timeout=10,
@@ -294,6 +320,7 @@ def run_sdk_smoke(
         _copy_manifest(manifest, staging)
         (staging / "effective-config.json").write_bytes(effective_config)
         ledger.sealed_write(staging / "provider-descriptor.json", provider_descriptor_bytes)
+        ledger.sealed_write(staging / "execution-context.json", context_payload)
         for source_name, bundle_name in (
             ("cohort.json", "cohort.json"),
             ("preprocessing-recipe.json", "recipe-preprocessing.json"),
@@ -331,7 +358,8 @@ def run_sdk_smoke(
                 "expected_metric_ids": metrics,
                 "expected_artifact_paths": sorted([
                     "attempt-start.json", "effective-config.json", "environment.json",
-                    "provider-descriptor.json", "observations.jsonl", "outputs.jsonl",
+                    "provider-descriptor.json", "execution-context.json", "workload-result.json",
+                    "observations.jsonl", "outputs.jsonl",
                     "summary.json", "collector-summary.json", "collector-output/collector-summary.json",
                     *[f"rendered/{case_id}.wav" for case_id in case_ids],
                     *[f"source-maps/{case_id}.jsonl" for case_id in case_ids],
@@ -355,6 +383,8 @@ def run_sdk_smoke(
             "provider_id": provider_id,
             "configuration_id": configuration_id,
             "provider_digest": provider_digest,
+            "execution_context_id": context_id,
+            "workload_shape_id": workload_shape_id,
             "environment_digest": canonical.digest_of(environment_snapshot),
             "started_at": _utc_now(),
             "state": "execution_pending",
@@ -377,6 +407,8 @@ def run_sdk_smoke(
                 str(collector), "--driver", str(driver), "--provider", provider_id,
                 "--output-dir", str(native_output),
             ]
+            if shape.pacing_profile_id is not None:
+                command += ["--paced", "--warmup-ms", "10"]
             if plugin_path is not None:
                 command += ["--plugin", str(plugin_path), "--config-file", str(config_path),
                             "--descriptor-file", str(staging / "provider-descriptor.json")]
@@ -393,6 +425,20 @@ def run_sdk_smoke(
             for field, expected in expected_identity.items():
                 if collector_identity.get(field) != expected:
                     raise ValidationError(f"native collector identity mismatch: {field}; rebuild against the pinned SDK")
+            # Native frames stay frozen; the bench seals workload identity around the report.
+            collector_identity.update({
+                "execution_context_id": context_id,
+                "workload_id": workload_shape_id,
+                "stream_index": "0",
+                "label": "synthetic local collector evidence; not qualification",
+            })
+            validator.validate("collector-summary", collector_identity, path="collector-summary.json")
+            expected_mode = "paced" if shape.pacing_profile_id is not None else "sequential"
+            if collector_identity["mode"] != expected_mode:
+                raise ValidationError(f"collector mode disagrees with workload shape: {workload_shape_id}")
+            for pace_file in sorted(native_output.glob("*.pacing.jsonl")):
+                for record in canonical.parse_jsonl(pace_file.read_bytes(), path=str(pace_file)):
+                    validator.validate("pacing-record", record, path=str(pace_file))
 
             conformance = repository / "docs/task-evidence/artifacts/sdk-conformance"
             conformance_digest = canonical.digest_of({
@@ -444,6 +490,7 @@ def run_sdk_smoke(
             native_output = retained_native_output
             shutil.copyfile(staging / "effective-config.json", attempt / "effective-config.json")
             shutil.copyfile(staging / "provider-descriptor.json", attempt / "provider-descriptor.json")
+            shutil.copyfile(staging / "execution-context.json", attempt / "execution-context.json")
             ledger.sealed_write(attempt / "environment.json", canonical.dumps(environment_snapshot))
             rendered = attempt / "rendered"
             maps_dir = attempt / "source-maps"
@@ -494,18 +541,44 @@ def run_sdk_smoke(
                 })
             # The collector summary binds measured timing/resources. Its config digest is obtained
             # from the installed SDK and recorded by the native collector (validated below).
-            collector_summary = canonical.strict_loads((native_output / "collector-summary.json").read_bytes())
+            collector_summary = collector_identity
             config_digest = collector_summary.get("sdk_config_digest")
             if not isinstance(config_digest, str) or not canonical.is_digest(config_digest):
                 raise ValidationError("native collector summary lacks an SDK effective-config digest")
             if config_digest != configuration_id:
                 raise ValidationError("collector config digest differs from frozen effective configuration")
             ledger.sealed_write(attempt / "collector-summary.json", canonical.dumps(collector_summary))
+            pacing_digests = sorted(
+                ledger.sha256_bytes(path.read_bytes())
+                for path in sorted(native_output.glob("*.pacing.jsonl"))
+            )
+            workload_result = workloads.execute(
+                execution_context,
+                lambda _: {"execution_status": "passed", "reason": None},
+                validator=validator,
+            )
+            workload_result.update({
+                "execution_context_digest": workloads.context_digest(execution_context),
+                "configuration_id": configuration_id,
+                "provider_digest": provider_digest,
+                "collector_summary_digest": ledger.sha256_bytes(canonical.dumps(collector_summary)),
+                "pacing_digest": canonical.digest_of(pacing_digests),
+                "observation_count": str(len(observations)),
+                "output_count": str(len(outputs)),
+                "mode": expected_mode,
+                "pacing_profile_id": shape.pacing_profile_id,
+            })
+            ledger.sealed_write(attempt / "workload-result.json", canonical.dumps(workload_result))
             summary = {
                 "schema_id": "audio-bench/summary/0.1",
                 "label": "synthetic functional integration; not qualified",
                 "provider_id": provider_id,
                 "sdk_build_id": collector_summary["sdk_build_id"],
+                "execution_context_id": context_id,
+                "workload_shape_id": workload_shape_id,
+                "workload_result_digest": ledger.sha256_bytes(
+                    (attempt / "workload-result.json").read_bytes()
+                ),
                 "collector": collector_summary,
                 "finite_metric_counts": {
                     metric_id: sum(1 for row in observations if row["metric_id"] == metric_id and row["value"] is not None)
@@ -524,13 +597,15 @@ def run_sdk_smoke(
                 scored_interval_set_id=cohort["scored_interval_set_id"],
                 metric_set_digest=canonical.digest_of(cohort["metric_set"]),
                 registry_snapshot_id=request["registry_snapshot_id"],
-                validator=Validator(),
+                validator=validator,
             )
         destination.parent.mkdir(parents=True, exist_ok=True)
         os.rename(staging, destination)
     return {
         "bundle": str(destination),
         "provider_id": provider_id,
+        "workload_shape_id": workload_shape_id,
+        "execution_context_id": context_id,
         "cases": len(case_ids),
         "metrics_per_case": len(metrics),
         "status": "passed",

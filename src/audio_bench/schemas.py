@@ -45,6 +45,13 @@ SCHEMA_FILE_NAMES = {
     "impact-plan": "impact-plan.schema.json",
     "reconciliation-event": "reconciliation-event.schema.json",
     "latest-snapshot": "latest-snapshot.schema.json",
+    "execution-context": "execution-context.schema.json",
+    "adapter-descriptor": "adapter-descriptor.schema.json",
+    "adapter-result": "adapter-result.schema.json",
+    "collector-summary": "collector-summary.schema.json",
+    "pacing-record": "pacing-record.schema.json",
+    "paired-delta": "paired-delta.schema.json",
+    "workload-result": "workload-result.schema.json",
 }
 
 SDK_SCHEMA_FILES = {
@@ -61,6 +68,9 @@ IDENTITY_ID_FIELD = {
     "recipe": "recipe_id",
     "cohort": "comparison_cohort_id",
     "scored-intervals": "scored_interval_set_id",
+    "execution-context": "execution_context_id",
+    "adapter-descriptor": "adapter_descriptor_id",
+    "paired-delta": "paired_delta_id",
 }
 
 #: Dataset identity omits only its own ID. Encoded asset shards contain no dataset_id, and the
@@ -117,6 +127,26 @@ DIGEST_FIELDS = {
     ),
     "review": ("result_core_digest",),
     "export": ("public_core_digest", "public_descriptor_digest", "public_config_digest", "file_inventory[].sha256"),
+    "execution-context": (
+        "execution_context_id", "adapter_descriptor_digest", "sandbox_profile_digest",
+        "asset_identity[].sha256", "parent_configuration_id",
+        "compatibility_identity.sdk_package_digest", "compatibility_identity.sdk_config_digest",
+        "compatibility_identity.worker_command_digest",
+    ),
+    "adapter-descriptor": (
+        "adapter_descriptor_id", "descriptor_digest", "sandbox_profile_digest", "assets[].sha256",
+    ),
+    "adapter-result": ("result_manifest_digest",),
+    "collector-summary": (
+        "sdk_package_digest", "sdk_config_digest", "provider_digest", "execution_context_id",
+    ),
+    "paired-delta": (
+        "paired_delta_id", "candidate_configuration_id", "baseline_configuration_id",
+        "comparison_cohort_id",
+    ),
+    "workload-result": (
+        "execution_context_id", "execution_context_digest", "collector_summary_digest", "pacing_digest",
+    ),
 }
 
 
@@ -354,6 +384,57 @@ def check_semantics(kind: str, record: Any, *, path: str | None = None) -> None:
 
     if kind in IDENTITY_ID_FIELD:
         canonical.verify_content_id(record, IDENTITY_ID_FIELD[kind], path=path)
+
+    if kind in ("execution-context", "adapter-descriptor"):
+        for asset in record.get("asset_identity", record.get("assets", [])):
+            prefix = asset["location_prefix"]
+            if prefix.startswith("/") or "\\" in prefix or any(part in ("", ".", "..") for part in prefix.split("/")):
+                raise ValidationError(f"asset location_prefix is not a clean relative prefix: {prefix}", path=path)
+
+    if kind == "execution-context":
+        protocol = record["protocol_id"]
+        adapter_protocol = record["compatibility_identity"]["adapter_protocol_id"]
+        worker_digest = record["compatibility_identity"]["worker_command_digest"]
+        if protocol == "audioml-adapter/1":
+            if adapter_protocol != "audioml-adapter/1" or worker_digest is None:
+                raise ValidationError(
+                    "adapter protocol contexts require an adapter worker command digest", path=path
+                )
+        elif adapter_protocol is not None or worker_digest is not None:
+            raise ValidationError(
+                "native protocol contexts must not claim an adapter worker command", path=path
+            )
+        if record["cli"]["single_attempt"] is not True:
+            raise ValidationError("execution context must be single-attempt", path=path)
+
+    if kind == "adapter-descriptor":
+        if record["attempt_root_id"] not in record["writable_roots"]:
+            raise ValidationError("adapter descriptor must allow writes under the attempt root", path=path)
+        if record["status"] != "proposal_only_not_qualified":
+            raise ValidationError("adapter descriptors cannot assert qualification", path=path)
+
+    if kind == "paired-delta":
+        finite = int(record["finite_pair_count"])
+        complete = bool(record["complete"])
+        label = record["label"]
+        if (finite == 0) != (record["delta"] is None):
+            raise ValidationError("paired delta must be null exactly when no finite pairs exist", path=path)
+        if complete != (label == "full cohort paired comparison"):
+            raise ValidationError("complete paired delta must use the full-cohort label", path=path)
+        ci = record["confidence_interval"]
+        if finite == 0:
+            if ci is not None:
+                raise ValidationError("paired delta without finite pairs cannot have an interval", path=path)
+        elif ci is None or ci["low"] > ci["high"]:
+            raise ValidationError("paired delta with finite pairs needs an ordered interval", path=path)
+
+    if kind == "workload-result":
+        status = record["execution_status"]
+        reason = record.get("reason")
+        if status == "passed" and reason is not None:
+            raise ValidationError("passed workload result cannot carry a reason", path=path)
+        if status != "passed" and reason is None:
+            raise ValidationError(f"workload result {status} requires a reason", path=path)
 
     if kind == "dataset":
         shards = record["file_shards"]
