@@ -744,7 +744,7 @@ def run_candidate(
                 "execution_context_id": context_id,
                 "workload_id": workload_shape_id,
                 "stream_index": "0",
-                "label": "synthetic local collector evidence; not qualification",
+                "label": label,
             })
             validator.validate("collector-summary", collector_identity, path="collector-summary.json")
             if collector_identity["mode"] != "sequential":
@@ -760,6 +760,11 @@ def run_candidate(
             if sdk_digest != request["sdk_package_digest"]:
                 raise ValidationError("SDK archive changed since the pinned request")
             now = _utc_now()
+            binary_components = {
+                "driver_executable": _digest_file(driver),
+                "collector_executable": _digest_file(collector),
+                "candidate_plugin": _digest_file(plugin_path) if plugin_path is not None else None,
+            }
             run = {
                 "schema_id": "audio-bench/run/0.1",
                 "request_id": request_id,
@@ -774,9 +779,7 @@ def run_candidate(
                 "provider_digest": provider_digest,
                 "conformance_digest": conformance_digest,
                 "source_build_digest": canonical.digest_of({
-                    "driver_executable": _digest_file(driver),
-                    "collector_executable": _digest_file(collector),
-                    "candidate_plugin": _digest_file(plugin_path) if plugin_path is not None else None,
+                    **binary_components,
                     "native_sources": _native_source_digest(repository),
                 }),
                 "toolchain_lock_digest": _digest_file(repository / "toolchain-lock.json"),
@@ -882,6 +885,7 @@ def run_candidate(
                 "workload_shape_id": workload_shape_id,
                 "workload_result_digest": ledger.sha256_bytes((attempt / "workload-result.json").read_bytes()),
                 "collector": collector_identity,
+                "binary_components": binary_components,
                 "finite_metric_counts": {
                     metric_id: sum(
                         1 for row in observations
@@ -1324,6 +1328,7 @@ def _attempt_payloads(bundle: Path) -> dict[str, Any]:
             "attempt_status": summary.get("attempt_status"),
             "finite_metric_counts": summary.get("finite_metric_counts"),
             "paired_delta_count": summary.get("paired_delta_count"),
+            "binary_components": summary.get("binary_components"),
         },
     }
 

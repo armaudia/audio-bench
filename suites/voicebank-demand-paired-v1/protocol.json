@@ -1,8 +1,4 @@
 {
-  "aggregation": "per-utterance mean and median; deterministic 5000-draw bootstrap of the median, resampled within speaker; interval describes variation within this fixed cohort, not population uncertainty",
-  "bootstrap_draws": 5000,
-  "comparison_authority": "research-only; not authoritative for paired comparisons",
-  "authoritative_comparison": "audio_bench.aggregate.paired_summary() using audio_bench.stats.paired_bootstrap() with frozen seed 20261111 and 10000 draws",
   "cohort": "official VoiceBank+DEMAND test split; all 824 paired utterances",
   "dataset_id": "voicebank-demand-test-v1",
   "metrics": {
@@ -14,6 +10,5 @@
   "protocol_id": "voicebank-demand-paired-v1",
   "resampling": "scipy.signal.resample_poly(up=1, down=3, window=('kaiser', 5.0), padtype='constant')",
   "sample_rate_hz": 16000,
-  "scored_interval": "complete aligned utterance; no crop, VAD, loudness normalization, or silence trimming",
-  "seed": 20261117
+  "scored_interval": "complete aligned utterance; no crop, VAD, loudness normalization, or silence trimming"
 }

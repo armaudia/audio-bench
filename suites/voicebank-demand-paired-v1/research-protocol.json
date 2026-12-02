@@ -1,0 +1,7 @@
+{
+  "aggregation": "per-utterance mean and median; deterministic 5000-draw bootstrap of the median, resampled within speaker; interval describes variation within this fixed cohort, not population uncertainty",
+  "authoritative_comparison": "audio_bench.aggregate.paired_summary() using audio_bench.stats.paired_bootstrap() with frozen seed 20261111 and 10000 draws",
+  "bootstrap_draws": 5000,
+  "comparison_authority": "research-only; not authoritative for paired comparisons",
+  "seed": 20261117
+}

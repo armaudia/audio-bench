@@ -19,9 +19,10 @@ from audio_bench.errors import ValidationError
 def test_voicebank_protocol_is_pinned_to_full_test_cohort():
     assert voicebank.PROTOCOL["protocol_id"] == voicebank.SUITE_ID
     assert voicebank.PROTOCOL["dataset_id"] == voicebank.DATASET_ID
-    assert voicebank.PROTOCOL["bootstrap_draws"] == 5000
-    assert voicebank.PROTOCOL["comparison_authority"].startswith("research-only")
-    assert "paired_summary()" in voicebank.PROTOCOL["authoritative_comparison"]
+    assert "bootstrap_draws" not in voicebank.PROTOCOL
+    assert voicebank.RESEARCH_PROTOCOL["bootstrap_draws"] == 5000
+    assert voicebank.RESEARCH_PROTOCOL["comparison_authority"].startswith("research-only")
+    assert "paired_summary()" in voicebank.RESEARCH_PROTOCOL["authoritative_comparison"]
     cases = [json.loads(line) for line in (ROOT / "manifests/voicebank-demand/voicebank-demand-test-v1/cases-0000.jsonl").read_text().splitlines()]
     assert len(cases) == 824
     assert len({item["speaker_id"] for item in cases}) == 2
