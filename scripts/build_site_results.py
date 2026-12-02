@@ -11,7 +11,7 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -40,6 +40,16 @@ def _bundle_manifest_digest(bundle: Path) -> str:
     if not records:
         raise ValueError(f"bundle has no root manifest records: {bundle}")
     return canonical.digest_of({"root_manifest_records": records})
+
+
+def voicebank_baseline_configuration(
+    deltas: Mapping[str, Mapping[str, Any]], run_configuration_id: str
+) -> str:
+    """Resolve one baseline across sealed deltas; the control has no deltas and is its own."""
+    baseline_ids = {row["baseline_configuration_id"] for row in deltas.values()}
+    if len(baseline_ids) > 1:
+        raise ValueError("VoiceBank paired deltas name different baseline configurations")
+    return next(iter(baseline_ids)) if baseline_ids else run_configuration_id
 
 
 def result_from_voicebank_bundle(bundle: Path) -> dict[str, Any]:
@@ -105,13 +115,8 @@ def result_from_voicebank_bundle(bundle: Path) -> dict[str, Any]:
     }[provider_id]
     if not deltas and provider_id != "bench.control.voicebank-passthrough.v0":
         raise ValueError("non-control VoiceBank bundles require sealed paired deltas")
-    baseline_ids = {
-        delta["baseline_configuration_id"] for delta in deltas.values()
-    }
-    if deltas and len(baseline_ids) != 1:
-        raise ValueError("VoiceBank paired deltas name different baseline configurations")
-    baseline_configuration_id = (
-        next(iter(baseline_ids)) if baseline_ids else run["configuration_id"]
+    baseline_configuration_id = voicebank_baseline_configuration(
+        deltas, run["configuration_id"]
     )
     return {
         "submission_id": f"voicebank-{provider_id}",

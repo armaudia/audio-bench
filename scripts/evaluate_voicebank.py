@@ -37,6 +37,7 @@ DATASET_ID = "voicebank-demand-test-v1"
 SUITE_ID = "voicebank-demand-paired-v1"
 METRIC_IDS = ("si_sdr_db", "si_sdr_improvement_db", "stoi", "estoi")
 PROTOCOL = json.loads((ROOT / "suites/voicebank-demand-paired-v1/protocol.json").read_text(encoding="utf-8"))
+RESEARCH_PROTOCOL = json.loads((ROOT / "suites/voicebank-demand-paired-v1/research-protocol.json").read_text(encoding="utf-8"))
 
 
 def sha256_file(path: Path) -> str:
@@ -81,7 +82,7 @@ def _bootstrap(values: list[float], speakers: list[str], seed: int) -> tuple[flo
     rng = np.random.default_rng(seed)
     groups = [np.asarray([v for v, s in zip(values, speakers, strict=True) if s == speaker], dtype=np.float64)
               for speaker in sorted(set(speakers))]
-    samples = np.empty(int(PROTOCOL["bootstrap_draws"]), dtype=np.float64)
+    samples = np.empty(int(RESEARCH_PROTOCOL["bootstrap_draws"]), dtype=np.float64)
     for draw in range(len(samples)):
         resampled = np.concatenate([group[rng.integers(0, len(group), len(group))] for group in groups])
         samples[draw] = np.median(resampled)
@@ -202,7 +203,7 @@ def run_voicebank_candidate(*, native_build: Path, sdk_prefix: Path, cache_root:
         metric_rows = []
         for metric_id in METRIC_IDS:
             data = values[metric_id]
-            low, high = _bootstrap(data, speakers, PROTOCOL["seed"] + len(metric_rows))
+            low, high = _bootstrap(data, speakers, RESEARCH_PROTOCOL["seed"] + len(metric_rows))
             median = float(np.median(data))
             metric_rows.append({
                 "metric_id": metric_id,
@@ -264,8 +265,8 @@ def run_voicebank_candidate(*, native_build: Path, sdk_prefix: Path, cache_root:
             "dataset_manifest_digest": dataset_digest,
             "case_manifest_digest": sha256_file(case_manifest),
             "protocol_digest": protocol_digest,
-            "comparison_authority": PROTOCOL["comparison_authority"],
-            "authoritative_comparison": PROTOCOL["authoritative_comparison"],
+            "comparison_authority": RESEARCH_PROTOCOL["comparison_authority"],
+            "authoritative_comparison": RESEARCH_PROTOCOL["authoritative_comparison"],
             "harness_digest": harness_digest,
             "case_count": len(cases),
             "speaker_count": len(set(speakers)),

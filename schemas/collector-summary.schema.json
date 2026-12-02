@@ -48,6 +48,6 @@
     "execution_context_id": { "oneOf": [{ "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/digest" }, { "type": "null" }] },
     "workload_id": { "oneOf": [{ "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/bounded_id" }, { "type": "null" }] },
     "stream_index": { "oneOf": [{ "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/uint64_string" }, { "type": "null" }] },
-    "label": { "const": "synthetic local collector evidence; not qualification" }
+    "label": { "$ref": "https://schemas.audio-bench.invalid/defs/0.1#/$defs/display_text" }
   }
 }

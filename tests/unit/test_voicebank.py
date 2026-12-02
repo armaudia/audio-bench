@@ -366,6 +366,14 @@ def test_run_seals_control_and_candidate_with_paired_deltas(setup):
     )
     with pytest.raises(ValueError, match="require sealed paired deltas"):
         module.result_from_bundle(unpaired)
+    with pytest.raises(ValueError, match="different baseline"):
+        module.voicebank_baseline_configuration(
+            {
+                "stoi": {"baseline_configuration_id": "sha256:" + "1" * 64},
+                "estoi": {"baseline_configuration_id": "sha256:" + "2" * 64},
+            },
+            "sha256:" + "3" * 64,
+        )
 
 
 def test_comparison_identity_helper_rejects_mixed_cohorts_and_revisions():
