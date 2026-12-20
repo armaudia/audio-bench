@@ -1,262 +1,6 @@
 {
   "results": [
     {
-      "case_count": 4,
-      "category_id": "real-time-processing",
-      "dataset_id": "sha256:b5ff8fc7185216331ed004005189319cd0bc4e2ad538c87176ba6bac91504ce8",
-      "dataset_label": "Synthetic real-time load fixture (not speech-quality scoring)",
-      "display_name": "80 Hz high-pass filter",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:e07a144f650733adec56051e5bf9e16838edc07d84cc9700e21b8cf9faec5c7b",
-        "configuration_id": "sha256:44c6304e693a8b1a46306e730757de7bc509de4fdb03f4e36282de2cf7d3c8d3",
-        "dataset_manifest_digest": "sha256:99725cfd6675154d76e6b9ce625ef19531b4410742e55bb38724086fc2f88702",
-        "harness_digest": "sha256:f7452f524e4d918e4b6d5558c76bd079ae23f1994dd74580783e420bdc2e89b8",
-        "latency_budget_ms": 10,
-        "latency_semantics": "worst per-stream p99 completion lateness beyond the 10 ms frame schedule",
-        "memory_semantics": "sum of per-worker process peak RSS; not a simultaneous process-tree peak",
-        "profile_digest": "sha256:02ddea5d98d6d5eb23ef76676ed8218ccbc3dcaa732a2c705ca6223ce8408e15",
-        "runner_fingerprint": "macOS-27.2.1-arm64-arm-64bit / Python 3.12.16",
-        "sdk_package_digest": "sha256:aa514549dbed14f025552b35dc9cc120f4ac4f8670304e83b0af74daf32ef738",
-        "tested_stream_levels": [
-          {
-            "passed": true,
-            "streams": 1,
-            "worst_stream_p99_completion_lateness_ns": 2603000
-          },
-          {
-            "passed": true,
-            "streams": 2,
-            "worst_stream_p99_completion_lateness_ns": 2646000
-          },
-          {
-            "passed": true,
-            "streams": 4,
-            "worst_stream_p99_completion_lateness_ns": 2581000
-          },
-          {
-            "passed": true,
-            "streams": 8,
-            "worst_stream_p99_completion_lateness_ns": 2644000
-          },
-          {
-            "passed": true,
-            "streams": 16,
-            "worst_stream_p99_completion_lateness_ns": 2723000
-          }
-        ]
-      },
-      "metrics": [
-        {
-          "display_value": "0.0527 ms",
-          "finite_count": 1,
-          "label": "CPU time per 10 ms frame at capacity",
-          "mean": 0.05269890625,
-          "median": 0.05269890625,
-          "metric_id": "latency_ms",
-          "normalized_display_value": null,
-          "raw_display_value": "0.0527 ms",
-          "unit": "ms"
-        },
-        {
-          "display_value": "16 count",
-          "finite_count": 1,
-          "label": "Streams meeting 10 ms p99 budget",
-          "mean": 16,
-          "median": 16,
-          "metric_id": "max_tested_streams_at_latency_target",
-          "normalized_display_value": null,
-          "raw_display_value": "16 count",
-          "unit": "count"
-        },
-        {
-          "display_value": "2.723 ms",
-          "finite_count": 1,
-          "label": "Worst-stream p99 completion lateness",
-          "mean": 2.723,
-          "median": 2.723,
-          "metric_id": "p99_completion_lateness_ms",
-          "normalized_display_value": null,
-          "raw_display_value": "2.723 ms",
-          "unit": "ms"
-        },
-        {
-          "display_value": "0.08267 cores",
-          "finite_count": 1,
-          "label": "CPU use at capacity",
-          "mean": 0.08267145021266072,
-          "median": 0.08267145021266072,
-          "metric_id": "cpu_occupancy_cores",
-          "normalized_display_value": null,
-          "raw_display_value": "0.08267 cores",
-          "unit": "cores"
-        },
-        {
-          "display_value": "15.69 x real time",
-          "finite_count": 1,
-          "label": "Aggregate throughput at capacity",
-          "mean": 15.687507786304524,
-          "median": 15.687507786304524,
-          "metric_id": "throughput_audio_seconds_per_wall_second",
-          "normalized_display_value": null,
-          "raw_display_value": "15.69 x real time",
-          "unit": "x real time"
-        },
-        {
-          "display_value": "3.475e+07 bytes",
-          "finite_count": 1,
-          "label": "Sum of worker peak memory",
-          "mean": 34750464,
-          "median": 34750464,
-          "metric_id": "sum_worker_peak_rss_bytes",
-          "normalized_display_value": null,
-          "raw_display_value": "3.475e+07 bytes",
-          "unit": "bytes"
-        }
-      ],
-      "model_digest": null,
-      "provider_id": "dsp.highpass80.v0",
-      "result_id": "realtime:dsp.highpass80.v0:74a18dbe-8237-4e70-ac96-7f22f9b22214",
-      "result_status": "Measured · macOS arm64 synthetic load",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk",
-        "visibility": "public"
-      },
-      "submission_id": "first-party-highpass-paced",
-      "suite_id": "realtime-throughput-v1",
-      "task": "Filtering"
-    },
-    {
-      "case_count": 4,
-      "category_id": "real-time-processing",
-      "dataset_id": "sha256:b5ff8fc7185216331ed004005189319cd0bc4e2ad538c87176ba6bac91504ce8",
-      "dataset_label": "Synthetic real-time load fixture (not speech-quality scoring)",
-      "display_name": "SpeexDSP noise suppression",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:afa9abb18e39d32354345dcc45ea0f55da30db38ff942a5df658ab967d160c10",
-        "configuration_id": "sha256:de37eff9dc87bd971925cc17f7d0c02366c83947859fa048499368e5838bda29",
-        "dataset_manifest_digest": "sha256:99725cfd6675154d76e6b9ce625ef19531b4410742e55bb38724086fc2f88702",
-        "harness_digest": "sha256:f7452f524e4d918e4b6d5558c76bd079ae23f1994dd74580783e420bdc2e89b8",
-        "latency_budget_ms": 10,
-        "latency_semantics": "worst per-stream p99 completion lateness beyond the 10 ms frame schedule",
-        "memory_semantics": "sum of per-worker process peak RSS; not a simultaneous process-tree peak",
-        "profile_digest": "sha256:02ddea5d98d6d5eb23ef76676ed8218ccbc3dcaa732a2c705ca6223ce8408e15",
-        "runner_fingerprint": "macOS-27.2.1-arm64-arm-64bit / Python 3.12.16",
-        "sdk_package_digest": "sha256:aa514549dbed14f025552b35dc9cc120f4ac4f8670304e83b0af74daf32ef738",
-        "tested_stream_levels": [
-          {
-            "passed": true,
-            "streams": 1,
-            "worst_stream_p99_completion_lateness_ns": 2638000
-          },
-          {
-            "passed": true,
-            "streams": 2,
-            "worst_stream_p99_completion_lateness_ns": 2648000
-          },
-          {
-            "passed": true,
-            "streams": 4,
-            "worst_stream_p99_completion_lateness_ns": 2633000
-          },
-          {
-            "passed": true,
-            "streams": 8,
-            "worst_stream_p99_completion_lateness_ns": 3082000
-          },
-          {
-            "passed": true,
-            "streams": 16,
-            "worst_stream_p99_completion_lateness_ns": 3343000
-          }
-        ]
-      },
-      "metrics": [
-        {
-          "display_value": "0.07439 ms",
-          "finite_count": 1,
-          "label": "CPU time per 10 ms frame at capacity",
-          "mean": 0.0743859375,
-          "median": 0.0743859375,
-          "metric_id": "latency_ms",
-          "normalized_display_value": null,
-          "raw_display_value": "0.07439 ms",
-          "unit": "ms"
-        },
-        {
-          "display_value": "16 count",
-          "finite_count": 1,
-          "label": "Streams meeting 10 ms p99 budget",
-          "mean": 16,
-          "median": 16,
-          "metric_id": "max_tested_streams_at_latency_target",
-          "normalized_display_value": null,
-          "raw_display_value": "16 count",
-          "unit": "count"
-        },
-        {
-          "display_value": "3.343 ms",
-          "finite_count": 1,
-          "label": "Worst-stream p99 completion lateness",
-          "mean": 3.343,
-          "median": 3.343,
-          "metric_id": "p99_completion_lateness_ms",
-          "normalized_display_value": null,
-          "raw_display_value": "3.343 ms",
-          "unit": "ms"
-        },
-        {
-          "display_value": "0.1166 cores",
-          "finite_count": 1,
-          "label": "CPU use at capacity",
-          "mean": 0.11659857511040335,
-          "median": 0.11659857511040335,
-          "metric_id": "cpu_occupancy_cores",
-          "normalized_display_value": null,
-          "raw_display_value": "0.1166 cores",
-          "unit": "cores"
-        },
-        {
-          "display_value": "15.67 x real time",
-          "finite_count": 1,
-          "label": "Aggregate throughput at capacity",
-          "mean": 15.67481422283659,
-          "median": 15.67481422283659,
-          "metric_id": "throughput_audio_seconds_per_wall_second",
-          "normalized_display_value": null,
-          "raw_display_value": "15.67 x real time",
-          "unit": "x real time"
-        },
-        {
-          "display_value": "3.665e+07 bytes",
-          "finite_count": 1,
-          "label": "Sum of worker peak memory",
-          "mean": 36651008,
-          "median": 36651008,
-          "metric_id": "sum_worker_peak_rss_bytes",
-          "normalized_display_value": null,
-          "raw_display_value": "3.665e+07 bytes",
-          "unit": "bytes"
-        }
-      ],
-      "model_digest": null,
-      "provider_id": "speex.ns.v0",
-      "result_id": "realtime:speex.ns.v0:51d14d86-b5cd-4436-8449-fea63b643bb7",
-      "result_status": "Measured · macOS arm64 synthetic load",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk",
-        "visibility": "public"
-      },
-      "submission_id": "first-party-speex-paced",
-      "suite_id": "realtime-throughput-v1",
-      "task": "Filtering"
-    },
-    {
       "category_id": "sdk-reference",
       "dataset_id": "sha256:7ac0a069736bd8d14212c3cbbcc288a632524d75a95b3f1afd9e73572118ff73",
       "dataset_label": "SDK synthetic reference",
@@ -439,7 +183,7 @@
     {
       "category_id": "sdk-reference",
       "dataset_id": "sha256:f3293f15aa12a56e1c377f56ca93f0284221e1c5dde825ba893de4bfe37a3a42",
-      "dataset_label": "Native synthetic 1.25× playback fixture",
+      "dataset_label": "Native synthetic 1.25\u00d7 playback fixture",
       "display_name": "Bungee Basic time-scale modification",
       "evidence": {
         "bundle_manifest_digest": "sha256:f3293f15aa12a56e1c377f56ca93f0284221e1c5dde825ba893de4bfe37a3a42",
@@ -452,7 +196,7 @@
         {
           "display_value": "0.54595 ratio",
           "finite_count": 1,
-          "label": "Output peak at 1.25×",
+          "label": "Output peak at 1.25\u00d7",
           "median": 0.54595226,
           "metric_id": "peak_abs",
           "raw_display_value": "0.54595 ratio",
@@ -469,366 +213,6 @@
         "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/bungee-basic/native_report.json"
       },
       "submission_id": "bungee-basic",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-      "dataset_label": "Capture synthetic pairing",
-      "display_name": "Capture high-pass control",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "configuration_id": "sha256:20b12e3ac22d53d34b53487bcffbfa1ba1001436a9ced8473b35a4929feb1239",
-        "harness_digest": "sha256:79f2d0d7eef504804cc66c9c08d5db4a86a7d813b1751b9c98c27aa58034de27",
-        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "-2.0748 dB",
-          "finite_count": 1,
-          "label": "Output SI-SDR",
-          "median": -2.074829,
-          "metric_id": "si_sdr_db",
-          "raw_display_value": "-2.0748 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "-12.177 dB",
-          "finite_count": 1,
-          "label": "Change vs noisy input",
-          "median": -12.177303,
-          "metric_id": "si_sdr_improvement_db",
-          "raw_display_value": "-12.177 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "0 samples",
-          "finite_count": 1,
-          "label": "Missing samples",
-          "median": 0,
-          "metric_id": "dropped_samples",
-          "raw_display_value": "0 samples",
-          "unit": "samples"
-        }
-      ],
-      "provider_id": "pipe-capture-highpass-only",
-      "result_id": "reference:pipe-capture-highpass-only:cdd14373dbbd:0efd00609a37:a4929feb1239",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
-      },
-      "submission_id": "pipe-capture-highpass-only",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-      "dataset_label": "Capture synthetic pairing",
-      "display_name": "Capture identity control",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "configuration_id": "sha256:810bad56cd445adfb5c5612f012be410346084691badf09052c69f65bf7fd10d",
-        "harness_digest": "sha256:33f1f04e706a892fe46edbe8266f19f481f9e7d2b58365fb79c563e19cf77bca",
-        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "10.102 dB",
-          "finite_count": 1,
-          "label": "Output SI-SDR",
-          "median": 10.102474,
-          "metric_id": "si_sdr_db",
-          "raw_display_value": "10.102 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "0 dB",
-          "finite_count": 1,
-          "label": "Change vs noisy input",
-          "median": 0,
-          "metric_id": "si_sdr_improvement_db",
-          "raw_display_value": "0 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "0 samples",
-          "finite_count": 1,
-          "label": "Missing samples",
-          "median": 0,
-          "metric_id": "dropped_samples",
-          "raw_display_value": "0 samples",
-          "unit": "samples"
-        }
-      ],
-      "provider_id": "pipe-capture-identity",
-      "result_id": "reference:pipe-capture-identity:cdd14373dbbd:0efd00609a37:9f65bf7fd10d",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
-      },
-      "submission_id": "pipe-capture-identity",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-      "dataset_label": "Capture synthetic pairing",
-      "display_name": "Capture noise-suppression surrogate",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "configuration_id": "sha256:bba19189c5d61a3933bde6cfca0da3acaf61a077877421d4b029c0502eec556d",
-        "harness_digest": "sha256:b062f9a6a3cc493f7ec42f6a8b3fda42ad50eda2558f16f8906bb5a1ec601cb4",
-        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "4.6886 dB",
-          "finite_count": 1,
-          "label": "Output SI-SDR",
-          "median": 4.688612,
-          "metric_id": "si_sdr_db",
-          "raw_display_value": "4.6886 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "-5.4139 dB",
-          "finite_count": 1,
-          "label": "Change vs noisy input",
-          "median": -5.413862,
-          "metric_id": "si_sdr_improvement_db",
-          "raw_display_value": "-5.4139 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "0 samples",
-          "finite_count": 1,
-          "label": "Missing samples",
-          "median": 0,
-          "metric_id": "dropped_samples",
-          "raw_display_value": "0 samples",
-          "unit": "samples"
-        }
-      ],
-      "provider_id": "pipe-capture-ns-only",
-      "result_id": "reference:pipe-capture-ns-only:cdd14373dbbd:0efd00609a37:c0502eec556d",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
-      },
-      "submission_id": "pipe-capture-ns-only",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-      "dataset_label": "Capture synthetic pairing",
-      "display_name": "Capture peak limiter control",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "configuration_id": "sha256:9d39766db4b32230e5d1728afbe23bc7eb355795e1bb00fef936ee0cc735da88",
-        "harness_digest": "sha256:5b48ce0b3423291b7ce4613ae8f6a862f8e18ca56c6f9de0a92a99d2cedeb158",
-        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "10.102 dB",
-          "finite_count": 1,
-          "label": "Output SI-SDR",
-          "median": 10.102474,
-          "metric_id": "si_sdr_db",
-          "raw_display_value": "10.102 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "0 dB",
-          "finite_count": 1,
-          "label": "Change vs noisy input",
-          "median": 0,
-          "metric_id": "si_sdr_improvement_db",
-          "raw_display_value": "0 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "0 samples",
-          "finite_count": 1,
-          "label": "Missing samples",
-          "median": 0,
-          "metric_id": "dropped_samples",
-          "raw_display_value": "0 samples",
-          "unit": "samples"
-        }
-      ],
-      "provider_id": "pipe-capture-limiter-only",
-      "result_id": "reference:pipe-capture-limiter-only:cdd14373dbbd:0efd00609a37:ee0cc735da88",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
-      },
-      "submission_id": "pipe-capture-limiter-only",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-      "dataset_label": "Capture synthetic pairing",
-      "display_name": "Capture pipeline",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "configuration_id": "sha256:79a14f9e0e1977b0f5148d83786c88c918212b89dd4db0eda0df96a83f6badba",
-        "harness_digest": "sha256:e55dad3093afcd4e0b04401b0502bf2bc1893a4cb3288b23df08323659f3008b",
-        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "-3.2394 dB",
-          "finite_count": 1,
-          "label": "Output SI-SDR",
-          "median": -3.239449,
-          "metric_id": "si_sdr_db",
-          "raw_display_value": "-3.2394 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "-13.342 dB",
-          "finite_count": 1,
-          "label": "Change vs noisy input",
-          "median": -13.341923,
-          "metric_id": "si_sdr_improvement_db",
-          "raw_display_value": "-13.342 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "0 samples",
-          "finite_count": 1,
-          "label": "Missing samples",
-          "median": 0,
-          "metric_id": "dropped_samples",
-          "raw_display_value": "0 samples",
-          "unit": "samples"
-        }
-      ],
-      "provider_id": "pipe-capture-basic-chain",
-      "result_id": "reference:pipe-capture-basic-chain:cdd14373dbbd:0efd00609a37:96a83f6badba",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
-      },
-      "submission_id": "pipe-capture-basic-chain",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-      "dataset_label": "Capture synthetic pairing",
-      "display_name": "Capture pipeline with advisory tap",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "configuration_id": "sha256:51a835efdc5a53dfd53de4f7f785f3bd6a83ea19d9fcec4a1f4edc4acdbdf4a1",
-        "harness_digest": "sha256:3f9e52696660e1a1642b538c8c1a1544be91b6cf501769ebab6683ab6b089404",
-        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "-3.2394 dB",
-          "finite_count": 1,
-          "label": "Output SI-SDR",
-          "median": -3.239449,
-          "metric_id": "si_sdr_db",
-          "raw_display_value": "-3.2394 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "-13.342 dB",
-          "finite_count": 1,
-          "label": "Change vs noisy input",
-          "median": -13.341923,
-          "metric_id": "si_sdr_improvement_db",
-          "raw_display_value": "-13.342 dB",
-          "unit": "dB"
-        },
-        {
-          "display_value": "0 samples",
-          "finite_count": 1,
-          "label": "Missing samples",
-          "median": 0,
-          "metric_id": "dropped_samples",
-          "raw_display_value": "0 samples",
-          "unit": "samples"
-        }
-      ],
-      "provider_id": "pipe-capture-voice-focus",
-      "result_id": "reference:pipe-capture-voice-focus:cdd14373dbbd:0efd00609a37:dc4acdbdf4a1",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
-      },
-      "submission_id": "pipe-capture-voice-focus",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:b395b08417212cdf07988c359dde424e9ee011d5d961adfda0d668b8251be8b0",
-      "dataset_label": "Hard synthetic noise condition",
-      "display_name": "Classical Wiener denoising",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:b395b08417212cdf07988c359dde424e9ee011d5d961adfda0d668b8251be8b0",
-        "configuration_id": "sha256:fd855c510e0d7060d99747a5a3f554bb20d3070cb5d6c7cefb4206002637da5a",
-        "harness_digest": "sha256:b113254d85e437b59bdb3727b81924217930798dbd7ee60cd38157b0278c520f",
-        "source_report_digest": "sha256:b395b08417212cdf07988c359dde424e9ee011d5d961adfda0d668b8251be8b0",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "-3.4636 dB",
-          "finite_count": 1,
-          "label": "Output SI-SDR",
-          "median": -3.463559,
-          "metric_id": "si_sdr_db",
-          "raw_display_value": "-3.4636 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "classical-wiener-denoising",
-      "result_id": "reference:classical-wiener-denoising:cdd14373dbbd:68b8251be8b0:06002637da5a",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/classical-wiener-denoising/report.json"
-      },
-      "submission_id": "classical-wiener-denoising",
       "suite_id": "sdk-synthetic-reference-v1",
       "task": "SDK reference"
     },
@@ -870,6 +254,42 @@
     },
     {
       "category_id": "sdk-reference",
+      "dataset_id": "sha256:b395b08417212cdf07988c359dde424e9ee011d5d961adfda0d668b8251be8b0",
+      "dataset_label": "Hard synthetic noise condition",
+      "display_name": "Classical Wiener denoising",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:b395b08417212cdf07988c359dde424e9ee011d5d961adfda0d668b8251be8b0",
+        "configuration_id": "sha256:fd855c510e0d7060d99747a5a3f554bb20d3070cb5d6c7cefb4206002637da5a",
+        "harness_digest": "sha256:b113254d85e437b59bdb3727b81924217930798dbd7ee60cd38157b0278c520f",
+        "source_report_digest": "sha256:b395b08417212cdf07988c359dde424e9ee011d5d961adfda0d668b8251be8b0",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "-3.4636 dB",
+          "finite_count": 1,
+          "label": "Output SI-SDR",
+          "median": -3.463559,
+          "metric_id": "si_sdr_db",
+          "raw_display_value": "-3.4636 dB",
+          "unit": "dB"
+        }
+      ],
+      "provider_id": "classical-wiener-denoising",
+      "result_id": "reference:classical-wiener-denoising:cdd14373dbbd:68b8251be8b0:06002637da5a",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/classical-wiener-denoising/report.json"
+      },
+      "submission_id": "classical-wiener-denoising",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
       "dataset_id": "sha256:66f5a0d1a0778ec771842162aa38635cd96cbfd8a77b8ad24313304aff67b297",
       "dataset_label": "SDK synthetic reference",
       "display_name": "De-esser",
@@ -906,46 +326,37 @@
     },
     {
       "category_id": "sdk-reference",
-      "dataset_id": "sha256:ff69e229d35fa6cff3729f1ed66dfb277b9319e050adc7aa0e485337476986f4",
-      "dataset_label": "Eleven duplex timing and echo fixtures",
-      "display_name": "Duplex echo cancellation pipeline",
+      "dataset_id": "sha256:186639e731d78ea00939c5491311c599fb63d1c563777588ff186320aa311e4d",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Linear loudness normalization reference",
       "evidence": {
-        "bundle_manifest_digest": "sha256:ff69e229d35fa6cff3729f1ed66dfb277b9319e050adc7aa0e485337476986f4",
-        "configuration_id": "sha256:ad92de6a5a3681c384a9d5338d2b13ed27b8fde9896c3dc2e5e473ede34a855c",
-        "harness_digest": "sha256:7334aae98abd4bc0bf5fa967b42350c5301f48a3b52f8b74ed4eaf0e0ec830b7",
-        "source_report_digest": "sha256:ff69e229d35fa6cff3729f1ed66dfb277b9319e050adc7aa0e485337476986f4",
+        "bundle_manifest_digest": "sha256:186639e731d78ea00939c5491311c599fb63d1c563777588ff186320aa311e4d",
+        "configuration_id": "sha256:2339a1e8f34d5999d9edde740d0f806396c39d238f3d2b034cc64c7f1de21478",
+        "harness_digest": "sha256:a12ec777dcc8f5ff68a2112d0d555e2486360df6057cb8c7d510e8cdf7d16f64",
+        "source_report_digest": "sha256:186639e731d78ea00939c5491311c599fb63d1c563777588ff186320aa311e4d",
         "source_report_scope": "Synthetic task-local reference"
       },
       "metrics": [
         {
-          "display_value": "16.454 dB",
+          "display_value": "7.9e-05 dB",
           "finite_count": 1,
-          "label": "Echo-only converged ERLE",
-          "median": 16.453939,
-          "metric_id": "erle_db",
-          "raw_display_value": "16.454 dB",
+          "label": "Linear gain error",
+          "median": 7.9e-05,
+          "metric_id": "linear_gain_error_db",
+          "raw_display_value": "7.9e-05 dB",
           "unit": "dB"
-        },
-        {
-          "display_value": "0.98516 ratio",
-          "finite_count": 1,
-          "label": "Double-talk near-end ratio",
-          "median": 0.985161,
-          "metric_id": "near_end_ratio",
-          "raw_display_value": "0.98516 ratio",
-          "unit": "ratio"
         }
       ],
-      "provider_id": "pipe-duplex",
-      "result_id": "reference:pipe-duplex:cdd14373dbbd:5337476986f4:73ede34a855c",
+      "provider_id": "ebu-r128-ffmpeg-loudnorm",
+      "result_id": "reference:ebu-r128-ffmpeg-loudnorm:cdd14373dbbd:6320aa311e4d:4c7f1de21478",
       "result_status": "Pinned SDK fixture evidence",
       "runner_mode": "audio-bench",
       "source": {
         "repository": "armaudia/audio-sdk",
         "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-duplex/report.json"
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/ebu-r128-ffmpeg-loudnorm/report.json"
       },
-      "submission_id": "pipe-duplex",
+      "submission_id": "ebu-r128-ffmpeg-loudnorm",
       "suite_id": "sdk-synthetic-reference-v1",
       "task": "SDK reference"
     },
@@ -986,949 +397,132 @@
       "task": "SDK reference"
     },
     {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:c7cd3a0518c315a4871b011bd89d74d09207d2d5bf84105c5877a76bf158b2bf",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Fixed feedback gain margin",
+      "case_count": 4,
+      "category_id": "real-time-processing",
+      "dataset_id": "sha256:b5ff8fc7185216331ed004005189319cd0bc4e2ad538c87176ba6bac91504ce8",
+      "dataset_label": "Synthetic real-time load fixture (not speech-quality scoring)",
+      "display_name": "80 Hz high-pass filter",
       "evidence": {
-        "bundle_manifest_digest": "sha256:c7cd3a0518c315a4871b011bd89d74d09207d2d5bf84105c5877a76bf158b2bf",
-        "configuration_id": "sha256:7999509a0081dc5e1736702a40832dd7bdb7c030567bce1d3cc633e235a17d70",
-        "harness_digest": "sha256:b212bb35b72bdf2e9060a08530ba565a79c5e2b1cd2048d8632630e43359d49c",
-        "source_report_digest": "sha256:c7cd3a0518c315a4871b011bd89d74d09207d2d5bf84105c5877a76bf158b2bf",
-        "source_report_scope": "Synthetic task-local reference"
+        "bundle_manifest_digest": "sha256:e07a144f650733adec56051e5bf9e16838edc07d84cc9700e21b8cf9faec5c7b",
+        "configuration_id": "sha256:44c6304e693a8b1a46306e730757de7bc509de4fdb03f4e36282de2cf7d3c8d3",
+        "dataset_manifest_digest": "sha256:99725cfd6675154d76e6b9ce625ef19531b4410742e55bb38724086fc2f88702",
+        "harness_digest": "sha256:f7452f524e4d918e4b6d5558c76bd079ae23f1994dd74580783e420bdc2e89b8",
+        "latency_budget_ms": 10,
+        "latency_semantics": "worst per-stream p99 completion lateness beyond the 10 ms frame schedule",
+        "memory_semantics": "sum of per-worker process peak RSS; not a simultaneous process-tree peak",
+        "profile_digest": "sha256:02ddea5d98d6d5eb23ef76676ed8218ccbc3dcaa732a2c705ca6223ce8408e15",
+        "runner_fingerprint": "macOS-27.2.1-arm64-arm-64bit / Python 3.12.16",
+        "sdk_package_digest": "sha256:aa514549dbed14f025552b35dc9cc120f4ac4f8670304e83b0af74daf32ef738",
+        "tested_stream_levels": [
+          {
+            "passed": true,
+            "streams": 1,
+            "worst_stream_p99_completion_lateness_ns": 2603000
+          },
+          {
+            "passed": true,
+            "streams": 2,
+            "worst_stream_p99_completion_lateness_ns": 2646000
+          },
+          {
+            "passed": true,
+            "streams": 4,
+            "worst_stream_p99_completion_lateness_ns": 2581000
+          },
+          {
+            "passed": true,
+            "streams": 8,
+            "worst_stream_p99_completion_lateness_ns": 2644000
+          },
+          {
+            "passed": true,
+            "streams": 16,
+            "worst_stream_p99_completion_lateness_ns": 2723000
+          }
+        ]
       },
       "metrics": [
         {
-          "display_value": "1 ratio",
+          "display_value": "0.0527 ms",
           "finite_count": 1,
-          "label": "Correlation to scaled speech",
-          "median": 1,
-          "metric_id": "correlation_to_scaled_speech",
-          "raw_display_value": "1 ratio",
-          "unit": "ratio"
-        }
-      ],
-      "provider_id": "fixed-feedback-gain-margin",
-      "result_id": "reference:fixed-feedback-gain-margin:cdd14373dbbd:a76bf158b2bf:33e235a17d70",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/fixed-feedback-gain-margin/report.json"
-      },
-      "submission_id": "fixed-feedback-gain-margin",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:9a685e1868e8290aa99131d810aa919df5c64712f3eebba40ab754788624d3f9",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Full-band receive dynamic range control",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:9a685e1868e8290aa99131d810aa919df5c64712f3eebba40ab754788624d3f9",
-        "configuration_id": "sha256:c6ee82a90677fb7b91c5580adc904efaf13cbe409819e681aaab96de612d4206",
-        "harness_digest": "sha256:afe6865c097c44de74f3c92ab32400b9f135b81cdebd6179e3c3bfb2e758e15a",
-        "source_report_digest": "sha256:9a685e1868e8290aa99131d810aa919df5c64712f3eebba40ab754788624d3f9",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
+          "label": "CPU time per 10 ms frame at capacity",
+          "mean": 0.05269890625,
+          "median": 0.05269890625,
+          "metric_id": "latency_ms",
+          "normalized_display_value": null,
+          "raw_display_value": "0.0527 ms",
+          "unit": "ms"
+        },
         {
-          "display_value": "0.95 ratio",
+          "display_value": "16 count",
           "finite_count": 1,
-          "label": "Ceiling-probe output peak",
-          "median": 0.95,
-          "metric_id": "clamped_peak",
-          "raw_display_value": "0.95 ratio",
-          "unit": "ratio"
-        }
-      ],
-      "provider_id": "full-band-receive-drc",
-      "result_id": "reference:full-band-receive-drc:cdd14373dbbd:54788624d3f9:96de612d4206",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/full-band-receive-drc/report.json"
-      },
-      "submission_id": "full-band-receive-drc",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:3aefe97a4d6f7ba28ca5ab7111e0e3b83f623afd382bc50ece0f36868e881138",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Granular time-scale modification",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:3aefe97a4d6f7ba28ca5ab7111e0e3b83f623afd382bc50ece0f36868e881138",
-        "configuration_id": "sha256:95b556cebfb300c8bd8d6f8c16229e3b81b8cb9715fdf93efcb2ceb9268ca875",
-        "harness_digest": "sha256:279eb0918335d9df049b5a7968ace6343ceb7fefe3d4046598129a8032784221",
-        "source_report_digest": "sha256:3aefe97a4d6f7ba28ca5ab7111e0e3b83f623afd382bc50ece0f36868e881138",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "-57.04 samples",
-          "finite_count": 1,
-          "label": "Duration error with drift/rebuffer",
-          "median": -57.04010025062598,
-          "metric_id": "duration_error_with_drift_rebuffer",
-          "raw_display_value": "-57.04 samples",
-          "unit": "samples"
-        }
-      ],
-      "provider_id": "granular-tsm",
-      "result_id": "reference:granular-tsm:cdd14373dbbd:36868e881138:ceb9268ca875",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/granular-tsm/report.json"
-      },
-      "submission_id": "granular-tsm",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:0a711aa398be0f86559249781f429323cee2eaf31ced1585f5d8fc205248b323",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Linear interpolation packet-loss concealment",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:0a711aa398be0f86559249781f429323cee2eaf31ced1585f5d8fc205248b323",
-        "configuration_id": "sha256:b845755c488a9d6d7e2058a78642a5571dc2a0824d59c84b62bcbf656bbecb23",
-        "harness_digest": "sha256:9b0507126fd8ff3d7685ca6a7a321a83dd3813fb4de9d29769dbdaff59da886a",
-        "source_report_digest": "sha256:0a711aa398be0f86559249781f429323cee2eaf31ced1585f5d8fc205248b323",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "0.027524 ratio",
-          "finite_count": 1,
-          "label": "Concealed-region RMSE",
-          "median": 0.027524,
-          "metric_id": "concealed_rmse",
-          "raw_display_value": "0.027524 ratio",
-          "unit": "ratio"
-        }
-      ],
-      "provider_id": "linear-interpolation-plc",
-      "result_id": "reference:linear-interpolation-plc:cdd14373dbbd:fc205248b323:bf656bbecb23",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/linear-interpolation-plc/report.json"
-      },
-      "submission_id": "linear-interpolation-plc",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:186639e731d78ea00939c5491311c599fb63d1c563777588ff186320aa311e4d",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Linear loudness normalization reference",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:186639e731d78ea00939c5491311c599fb63d1c563777588ff186320aa311e4d",
-        "configuration_id": "sha256:2339a1e8f34d5999d9edde740d0f806396c39d238f3d2b034cc64c7f1de21478",
-        "harness_digest": "sha256:a12ec777dcc8f5ff68a2112d0d555e2486360df6057cb8c7d510e8cdf7d16f64",
-        "source_report_digest": "sha256:186639e731d78ea00939c5491311c599fb63d1c563777588ff186320aa311e4d",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "7.9e-05 dB",
-          "finite_count": 1,
-          "label": "Linear gain error",
-          "median": 0.000079,
-          "metric_id": "linear_gain_error_db",
-          "raw_display_value": "7.9e-05 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "ebu-r128-ffmpeg-loudnorm",
-      "result_id": "reference:ebu-r128-ffmpeg-loudnorm:cdd14373dbbd:6320aa311e4d:4c7f1de21478",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/ebu-r128-ffmpeg-loudnorm/report.json"
-      },
-      "submission_id": "ebu-r128-ffmpeg-loudnorm",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:73445d3ef8c79b9ec34f56d81797310d5a53366289a52824b325e726083ff23e",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Logistic feedback gain controller",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:73445d3ef8c79b9ec34f56d81797310d5a53366289a52824b325e726083ff23e",
-        "configuration_id": "sha256:67c67ab262361ca11a488789478b475fbf2bcd39aa8c5e76bbc9d60f316e2f69",
-        "harness_digest": "sha256:73de407c69bb08c7e26ab558b9a3fc29d8788d50feb5cd1a12869b2f5583862a",
-        "source_report_digest": "sha256:73445d3ef8c79b9ec34f56d81797310d5a53366289a52824b325e726083ff23e",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "0.9731 ratio",
-          "finite_count": 1,
-          "label": "Held-out precision",
-          "median": 0.9731,
-          "metric_id": "held_out_precision",
-          "raw_display_value": "0.9731 ratio",
-          "unit": "ratio"
-        }
-      ],
-      "provider_id": "logistic-feedback-gain-controller",
-      "result_id": "reference:logistic-feedback-gain-controller:cdd14373dbbd:e726083ff23e:d60f316e2f69",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/logistic-feedback-gain-controller/report.json"
-      },
-      "submission_id": "logistic-feedback-gain-controller",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:ad15c446442058b82c003f15527637edae02a819a2033b0f289bc89042b170b6",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "MDF residual echo postfilter",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:ad15c446442058b82c003f15527637edae02a819a2033b0f289bc89042b170b6",
-        "configuration_id": "sha256:1d9d55fe05ada86030874bb4ad55b5da93fad65817236a0b867a736fd49f729a",
-        "harness_digest": "sha256:a01492e1922fa7073455f8f8e5acd488d4f41823a0f9499b3b80c5784be8a03d",
-        "source_report_digest": "sha256:ad15c446442058b82c003f15527637edae02a819a2033b0f289bc89042b170b6",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "15.59 dB",
-          "finite_count": 1,
-          "label": "Echo-only ERLE",
-          "median": 15.590018,
-          "metric_id": "echo_only_erle",
-          "raw_display_value": "15.59 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "speex-mdf-residual-postfilter",
-      "result_id": "reference:speex-mdf-residual-postfilter:cdd14373dbbd:c89042b170b6:736fd49f729a",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/speex-mdf-residual-postfilter/report.json"
-      },
-      "submission_id": "speex-mdf-residual-postfilter",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:2910e9e986259a9de738822c35a2908e47a836a9daabc292118f6c7389988f6a",
-      "dataset_label": "Synthetic echo-only reference",
-      "display_name": "NLMS echo cancellation",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:2910e9e986259a9de738822c35a2908e47a836a9daabc292118f6c7389988f6a",
-        "configuration_id": "sha256:800bc621185aff7a6a6deacd996ebe65b3ed6cebd00e2d769a519f71d2a99139",
-        "harness_digest": "sha256:49f31a44261c9b1e3427c2f060ed8d18f2c6d83b6976a7cace9e2be9f3011538",
-        "source_report_digest": "sha256:2910e9e986259a9de738822c35a2908e47a836a9daabc292118f6c7389988f6a",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "35.17 dB",
-          "finite_count": 1,
-          "label": "Echo-only ERLE",
-          "median": 35.17011745522603,
-          "metric_id": "erle_db",
-          "raw_display_value": "35.17 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "nlms-aec",
-      "result_id": "reference:nlms-aec:cdd14373dbbd:6c7389988f6a:9f71d2a99139",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/nlms-aec/report.json"
-      },
-      "submission_id": "nlms-aec",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:c80db3087434ed0e8d5755b037e052ff3dfa5ae03d582f858ba76526253e99dd",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Narrow biquad notch",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:c80db3087434ed0e8d5755b037e052ff3dfa5ae03d582f858ba76526253e99dd",
-        "configuration_id": "sha256:2343df0787a3b7ec3eae68de800e109404a360085e154aa2f0282c18b3510019",
-        "harness_digest": "sha256:aab508bb2497eb381a1618aa5a6e98986c8961bec6d1985b8fe61574e0a3d37c",
-        "source_report_digest": "sha256:c80db3087434ed0e8d5755b037e052ff3dfa5ae03d582f858ba76526253e99dd",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "0.99976 ratio",
-          "finite_count": 1,
-          "label": "Clean-speech envelope correlation",
-          "median": 0.999763,
-          "metric_id": "clean_speech_envelope_correlation",
-          "raw_display_value": "0.99976 ratio",
-          "unit": "ratio"
-        }
-      ],
-      "provider_id": "narrow-biquad-notch",
-      "result_id": "reference:narrow-biquad-notch:cdd14373dbbd:6526253e99dd:2c18b3510019",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/narrow-biquad-notch/report.json"
-      },
-      "submission_id": "narrow-biquad-notch",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:90840821a6cb0de58efcf7e146fb014871e5f794c034ca5e559be848337b0d93",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "OLA/SOLA time-scale modification",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:90840821a6cb0de58efcf7e146fb014871e5f794c034ca5e559be848337b0d93",
-        "configuration_id": "sha256:e16c12855fe979ff75eda615ff024c70f3f80d41d40ac903b172159cab47294d",
-        "harness_digest": "sha256:830817e49f96e66c1bfb7c2e0e52d73a4f2999f56ea0f48c88e5c12c3c94b1a9",
-        "source_report_digest": "sha256:90840821a6cb0de58efcf7e146fb014871e5f794c034ca5e559be848337b0d93",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "-185.04 samples",
-          "finite_count": 1,
-          "label": "Duration error with drift/rebuffer",
-          "median": -185.04010025062598,
-          "metric_id": "duration_error_with_drift_rebuffer",
-          "raw_display_value": "-185.04 samples",
-          "unit": "samples"
-        }
-      ],
-      "provider_id": "ola-sola",
-      "result_id": "reference:ola-sola:cdd14373dbbd:e848337b0d93:159cab47294d",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/ola-sola/report.json"
-      },
-      "submission_id": "ola-sola",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:2b9be2488c4b0f82f417abd3e131c840729856937ed8239f2645beeaa30d7e61",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Offline mono WPE",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:2b9be2488c4b0f82f417abd3e131c840729856937ed8239f2645beeaa30d7e61",
-        "configuration_id": "sha256:8dea96b6e28015bb390e11062c15fcb74881dae6a094356ddd8520cf8a71828f",
-        "harness_digest": "sha256:2358e78d4d73798c07304f6d6b202b2e46daa2486c7add705cc78a46d33facc8",
-        "source_report_digest": "sha256:2b9be2488c4b0f82f417abd3e131c840729856937ed8239f2645beeaa30d7e61",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "1.7435 dB",
-          "finite_count": 1,
-          "label": "Long-room SI-SDR change",
-          "median": 1.743472,
-          "metric_id": "long_room_si_sdr_change",
-          "raw_display_value": "1.7435 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "offline-mono-wpe",
-      "result_id": "reference:offline-mono-wpe:cdd14373dbbd:beeaa30d7e61:20cf8a71828f",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/offline-mono-wpe/report.json"
-      },
-      "submission_id": "offline-mono-wpe",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:4362c19cfd0633450af24bf9bc5124dbe2a90c9ad48164edf08b377c24ec8fba",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Offline multichannel WPE",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:4362c19cfd0633450af24bf9bc5124dbe2a90c9ad48164edf08b377c24ec8fba",
-        "configuration_id": "sha256:9d4346babe237549e2927fabb2f9cf67e697c0430dc30f98a30a61c6e7020727",
-        "harness_digest": "sha256:fe57e2e8f8055cf0144aca20565489e7ca4395244b25552f3246da6ee3537005",
-        "source_report_digest": "sha256:4362c19cfd0633450af24bf9bc5124dbe2a90c9ad48164edf08b377c24ec8fba",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "21.707 dB",
-          "finite_count": 1,
-          "label": "Clean near-end SI-SDR",
-          "median": 21.707406,
-          "metric_id": "clean_preservation_si_sdr_db",
-          "raw_display_value": "21.707 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "offline-multichannel-wpe",
-      "result_id": "reference:offline-multichannel-wpe:cdd14373dbbd:377c24ec8fba:61c6e7020727",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/offline-multichannel-wpe/report.json"
-      },
-      "submission_id": "offline-multichannel-wpe",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:77d5268a5b4e5c798fcbae5ef0d23dcf6008ed3534523d15fb21806fbb36fdd4",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Online mono WPE",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:77d5268a5b4e5c798fcbae5ef0d23dcf6008ed3534523d15fb21806fbb36fdd4",
-        "configuration_id": "sha256:d3f41509ccf160c6a9a17b030459e9453c637c09fce4d2efa5b2f256e7ff93ed",
-        "harness_digest": "sha256:a1ffeba86d2d9424a79959fc047bf5a8d77019809f8f61815e0a60b4e188ebc5",
-        "source_report_digest": "sha256:77d5268a5b4e5c798fcbae5ef0d23dcf6008ed3534523d15fb21806fbb36fdd4",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "0.1058 dB",
-          "finite_count": 1,
-          "label": "Long-room causal SI-SDR change",
-          "median": 0.105803,
-          "metric_id": "long_room_causal_si_sdr_change",
-          "raw_display_value": "0.1058 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "online-mono-wpe-reference",
-      "result_id": "reference:online-mono-wpe-reference:cdd14373dbbd:806fbb36fdd4:f256e7ff93ed",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/online-mono-wpe-reference/report.json"
-      },
-      "submission_id": "online-mono-wpe-reference",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:df76b6e78ab86bc21609d3a93d53bc175b9281962396cc3bf1acf8ea2d994e6f",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Online multichannel WPE",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:df76b6e78ab86bc21609d3a93d53bc175b9281962396cc3bf1acf8ea2d994e6f",
-        "configuration_id": "sha256:43c09b54f7e231b495e3c72f424b4034b61e5715f99cf405cb7f99153b6e8998",
-        "harness_digest": "sha256:821233b41923487175a7421b75bebd547fbefb575c602784ea4967a156c5007a",
-        "source_report_digest": "sha256:df76b6e78ab86bc21609d3a93d53bc175b9281962396cc3bf1acf8ea2d994e6f",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "-1.1361 dB",
-          "finite_count": 1,
-          "label": "Long-room causal SI-SDR change",
-          "median": -1.136101,
-          "metric_id": "long_room_causal_si_sdr_change",
-          "raw_display_value": "-1.1361 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "online-multichannel-wpe",
-      "result_id": "reference:online-multichannel-wpe:cdd14373dbbd:f8ea2d994e6f:99153b6e8998",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/online-multichannel-wpe/report.json"
-      },
-      "submission_id": "online-multichannel-wpe",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:c8126e10ec682b6960bc379a2d5a5db9222abedcd37b6fe62d176c47e07de614",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "PSOLA/Praat time-scale modification",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:c8126e10ec682b6960bc379a2d5a5db9222abedcd37b6fe62d176c47e07de614",
-        "configuration_id": "sha256:40b3d0bbd39210720dc19dde22f97465d1fc559bfd6778c37c60ca5f8ec232e1",
-        "harness_digest": "sha256:35026281c2dd259df7b43048ab711b3e1de1da8cb07cdfaf9f3abcf8e4feba4a",
-        "source_report_digest": "sha256:c8126e10ec682b6960bc379a2d5a5db9222abedcd37b6fe62d176c47e07de614",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "-26.04 samples",
-          "finite_count": 1,
-          "label": "Duration error with drift/rebuffer",
-          "median": -26.040100250625983,
-          "metric_id": "duration_error_with_drift_rebuffer",
-          "raw_display_value": "-26.04 samples",
-          "unit": "samples"
-        }
-      ],
-      "provider_id": "psola-praat",
-      "result_id": "reference:psola-praat:cdd14373dbbd:6c47e07de614:ca5f8ec232e1",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/psola-praat/report.json"
-      },
-      "submission_id": "psola-praat",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:114f0107fc06176857157801f127a22e88639204b488cd2267bf80ee9b467445",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Pitch-period repeat packet-loss concealment",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:114f0107fc06176857157801f127a22e88639204b488cd2267bf80ee9b467445",
-        "configuration_id": "sha256:5aa84601756ae3c851e0aba007c1ee82b67f7359418025810f6f3f66896445f3",
-        "harness_digest": "sha256:c436f49ecd4659ce448e14d41839de98f38de5aabc679577f9eaf83a7b89e8dc",
-        "source_report_digest": "sha256:114f0107fc06176857157801f127a22e88639204b488cd2267bf80ee9b467445",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "13.781 dB",
-          "finite_count": 1,
-          "label": "Autoregressive-control comparison SI-SDR",
-          "median": 13.781399,
-          "metric_id": "autoreg_control_si_sdr",
-          "raw_display_value": "13.781 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "pitch-period-repeat-plc",
-      "result_id": "reference:pitch-period-repeat-plc:cdd14373dbbd:80ee9b467445:3f66896445f3",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pitch-period-repeat-plc/report.json"
-      },
-      "submission_id": "pitch-period-repeat-plc",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:3fd2611c1b4619fab5858a78ee62920b66fd7acfb6aaac79b613dffd169e3b25",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "RLS echo cancellation",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:3fd2611c1b4619fab5858a78ee62920b66fd7acfb6aaac79b613dffd169e3b25",
-        "configuration_id": "sha256:87a216c74f370be17d9b19d20958bf555c6d916a3ba5cbe1c16fff45b0417f0d",
-        "harness_digest": "sha256:12b2fb70c8f8cb123980bb440a4a8ecb69b81fabffcea56c6164d2e7b86232cf",
-        "source_report_digest": "sha256:3fd2611c1b4619fab5858a78ee62920b66fd7acfb6aaac79b613dffd169e3b25",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "40.548 dB",
-          "finite_count": 1,
-          "label": "Single-talk ERLE",
-          "median": 40.54805767441976,
-          "metric_id": "erle_db",
-          "raw_display_value": "40.548 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "rls-aec",
-      "result_id": "reference:rls-aec:cdd14373dbbd:dffd169e3b25:ff45b0417f0d",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/rls-aec/report.json"
-      },
-      "submission_id": "rls-aec",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:94cc863242f8b7b0320ae670cd24722ce197e6c588bfe8bb498bfa8ae0684fce",
-      "dataset_label": "Synthetic echo-only reference",
-      "display_name": "RLS-to-NLMS echo cancellation",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:94cc863242f8b7b0320ae670cd24722ce197e6c588bfe8bb498bfa8ae0684fce",
-        "configuration_id": "sha256:ea64f3c0ef879575abe3bab89d4414209bbec4961f3e1c73a4378ed628028854",
-        "harness_digest": "sha256:af97a9211b86480cb0eafad334cb6f02368393b7cb8680369ccbd7bf944a2f6d",
-        "source_report_digest": "sha256:94cc863242f8b7b0320ae670cd24722ce197e6c588bfe8bb498bfa8ae0684fce",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "40.301 dB",
-          "finite_count": 1,
-          "label": "Echo-only ERLE",
-          "median": 40.30114780507014,
-          "metric_id": "erle_db",
-          "raw_display_value": "40.301 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "fixed-rls-to-nlms-aec",
-      "result_id": "reference:fixed-rls-to-nlms-aec:cdd14373dbbd:fa8ae0684fce:8ed628028854",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/fixed-rls-to-nlms-aec/report.json"
-      },
-      "submission_id": "fixed-rls-to-nlms-aec",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:988e0686c884246aa1c5943588db3125b8dfdc45f766f6b80bbbcd9e6e7e66c1",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "RNNoise-style probability fixture",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:988e0686c884246aa1c5943588db3125b8dfdc45f766f6b80bbbcd9e6e7e66c1",
-        "configuration_id": "sha256:7d1343921b604ff8f21508fda3e709760641ac46e755d67f5274fc0d83a3f655",
-        "harness_digest": "sha256:7590ea4c359f9547a8ce9d0a572695f0714d8e2c1ffa0a5258dc252261c4f934",
-        "source_report_digest": "sha256:988e0686c884246aa1c5943588db3125b8dfdc45f766f6b80bbbcd9e6e7e66c1",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "122 count",
-          "finite_count": 1,
-          "label": "Detected speech frames",
-          "median": 122,
-          "metric_id": "detected_frames",
-          "raw_display_value": "122 count",
-          "unit": "count"
-        }
-      ],
-      "provider_id": "rnnoise-speech-probability",
-      "result_id": "reference:rnnoise-speech-probability:cdd14373dbbd:cd9e6e7e66c1:fc0d83a3f655",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/rnnoise-speech-probability/report.json"
-      },
-      "submission_id": "rnnoise-speech-probability",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:a0a81ae8ff9d7d966b1a47d6ac001f14fc0c4a7a82be316c8f5522ed06c37e2a",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Ridge static gain",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:a0a81ae8ff9d7d966b1a47d6ac001f14fc0c4a7a82be316c8f5522ed06c37e2a",
-        "configuration_id": "sha256:404112bc5dcc57cb803f645c95147337d55bf48c544bdd532133bdb61f803f24",
-        "harness_digest": "sha256:461b3a19a052bdf6fbe97149c61343fdd41569e26400aee555c7cf2173e8d8d3",
-        "source_report_digest": "sha256:a0a81ae8ff9d7d966b1a47d6ac001f14fc0c4a7a82be316c8f5522ed06c37e2a",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "0.85 ratio",
-          "finite_count": 1,
-          "label": "Impulse output peak",
-          "median": 0.85,
-          "metric_id": "impulse_output_peak",
-          "raw_display_value": "0.85 ratio",
-          "unit": "ratio"
-        }
-      ],
-      "provider_id": "ridge-static-gain",
-      "result_id": "reference:ridge-static-gain:cdd14373dbbd:22ed06c37e2a:bdb61f803f24",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/ridge-static-gain/report.json"
-      },
-      "submission_id": "ridge-static-gain",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:64428914ee08309ab0bb3e18eec739d59f543711f342e488673ddd6246fe21ec",
-      "dataset_label": "Synthetic drain and provider switching",
-      "display_name": "Session loopback and switching",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:64428914ee08309ab0bb3e18eec739d59f543711f342e488673ddd6246fe21ec",
-        "configuration_id": "sha256:3a5aa54a73bfd41821200496bfb1d0902990f731fa7a5d9c9ee9c7a2a8c68e93",
-        "harness_digest": "sha256:e3abb03a745028691b6e68e6fe6e8924c2c145120b02cab07919dc736e5bd579",
-        "source_report_digest": "sha256:64428914ee08309ab0bb3e18eec739d59f543711f342e488673ddd6246fe21ec",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "2 count",
-          "finite_count": 1,
-          "label": "Switched sessions",
-          "median": 2,
-          "metric_id": "switch_sessions",
-          "raw_display_value": "2 count",
+          "label": "Streams meeting 10 ms p99 budget",
+          "mean": 16,
+          "median": 16,
+          "metric_id": "max_tested_streams_at_latency_target",
+          "normalized_display_value": null,
+          "raw_display_value": "16 count",
           "unit": "count"
         },
         {
-          "display_value": "0 samples",
+          "display_value": "2.723 ms",
           "finite_count": 1,
-          "label": "Old-epoch or duplicate samples accepted",
-          "median": 0,
-          "metric_id": "old_epoch_samples",
-          "raw_display_value": "0 samples",
-          "unit": "samples"
-        }
-      ],
-      "provider_id": "pipe-control",
-      "result_id": "reference:pipe-control:cdd14373dbbd:dd6246fe21ec:c7a2a8c68e93",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-control/report.json"
-      },
-      "submission_id": "pipe-control",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:e352ef75bd0be91cbd5244dd69c8a5739fd1ec6bf3b86e73ae023948d6007231",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Signalsmith Stretch reference",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:e352ef75bd0be91cbd5244dd69c8a5739fd1ec6bf3b86e73ae023948d6007231",
-        "configuration_id": "sha256:54f3e9713c7a8788bf91cdd350d1cd0075259a53014dc6c034b3f1b01242f002",
-        "harness_digest": "sha256:1b18ce917b80eb79345a628c847ac1b7a8cc3d41d9a0ca83d9cfe643503d0bb8",
-        "source_report_digest": "sha256:e352ef75bd0be91cbd5244dd69c8a5739fd1ec6bf3b86e73ae023948d6007231",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
+          "label": "Worst-stream p99 completion lateness",
+          "mean": 2.723,
+          "median": 2.723,
+          "metric_id": "p99_completion_lateness_ms",
+          "normalized_display_value": null,
+          "raw_display_value": "2.723 ms",
+          "unit": "ms"
+        },
         {
-          "display_value": "0 samples",
+          "display_value": "0.08267 cores",
           "finite_count": 1,
-          "label": "Music-like duration error at 0.75×",
-          "median": 0,
-          "metric_id": "duration_error",
-          "raw_display_value": "0 samples",
-          "unit": "samples"
-        }
-      ],
-      "provider_id": "signalsmith-stretch",
-      "result_id": "reference:signalsmith-stretch:cdd14373dbbd:3948d6007231:f1b01242f002",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/signalsmith-stretch/report.json"
-      },
-      "submission_id": "signalsmith-stretch",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:c1e1c232cb80d344fe6a1131ebf80caf112cd68e2baad9a2543ee8ccc1e08411",
-      "dataset_label": "Synthetic echo-only reference",
-      "display_name": "SpeexDSP MDF echo cancellation",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:c1e1c232cb80d344fe6a1131ebf80caf112cd68e2baad9a2543ee8ccc1e08411",
-        "configuration_id": "sha256:a70add6360f79ba8c549b217b7f7e2f754a0389898a6874a3df97488dffc3715",
-        "harness_digest": "sha256:39f766f8b77809418543424915831578041c1c47a4a9ef97c94d49d915b3a583",
-        "source_report_digest": "sha256:c1e1c232cb80d344fe6a1131ebf80caf112cd68e2baad9a2543ee8ccc1e08411",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
+          "label": "CPU use at capacity",
+          "mean": 0.08267145021266072,
+          "median": 0.08267145021266072,
+          "metric_id": "cpu_occupancy_cores",
+          "normalized_display_value": null,
+          "raw_display_value": "0.08267 cores",
+          "unit": "cores"
+        },
         {
-          "display_value": "16.454 dB",
+          "display_value": "15.69 x real time",
           "finite_count": 1,
-          "label": "Echo-only ERLE",
-          "median": 16.453939,
-          "metric_id": "erle_db",
-          "raw_display_value": "16.454 dB",
-          "unit": "dB"
-        }
-      ],
-      "provider_id": "speexdsp-mdf-reference",
-      "result_id": "reference:speexdsp-mdf-reference:cdd14373dbbd:e8ccc1e08411:7488dffc3715",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/speexdsp-mdf-reference/evidence/oracle.json"
-      },
-      "submission_id": "speexdsp-mdf-reference",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:6640c7995d3b0bb85338a508a64895d02f298b228eb4d79b8baa273713170898",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "SpeexDSP resampler",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:6640c7995d3b0bb85338a508a64895d02f298b228eb4d79b8baa273713170898",
-        "configuration_id": "sha256:0b699efcb7f25cde8c4a7d951249674c0ba6aad7237d6015d7d1ec793e7f70d4",
-        "harness_digest": "sha256:71ae7af32f53507ddfbe7a4306e67b6145b310f63dcf36e54d8f559622ecb033",
-        "source_report_digest": "sha256:6640c7995d3b0bb85338a508a64895d02f298b228eb4d79b8baa273713170898",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
+          "label": "Aggregate throughput at capacity",
+          "mean": 15.687507786304524,
+          "median": 15.687507786304524,
+          "metric_id": "throughput_audio_seconds_per_wall_second",
+          "normalized_display_value": null,
+          "raw_display_value": "15.69 x real time",
+          "unit": "x real time"
+        },
         {
-          "display_value": "0.33287 ratio",
+          "display_value": "3.475e+07 bytes",
           "finite_count": 1,
-          "label": "Output peak at 1.25×",
-          "median": 0.332867,
-          "metric_id": "output_peak_at_1_25",
-          "raw_display_value": "0.33287 ratio",
-          "unit": "ratio"
+          "label": "Sum of worker peak memory",
+          "mean": 34750464,
+          "median": 34750464,
+          "metric_id": "sum_worker_peak_rss_bytes",
+          "normalized_display_value": null,
+          "raw_display_value": "3.475e+07 bytes",
+          "unit": "bytes"
         }
       ],
-      "provider_id": "speex-resampler",
-      "result_id": "reference:speex-resampler:cdd14373dbbd:273713170898:ec793e7f70d4",
-      "result_status": "Pinned SDK fixture evidence",
+      "model_digest": null,
+      "provider_id": "dsp.highpass80.v0",
+      "result_id": "realtime:dsp.highpass80.v0:74a18dbe-8237-4e70-ac96-7f22f9b22214",
+      "result_status": "Measured \u00b7 macOS arm64 synthetic load",
       "runner_mode": "audio-bench",
       "source": {
         "repository": "armaudia/audio-sdk",
         "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/speex-resampler/report.json"
+        "url": "https://github.com/armaudia/audio-sdk",
+        "visibility": "public"
       },
-      "submission_id": "speex-resampler",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:762086dffc6cfc504035c99648e66065157e852cc4fb4b2500d646d7ce77d6cb",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "WebRTC VAD fixture",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:762086dffc6cfc504035c99648e66065157e852cc4fb4b2500d646d7ce77d6cb",
-        "configuration_id": "sha256:31d1265fedd5ac8c3d817ef63b9b2b7287fed476b262d8c3b8ebd821565458e5",
-        "harness_digest": "sha256:bc42f7ba87897521c9dfbcd799ca7509722d78a20dbe0ef9850329c40345cc51",
-        "source_report_digest": "sha256:762086dffc6cfc504035c99648e66065157e852cc4fb4b2500d646d7ce77d6cb",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "0.033333 ratio",
-          "finite_count": 1,
-          "label": "False alarm rate",
-          "median": 0.033333333333,
-          "metric_id": "false_alarm_rate",
-          "raw_display_value": "0.033333 ratio",
-          "unit": "ratio"
-        }
-      ],
-      "provider_id": "webrtc-vad",
-      "result_id": "reference:webrtc-vad:cdd14373dbbd:46d7ce77d6cb:d821565458e5",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/webrtc-vad/report.json"
-      },
-      "submission_id": "webrtc-vad",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
-    },
-    {
-      "category_id": "sdk-reference",
-      "dataset_id": "sha256:3f23c4453caf289ab34ca61af6c94dacb5e9abe9b31fd71a6922ac305e7281ca",
-      "dataset_label": "SDK synthetic reference",
-      "display_name": "Zero-fill packet-loss concealment",
-      "evidence": {
-        "bundle_manifest_digest": "sha256:3f23c4453caf289ab34ca61af6c94dacb5e9abe9b31fd71a6922ac305e7281ca",
-        "configuration_id": "sha256:28cdc97a5febd22d05d244c759ab896436cb11143a7b969787f1e451f8bc86a3",
-        "harness_digest": "sha256:9201f7d5ba28808c3f912680284fe5beac5adc56c07e010199dcdc72bb37f0c2",
-        "source_report_digest": "sha256:3f23c4453caf289ab34ca61af6c94dacb5e9abe9b31fd71a6922ac305e7281ca",
-        "source_report_scope": "Synthetic task-local reference"
-      },
-      "metrics": [
-        {
-          "display_value": "0.000352 ratio",
-          "finite_count": 1,
-          "label": "Concealed-region RMSE change vs hold",
-          "median": 0.000352,
-          "metric_id": "delta_rmse_vs_hold",
-          "raw_display_value": "0.000352 ratio",
-          "unit": "ratio"
-        }
-      ],
-      "provider_id": "zero-fill-plc",
-      "result_id": "reference:zero-fill-plc:cdd14373dbbd:ac305e7281ca:e451f8bc86a3",
-      "result_status": "Pinned SDK fixture evidence",
-      "runner_mode": "audio-bench",
-      "source": {
-        "repository": "armaudia/audio-sdk",
-        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
-        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/zero-fill-plc/report.json"
-      },
-      "submission_id": "zero-fill-plc",
-      "suite_id": "sdk-synthetic-reference-v1",
-      "task": "SDK reference"
+      "submission_id": "first-party-highpass-paced",
+      "suite_id": "realtime-throughput-v1",
+      "task": "Filtering"
     },
     {
       "baseline": {
@@ -2071,7 +665,7 @@
       "protocol_url": "https://github.com/armaudia/audio-bench/blob/main/suites/voicebank-demand-paired-v1/protocol.json",
       "provider_id": "dsp.highpass80.v0",
       "result_id": "439ff5ca-9b08-4959-94fe-09a496febc1e:cf3dd97b-288e-4ffa-8415-7d35a23ba7f2",
-      "result_status": "VoiceBank fixed-cohort comparison · not qualification",
+      "result_status": "VoiceBank fixed-cohort comparison \u00b7 not qualification",
       "runner_mode": "audio-bench",
       "source": {
         "repository": "armaudia/audio-sdk",
@@ -2081,6 +675,134 @@
       "submission_id": "first-party-highpass-voicebank",
       "suite_id": "voicebank-demand-paired-v1",
       "task": "Noise cancellation"
+    },
+    {
+      "case_count": 4,
+      "category_id": "real-time-processing",
+      "dataset_id": "sha256:b5ff8fc7185216331ed004005189319cd0bc4e2ad538c87176ba6bac91504ce8",
+      "dataset_label": "Synthetic real-time load fixture (not speech-quality scoring)",
+      "display_name": "SpeexDSP noise suppression",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:afa9abb18e39d32354345dcc45ea0f55da30db38ff942a5df658ab967d160c10",
+        "configuration_id": "sha256:de37eff9dc87bd971925cc17f7d0c02366c83947859fa048499368e5838bda29",
+        "dataset_manifest_digest": "sha256:99725cfd6675154d76e6b9ce625ef19531b4410742e55bb38724086fc2f88702",
+        "harness_digest": "sha256:f7452f524e4d918e4b6d5558c76bd079ae23f1994dd74580783e420bdc2e89b8",
+        "latency_budget_ms": 10,
+        "latency_semantics": "worst per-stream p99 completion lateness beyond the 10 ms frame schedule",
+        "memory_semantics": "sum of per-worker process peak RSS; not a simultaneous process-tree peak",
+        "profile_digest": "sha256:02ddea5d98d6d5eb23ef76676ed8218ccbc3dcaa732a2c705ca6223ce8408e15",
+        "runner_fingerprint": "macOS-27.2.1-arm64-arm-64bit / Python 3.12.16",
+        "sdk_package_digest": "sha256:aa514549dbed14f025552b35dc9cc120f4ac4f8670304e83b0af74daf32ef738",
+        "tested_stream_levels": [
+          {
+            "passed": true,
+            "streams": 1,
+            "worst_stream_p99_completion_lateness_ns": 2638000
+          },
+          {
+            "passed": true,
+            "streams": 2,
+            "worst_stream_p99_completion_lateness_ns": 2648000
+          },
+          {
+            "passed": true,
+            "streams": 4,
+            "worst_stream_p99_completion_lateness_ns": 2633000
+          },
+          {
+            "passed": true,
+            "streams": 8,
+            "worst_stream_p99_completion_lateness_ns": 3082000
+          },
+          {
+            "passed": true,
+            "streams": 16,
+            "worst_stream_p99_completion_lateness_ns": 3343000
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "display_value": "0.07439 ms",
+          "finite_count": 1,
+          "label": "CPU time per 10 ms frame at capacity",
+          "mean": 0.0743859375,
+          "median": 0.0743859375,
+          "metric_id": "latency_ms",
+          "normalized_display_value": null,
+          "raw_display_value": "0.07439 ms",
+          "unit": "ms"
+        },
+        {
+          "display_value": "16 count",
+          "finite_count": 1,
+          "label": "Streams meeting 10 ms p99 budget",
+          "mean": 16,
+          "median": 16,
+          "metric_id": "max_tested_streams_at_latency_target",
+          "normalized_display_value": null,
+          "raw_display_value": "16 count",
+          "unit": "count"
+        },
+        {
+          "display_value": "3.343 ms",
+          "finite_count": 1,
+          "label": "Worst-stream p99 completion lateness",
+          "mean": 3.343,
+          "median": 3.343,
+          "metric_id": "p99_completion_lateness_ms",
+          "normalized_display_value": null,
+          "raw_display_value": "3.343 ms",
+          "unit": "ms"
+        },
+        {
+          "display_value": "0.1166 cores",
+          "finite_count": 1,
+          "label": "CPU use at capacity",
+          "mean": 0.11659857511040335,
+          "median": 0.11659857511040335,
+          "metric_id": "cpu_occupancy_cores",
+          "normalized_display_value": null,
+          "raw_display_value": "0.1166 cores",
+          "unit": "cores"
+        },
+        {
+          "display_value": "15.67 x real time",
+          "finite_count": 1,
+          "label": "Aggregate throughput at capacity",
+          "mean": 15.67481422283659,
+          "median": 15.67481422283659,
+          "metric_id": "throughput_audio_seconds_per_wall_second",
+          "normalized_display_value": null,
+          "raw_display_value": "15.67 x real time",
+          "unit": "x real time"
+        },
+        {
+          "display_value": "3.665e+07 bytes",
+          "finite_count": 1,
+          "label": "Sum of worker peak memory",
+          "mean": 36651008,
+          "median": 36651008,
+          "metric_id": "sum_worker_peak_rss_bytes",
+          "normalized_display_value": null,
+          "raw_display_value": "3.665e+07 bytes",
+          "unit": "bytes"
+        }
+      ],
+      "model_digest": null,
+      "provider_id": "speex.ns.v0",
+      "result_id": "realtime:speex.ns.v0:51d14d86-b5cd-4436-8449-fea63b643bb7",
+      "result_status": "Measured \u00b7 macOS arm64 synthetic load",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk",
+        "visibility": "public"
+      },
+      "submission_id": "first-party-speex-paced",
+      "suite_id": "realtime-throughput-v1",
+      "task": "Filtering"
     },
     {
       "baseline": {
@@ -2227,7 +949,7 @@
       "protocol_url": "https://github.com/armaudia/audio-bench/blob/main/suites/voicebank-demand-paired-v1/protocol.json",
       "provider_id": "speex.ns.v0",
       "result_id": "1ac5bb40-8acf-47e2-a49c-d347258a335a:7735682f-94a9-4c16-8b47-c52e68174339",
-      "result_status": "VoiceBank fixed-cohort comparison · not qualification",
+      "result_status": "VoiceBank fixed-cohort comparison \u00b7 not qualification",
       "runner_mode": "audio-bench",
       "source": {
         "repository": "armaudia/audio-sdk",
@@ -2238,8 +960,1286 @@
       "submission_id": "first-party-speex-voicebank",
       "suite_id": "voicebank-demand-paired-v1",
       "task": "Noise cancellation"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:c7cd3a0518c315a4871b011bd89d74d09207d2d5bf84105c5877a76bf158b2bf",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Fixed feedback gain margin",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:c7cd3a0518c315a4871b011bd89d74d09207d2d5bf84105c5877a76bf158b2bf",
+        "configuration_id": "sha256:7999509a0081dc5e1736702a40832dd7bdb7c030567bce1d3cc633e235a17d70",
+        "harness_digest": "sha256:b212bb35b72bdf2e9060a08530ba565a79c5e2b1cd2048d8632630e43359d49c",
+        "source_report_digest": "sha256:c7cd3a0518c315a4871b011bd89d74d09207d2d5bf84105c5877a76bf158b2bf",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "1 ratio",
+          "finite_count": 1,
+          "label": "Correlation to scaled speech",
+          "median": 1,
+          "metric_id": "correlation_to_scaled_speech",
+          "raw_display_value": "1 ratio",
+          "unit": "ratio"
+        }
+      ],
+      "provider_id": "fixed-feedback-gain-margin",
+      "result_id": "reference:fixed-feedback-gain-margin:cdd14373dbbd:a76bf158b2bf:33e235a17d70",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/fixed-feedback-gain-margin/report.json"
+      },
+      "submission_id": "fixed-feedback-gain-margin",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:94cc863242f8b7b0320ae670cd24722ce197e6c588bfe8bb498bfa8ae0684fce",
+      "dataset_label": "Synthetic echo-only reference",
+      "display_name": "RLS-to-NLMS echo cancellation",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:94cc863242f8b7b0320ae670cd24722ce197e6c588bfe8bb498bfa8ae0684fce",
+        "configuration_id": "sha256:ea64f3c0ef879575abe3bab89d4414209bbec4961f3e1c73a4378ed628028854",
+        "harness_digest": "sha256:af97a9211b86480cb0eafad334cb6f02368393b7cb8680369ccbd7bf944a2f6d",
+        "source_report_digest": "sha256:94cc863242f8b7b0320ae670cd24722ce197e6c588bfe8bb498bfa8ae0684fce",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "40.301 dB",
+          "finite_count": 1,
+          "label": "Echo-only ERLE",
+          "median": 40.30114780507014,
+          "metric_id": "erle_db",
+          "raw_display_value": "40.301 dB",
+          "unit": "dB"
+        }
+      ],
+      "provider_id": "fixed-rls-to-nlms-aec",
+      "result_id": "reference:fixed-rls-to-nlms-aec:cdd14373dbbd:fa8ae0684fce:8ed628028854",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/fixed-rls-to-nlms-aec/report.json"
+      },
+      "submission_id": "fixed-rls-to-nlms-aec",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:9a685e1868e8290aa99131d810aa919df5c64712f3eebba40ab754788624d3f9",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Full-band receive dynamic range control",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:9a685e1868e8290aa99131d810aa919df5c64712f3eebba40ab754788624d3f9",
+        "configuration_id": "sha256:c6ee82a90677fb7b91c5580adc904efaf13cbe409819e681aaab96de612d4206",
+        "harness_digest": "sha256:afe6865c097c44de74f3c92ab32400b9f135b81cdebd6179e3c3bfb2e758e15a",
+        "source_report_digest": "sha256:9a685e1868e8290aa99131d810aa919df5c64712f3eebba40ab754788624d3f9",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "0.95 ratio",
+          "finite_count": 1,
+          "label": "Ceiling-probe output peak",
+          "median": 0.95,
+          "metric_id": "clamped_peak",
+          "raw_display_value": "0.95 ratio",
+          "unit": "ratio"
+        }
+      ],
+      "provider_id": "full-band-receive-drc",
+      "result_id": "reference:full-band-receive-drc:cdd14373dbbd:54788624d3f9:96de612d4206",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/full-band-receive-drc/report.json"
+      },
+      "submission_id": "full-band-receive-drc",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:3aefe97a4d6f7ba28ca5ab7111e0e3b83f623afd382bc50ece0f36868e881138",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Granular time-scale modification",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:3aefe97a4d6f7ba28ca5ab7111e0e3b83f623afd382bc50ece0f36868e881138",
+        "configuration_id": "sha256:95b556cebfb300c8bd8d6f8c16229e3b81b8cb9715fdf93efcb2ceb9268ca875",
+        "harness_digest": "sha256:279eb0918335d9df049b5a7968ace6343ceb7fefe3d4046598129a8032784221",
+        "source_report_digest": "sha256:3aefe97a4d6f7ba28ca5ab7111e0e3b83f623afd382bc50ece0f36868e881138",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "-57.04 samples",
+          "finite_count": 1,
+          "label": "Duration error with drift/rebuffer",
+          "median": -57.04010025062598,
+          "metric_id": "duration_error_with_drift_rebuffer",
+          "raw_display_value": "-57.04 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "granular-tsm",
+      "result_id": "reference:granular-tsm:cdd14373dbbd:36868e881138:ceb9268ca875",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/granular-tsm/report.json"
+      },
+      "submission_id": "granular-tsm",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:0a711aa398be0f86559249781f429323cee2eaf31ced1585f5d8fc205248b323",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Linear interpolation packet-loss concealment",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:0a711aa398be0f86559249781f429323cee2eaf31ced1585f5d8fc205248b323",
+        "configuration_id": "sha256:b845755c488a9d6d7e2058a78642a5571dc2a0824d59c84b62bcbf656bbecb23",
+        "harness_digest": "sha256:9b0507126fd8ff3d7685ca6a7a321a83dd3813fb4de9d29769dbdaff59da886a",
+        "source_report_digest": "sha256:0a711aa398be0f86559249781f429323cee2eaf31ced1585f5d8fc205248b323",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "0.027524 ratio",
+          "finite_count": 1,
+          "label": "Concealed-region RMSE",
+          "median": 0.027524,
+          "metric_id": "concealed_rmse",
+          "raw_display_value": "0.027524 ratio",
+          "unit": "ratio"
+        }
+      ],
+      "provider_id": "linear-interpolation-plc",
+      "result_id": "reference:linear-interpolation-plc:cdd14373dbbd:fc205248b323:bf656bbecb23",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/linear-interpolation-plc/report.json"
+      },
+      "submission_id": "linear-interpolation-plc",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:73445d3ef8c79b9ec34f56d81797310d5a53366289a52824b325e726083ff23e",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Logistic feedback gain controller",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:73445d3ef8c79b9ec34f56d81797310d5a53366289a52824b325e726083ff23e",
+        "configuration_id": "sha256:67c67ab262361ca11a488789478b475fbf2bcd39aa8c5e76bbc9d60f316e2f69",
+        "harness_digest": "sha256:73de407c69bb08c7e26ab558b9a3fc29d8788d50feb5cd1a12869b2f5583862a",
+        "source_report_digest": "sha256:73445d3ef8c79b9ec34f56d81797310d5a53366289a52824b325e726083ff23e",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "0.9731 ratio",
+          "finite_count": 1,
+          "label": "Held-out precision",
+          "median": 0.9731,
+          "metric_id": "held_out_precision",
+          "raw_display_value": "0.9731 ratio",
+          "unit": "ratio"
+        }
+      ],
+      "provider_id": "logistic-feedback-gain-controller",
+      "result_id": "reference:logistic-feedback-gain-controller:cdd14373dbbd:e726083ff23e:d60f316e2f69",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/logistic-feedback-gain-controller/report.json"
+      },
+      "submission_id": "logistic-feedback-gain-controller",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:c80db3087434ed0e8d5755b037e052ff3dfa5ae03d582f858ba76526253e99dd",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Narrow biquad notch",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:c80db3087434ed0e8d5755b037e052ff3dfa5ae03d582f858ba76526253e99dd",
+        "configuration_id": "sha256:2343df0787a3b7ec3eae68de800e109404a360085e154aa2f0282c18b3510019",
+        "harness_digest": "sha256:aab508bb2497eb381a1618aa5a6e98986c8961bec6d1985b8fe61574e0a3d37c",
+        "source_report_digest": "sha256:c80db3087434ed0e8d5755b037e052ff3dfa5ae03d582f858ba76526253e99dd",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "0.99976 ratio",
+          "finite_count": 1,
+          "label": "Clean-speech envelope correlation",
+          "median": 0.999763,
+          "metric_id": "clean_speech_envelope_correlation",
+          "raw_display_value": "0.99976 ratio",
+          "unit": "ratio"
+        }
+      ],
+      "provider_id": "narrow-biquad-notch",
+      "result_id": "reference:narrow-biquad-notch:cdd14373dbbd:6526253e99dd:2c18b3510019",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/narrow-biquad-notch/report.json"
+      },
+      "submission_id": "narrow-biquad-notch",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:2910e9e986259a9de738822c35a2908e47a836a9daabc292118f6c7389988f6a",
+      "dataset_label": "Synthetic echo-only reference",
+      "display_name": "NLMS echo cancellation",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:2910e9e986259a9de738822c35a2908e47a836a9daabc292118f6c7389988f6a",
+        "configuration_id": "sha256:800bc621185aff7a6a6deacd996ebe65b3ed6cebd00e2d769a519f71d2a99139",
+        "harness_digest": "sha256:49f31a44261c9b1e3427c2f060ed8d18f2c6d83b6976a7cace9e2be9f3011538",
+        "source_report_digest": "sha256:2910e9e986259a9de738822c35a2908e47a836a9daabc292118f6c7389988f6a",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "35.17 dB",
+          "finite_count": 1,
+          "label": "Echo-only ERLE",
+          "median": 35.17011745522603,
+          "metric_id": "erle_db",
+          "raw_display_value": "35.17 dB",
+          "unit": "dB"
+        }
+      ],
+      "provider_id": "nlms-aec",
+      "result_id": "reference:nlms-aec:cdd14373dbbd:6c7389988f6a:9f71d2a99139",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/nlms-aec/report.json"
+      },
+      "submission_id": "nlms-aec",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:2b9be2488c4b0f82f417abd3e131c840729856937ed8239f2645beeaa30d7e61",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Offline mono WPE",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:2b9be2488c4b0f82f417abd3e131c840729856937ed8239f2645beeaa30d7e61",
+        "configuration_id": "sha256:8dea96b6e28015bb390e11062c15fcb74881dae6a094356ddd8520cf8a71828f",
+        "harness_digest": "sha256:2358e78d4d73798c07304f6d6b202b2e46daa2486c7add705cc78a46d33facc8",
+        "source_report_digest": "sha256:2b9be2488c4b0f82f417abd3e131c840729856937ed8239f2645beeaa30d7e61",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "1.7435 dB",
+          "finite_count": 1,
+          "label": "Long-room SI-SDR change",
+          "median": 1.743472,
+          "metric_id": "long_room_si_sdr_change",
+          "raw_display_value": "1.7435 dB",
+          "unit": "dB"
+        }
+      ],
+      "provider_id": "offline-mono-wpe",
+      "result_id": "reference:offline-mono-wpe:cdd14373dbbd:beeaa30d7e61:20cf8a71828f",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/offline-mono-wpe/report.json"
+      },
+      "submission_id": "offline-mono-wpe",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:4362c19cfd0633450af24bf9bc5124dbe2a90c9ad48164edf08b377c24ec8fba",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Offline multichannel WPE",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:4362c19cfd0633450af24bf9bc5124dbe2a90c9ad48164edf08b377c24ec8fba",
+        "configuration_id": "sha256:9d4346babe237549e2927fabb2f9cf67e697c0430dc30f98a30a61c6e7020727",
+        "harness_digest": "sha256:fe57e2e8f8055cf0144aca20565489e7ca4395244b25552f3246da6ee3537005",
+        "source_report_digest": "sha256:4362c19cfd0633450af24bf9bc5124dbe2a90c9ad48164edf08b377c24ec8fba",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "21.707 dB",
+          "finite_count": 1,
+          "label": "Clean near-end SI-SDR",
+          "median": 21.707406,
+          "metric_id": "clean_preservation_si_sdr_db",
+          "raw_display_value": "21.707 dB",
+          "unit": "dB"
+        }
+      ],
+      "provider_id": "offline-multichannel-wpe",
+      "result_id": "reference:offline-multichannel-wpe:cdd14373dbbd:377c24ec8fba:61c6e7020727",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/offline-multichannel-wpe/report.json"
+      },
+      "submission_id": "offline-multichannel-wpe",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:90840821a6cb0de58efcf7e146fb014871e5f794c034ca5e559be848337b0d93",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "OLA/SOLA time-scale modification",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:90840821a6cb0de58efcf7e146fb014871e5f794c034ca5e559be848337b0d93",
+        "configuration_id": "sha256:e16c12855fe979ff75eda615ff024c70f3f80d41d40ac903b172159cab47294d",
+        "harness_digest": "sha256:830817e49f96e66c1bfb7c2e0e52d73a4f2999f56ea0f48c88e5c12c3c94b1a9",
+        "source_report_digest": "sha256:90840821a6cb0de58efcf7e146fb014871e5f794c034ca5e559be848337b0d93",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "-185.04 samples",
+          "finite_count": 1,
+          "label": "Duration error with drift/rebuffer",
+          "median": -185.04010025062598,
+          "metric_id": "duration_error_with_drift_rebuffer",
+          "raw_display_value": "-185.04 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "ola-sola",
+      "result_id": "reference:ola-sola:cdd14373dbbd:e848337b0d93:159cab47294d",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/ola-sola/report.json"
+      },
+      "submission_id": "ola-sola",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:77d5268a5b4e5c798fcbae5ef0d23dcf6008ed3534523d15fb21806fbb36fdd4",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Online mono WPE",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:77d5268a5b4e5c798fcbae5ef0d23dcf6008ed3534523d15fb21806fbb36fdd4",
+        "configuration_id": "sha256:d3f41509ccf160c6a9a17b030459e9453c637c09fce4d2efa5b2f256e7ff93ed",
+        "harness_digest": "sha256:a1ffeba86d2d9424a79959fc047bf5a8d77019809f8f61815e0a60b4e188ebc5",
+        "source_report_digest": "sha256:77d5268a5b4e5c798fcbae5ef0d23dcf6008ed3534523d15fb21806fbb36fdd4",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "0.1058 dB",
+          "finite_count": 1,
+          "label": "Long-room causal SI-SDR change",
+          "median": 0.105803,
+          "metric_id": "long_room_causal_si_sdr_change",
+          "raw_display_value": "0.1058 dB",
+          "unit": "dB"
+        }
+      ],
+      "provider_id": "online-mono-wpe-reference",
+      "result_id": "reference:online-mono-wpe-reference:cdd14373dbbd:806fbb36fdd4:f256e7ff93ed",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/online-mono-wpe-reference/report.json"
+      },
+      "submission_id": "online-mono-wpe-reference",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:df76b6e78ab86bc21609d3a93d53bc175b9281962396cc3bf1acf8ea2d994e6f",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Online multichannel WPE",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:df76b6e78ab86bc21609d3a93d53bc175b9281962396cc3bf1acf8ea2d994e6f",
+        "configuration_id": "sha256:43c09b54f7e231b495e3c72f424b4034b61e5715f99cf405cb7f99153b6e8998",
+        "harness_digest": "sha256:821233b41923487175a7421b75bebd547fbefb575c602784ea4967a156c5007a",
+        "source_report_digest": "sha256:df76b6e78ab86bc21609d3a93d53bc175b9281962396cc3bf1acf8ea2d994e6f",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "-1.1361 dB",
+          "finite_count": 1,
+          "label": "Long-room causal SI-SDR change",
+          "median": -1.136101,
+          "metric_id": "long_room_causal_si_sdr_change",
+          "raw_display_value": "-1.1361 dB",
+          "unit": "dB"
+        }
+      ],
+      "provider_id": "online-multichannel-wpe",
+      "result_id": "reference:online-multichannel-wpe:cdd14373dbbd:f8ea2d994e6f:99153b6e8998",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/online-multichannel-wpe/report.json"
+      },
+      "submission_id": "online-multichannel-wpe",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+      "dataset_label": "Capture synthetic pairing",
+      "display_name": "Capture pipeline",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "configuration_id": "sha256:79a14f9e0e1977b0f5148d83786c88c918212b89dd4db0eda0df96a83f6badba",
+        "harness_digest": "sha256:e55dad3093afcd4e0b04401b0502bf2bc1893a4cb3288b23df08323659f3008b",
+        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "-3.2394 dB",
+          "finite_count": 1,
+          "label": "Output SI-SDR",
+          "median": -3.239449,
+          "metric_id": "si_sdr_db",
+          "raw_display_value": "-3.2394 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "-13.342 dB",
+          "finite_count": 1,
+          "label": "Change vs noisy input",
+          "median": -13.341923,
+          "metric_id": "si_sdr_improvement_db",
+          "raw_display_value": "-13.342 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Missing samples",
+          "median": 0,
+          "metric_id": "dropped_samples",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "pipe-capture-basic-chain",
+      "result_id": "reference:pipe-capture-basic-chain:cdd14373dbbd:0efd00609a37:96a83f6badba",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
+      },
+      "submission_id": "pipe-capture-basic-chain",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+      "dataset_label": "Capture synthetic pairing",
+      "display_name": "Capture high-pass control",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "configuration_id": "sha256:20b12e3ac22d53d34b53487bcffbfa1ba1001436a9ced8473b35a4929feb1239",
+        "harness_digest": "sha256:79f2d0d7eef504804cc66c9c08d5db4a86a7d813b1751b9c98c27aa58034de27",
+        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "-2.0748 dB",
+          "finite_count": 1,
+          "label": "Output SI-SDR",
+          "median": -2.074829,
+          "metric_id": "si_sdr_db",
+          "raw_display_value": "-2.0748 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "-12.177 dB",
+          "finite_count": 1,
+          "label": "Change vs noisy input",
+          "median": -12.177303,
+          "metric_id": "si_sdr_improvement_db",
+          "raw_display_value": "-12.177 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Missing samples",
+          "median": 0,
+          "metric_id": "dropped_samples",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "pipe-capture-highpass-only",
+      "result_id": "reference:pipe-capture-highpass-only:cdd14373dbbd:0efd00609a37:a4929feb1239",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
+      },
+      "submission_id": "pipe-capture-highpass-only",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+      "dataset_label": "Capture synthetic pairing",
+      "display_name": "Capture identity control",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "configuration_id": "sha256:810bad56cd445adfb5c5612f012be410346084691badf09052c69f65bf7fd10d",
+        "harness_digest": "sha256:33f1f04e706a892fe46edbe8266f19f481f9e7d2b58365fb79c563e19cf77bca",
+        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "10.102 dB",
+          "finite_count": 1,
+          "label": "Output SI-SDR",
+          "median": 10.102474,
+          "metric_id": "si_sdr_db",
+          "raw_display_value": "10.102 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 dB",
+          "finite_count": 1,
+          "label": "Change vs noisy input",
+          "median": 0,
+          "metric_id": "si_sdr_improvement_db",
+          "raw_display_value": "0 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Missing samples",
+          "median": 0,
+          "metric_id": "dropped_samples",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "pipe-capture-identity",
+      "result_id": "reference:pipe-capture-identity:cdd14373dbbd:0efd00609a37:9f65bf7fd10d",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
+      },
+      "submission_id": "pipe-capture-identity",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+      "dataset_label": "Capture synthetic pairing",
+      "display_name": "Capture peak limiter control",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "configuration_id": "sha256:9d39766db4b32230e5d1728afbe23bc7eb355795e1bb00fef936ee0cc735da88",
+        "harness_digest": "sha256:5b48ce0b3423291b7ce4613ae8f6a862f8e18ca56c6f9de0a92a99d2cedeb158",
+        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "10.102 dB",
+          "finite_count": 1,
+          "label": "Output SI-SDR",
+          "median": 10.102474,
+          "metric_id": "si_sdr_db",
+          "raw_display_value": "10.102 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 dB",
+          "finite_count": 1,
+          "label": "Change vs noisy input",
+          "median": 0,
+          "metric_id": "si_sdr_improvement_db",
+          "raw_display_value": "0 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Missing samples",
+          "median": 0,
+          "metric_id": "dropped_samples",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "pipe-capture-limiter-only",
+      "result_id": "reference:pipe-capture-limiter-only:cdd14373dbbd:0efd00609a37:ee0cc735da88",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
+      },
+      "submission_id": "pipe-capture-limiter-only",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+      "dataset_label": "Capture synthetic pairing",
+      "display_name": "Capture noise-suppression surrogate",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "configuration_id": "sha256:bba19189c5d61a3933bde6cfca0da3acaf61a077877421d4b029c0502eec556d",
+        "harness_digest": "sha256:b062f9a6a3cc493f7ec42f6a8b3fda42ad50eda2558f16f8906bb5a1ec601cb4",
+        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "4.6886 dB",
+          "finite_count": 1,
+          "label": "Output SI-SDR",
+          "median": 4.688612,
+          "metric_id": "si_sdr_db",
+          "raw_display_value": "4.6886 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "-5.4139 dB",
+          "finite_count": 1,
+          "label": "Change vs noisy input",
+          "median": -5.413862,
+          "metric_id": "si_sdr_improvement_db",
+          "raw_display_value": "-5.4139 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Missing samples",
+          "median": 0,
+          "metric_id": "dropped_samples",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "pipe-capture-ns-only",
+      "result_id": "reference:pipe-capture-ns-only:cdd14373dbbd:0efd00609a37:c0502eec556d",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
+      },
+      "submission_id": "pipe-capture-ns-only",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+      "dataset_label": "Capture synthetic pairing",
+      "display_name": "Capture pipeline with advisory tap",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "configuration_id": "sha256:51a835efdc5a53dfd53de4f7f785f3bd6a83ea19d9fcec4a1f4edc4acdbdf4a1",
+        "harness_digest": "sha256:3f9e52696660e1a1642b538c8c1a1544be91b6cf501769ebab6683ab6b089404",
+        "source_report_digest": "sha256:30734c321a8150cc2adea332e3b2c8daeeea24eb64b733fdfc0d0efd00609a37",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "-3.2394 dB",
+          "finite_count": 1,
+          "label": "Output SI-SDR",
+          "median": -3.239449,
+          "metric_id": "si_sdr_db",
+          "raw_display_value": "-3.2394 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "-13.342 dB",
+          "finite_count": 1,
+          "label": "Change vs noisy input",
+          "median": -13.341923,
+          "metric_id": "si_sdr_improvement_db",
+          "raw_display_value": "-13.342 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Missing samples",
+          "median": 0,
+          "metric_id": "dropped_samples",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "pipe-capture-voice-focus",
+      "result_id": "reference:pipe-capture-voice-focus:cdd14373dbbd:0efd00609a37:dc4acdbdf4a1",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-capture/report.json"
+      },
+      "submission_id": "pipe-capture-voice-focus",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:64428914ee08309ab0bb3e18eec739d59f543711f342e488673ddd6246fe21ec",
+      "dataset_label": "Synthetic drain and provider switching",
+      "display_name": "Session loopback and switching",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:64428914ee08309ab0bb3e18eec739d59f543711f342e488673ddd6246fe21ec",
+        "configuration_id": "sha256:3a5aa54a73bfd41821200496bfb1d0902990f731fa7a5d9c9ee9c7a2a8c68e93",
+        "harness_digest": "sha256:e3abb03a745028691b6e68e6fe6e8924c2c145120b02cab07919dc736e5bd579",
+        "source_report_digest": "sha256:64428914ee08309ab0bb3e18eec739d59f543711f342e488673ddd6246fe21ec",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "2 count",
+          "finite_count": 1,
+          "label": "Switched sessions",
+          "median": 2,
+          "metric_id": "switch_sessions",
+          "raw_display_value": "2 count",
+          "unit": "count"
+        },
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Old-epoch or duplicate samples accepted",
+          "median": 0,
+          "metric_id": "old_epoch_samples",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "pipe-control",
+      "result_id": "reference:pipe-control:cdd14373dbbd:dd6246fe21ec:c7a2a8c68e93",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-control/report.json"
+      },
+      "submission_id": "pipe-control",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:ff69e229d35fa6cff3729f1ed66dfb277b9319e050adc7aa0e485337476986f4",
+      "dataset_label": "Eleven duplex timing and echo fixtures",
+      "display_name": "Duplex echo cancellation pipeline",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:ff69e229d35fa6cff3729f1ed66dfb277b9319e050adc7aa0e485337476986f4",
+        "configuration_id": "sha256:ad92de6a5a3681c384a9d5338d2b13ed27b8fde9896c3dc2e5e473ede34a855c",
+        "harness_digest": "sha256:7334aae98abd4bc0bf5fa967b42350c5301f48a3b52f8b74ed4eaf0e0ec830b7",
+        "source_report_digest": "sha256:ff69e229d35fa6cff3729f1ed66dfb277b9319e050adc7aa0e485337476986f4",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "16.454 dB",
+          "finite_count": 1,
+          "label": "Echo-only converged ERLE",
+          "median": 16.453939,
+          "metric_id": "erle_db",
+          "raw_display_value": "16.454 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0.98516 ratio",
+          "finite_count": 1,
+          "label": "Double-talk near-end ratio",
+          "median": 0.985161,
+          "metric_id": "near_end_ratio",
+          "raw_display_value": "0.98516 ratio",
+          "unit": "ratio"
+        }
+      ],
+      "provider_id": "pipe-duplex",
+      "result_id": "reference:pipe-duplex:cdd14373dbbd:5337476986f4:73ede34a855c",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pipe-duplex/report.json"
+      },
+      "submission_id": "pipe-duplex",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:114f0107fc06176857157801f127a22e88639204b488cd2267bf80ee9b467445",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Pitch-period repeat packet-loss concealment",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:114f0107fc06176857157801f127a22e88639204b488cd2267bf80ee9b467445",
+        "configuration_id": "sha256:5aa84601756ae3c851e0aba007c1ee82b67f7359418025810f6f3f66896445f3",
+        "harness_digest": "sha256:c436f49ecd4659ce448e14d41839de98f38de5aabc679577f9eaf83a7b89e8dc",
+        "source_report_digest": "sha256:114f0107fc06176857157801f127a22e88639204b488cd2267bf80ee9b467445",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "13.781 dB",
+          "finite_count": 1,
+          "label": "Autoregressive-control comparison SI-SDR",
+          "median": 13.781399,
+          "metric_id": "autoreg_control_si_sdr",
+          "raw_display_value": "13.781 dB",
+          "unit": "dB"
+        }
+      ],
+      "provider_id": "pitch-period-repeat-plc",
+      "result_id": "reference:pitch-period-repeat-plc:cdd14373dbbd:80ee9b467445:3f66896445f3",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/pitch-period-repeat-plc/report.json"
+      },
+      "submission_id": "pitch-period-repeat-plc",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:c8126e10ec682b6960bc379a2d5a5db9222abedcd37b6fe62d176c47e07de614",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "PSOLA/Praat time-scale modification",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:c8126e10ec682b6960bc379a2d5a5db9222abedcd37b6fe62d176c47e07de614",
+        "configuration_id": "sha256:40b3d0bbd39210720dc19dde22f97465d1fc559bfd6778c37c60ca5f8ec232e1",
+        "harness_digest": "sha256:35026281c2dd259df7b43048ab711b3e1de1da8cb07cdfaf9f3abcf8e4feba4a",
+        "source_report_digest": "sha256:c8126e10ec682b6960bc379a2d5a5db9222abedcd37b6fe62d176c47e07de614",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "-26.04 samples",
+          "finite_count": 1,
+          "label": "Duration error with drift/rebuffer",
+          "median": -26.040100250625983,
+          "metric_id": "duration_error_with_drift_rebuffer",
+          "raw_display_value": "-26.04 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "psola-praat",
+      "result_id": "reference:psola-praat:cdd14373dbbd:6c47e07de614:ca5f8ec232e1",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/psola-praat/report.json"
+      },
+      "submission_id": "psola-praat",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:a0a81ae8ff9d7d966b1a47d6ac001f14fc0c4a7a82be316c8f5522ed06c37e2a",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Ridge static gain",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:a0a81ae8ff9d7d966b1a47d6ac001f14fc0c4a7a82be316c8f5522ed06c37e2a",
+        "configuration_id": "sha256:404112bc5dcc57cb803f645c95147337d55bf48c544bdd532133bdb61f803f24",
+        "harness_digest": "sha256:461b3a19a052bdf6fbe97149c61343fdd41569e26400aee555c7cf2173e8d8d3",
+        "source_report_digest": "sha256:a0a81ae8ff9d7d966b1a47d6ac001f14fc0c4a7a82be316c8f5522ed06c37e2a",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "0.85 ratio",
+          "finite_count": 1,
+          "label": "Impulse output peak",
+          "median": 0.85,
+          "metric_id": "impulse_output_peak",
+          "raw_display_value": "0.85 ratio",
+          "unit": "ratio"
+        }
+      ],
+      "provider_id": "ridge-static-gain",
+      "result_id": "reference:ridge-static-gain:cdd14373dbbd:22ed06c37e2a:bdb61f803f24",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/ridge-static-gain/report.json"
+      },
+      "submission_id": "ridge-static-gain",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:3fd2611c1b4619fab5858a78ee62920b66fd7acfb6aaac79b613dffd169e3b25",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "RLS echo cancellation",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:3fd2611c1b4619fab5858a78ee62920b66fd7acfb6aaac79b613dffd169e3b25",
+        "configuration_id": "sha256:87a216c74f370be17d9b19d20958bf555c6d916a3ba5cbe1c16fff45b0417f0d",
+        "harness_digest": "sha256:12b2fb70c8f8cb123980bb440a4a8ecb69b81fabffcea56c6164d2e7b86232cf",
+        "source_report_digest": "sha256:3fd2611c1b4619fab5858a78ee62920b66fd7acfb6aaac79b613dffd169e3b25",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "40.548 dB",
+          "finite_count": 1,
+          "label": "Single-talk ERLE",
+          "median": 40.54805767441976,
+          "metric_id": "erle_db",
+          "raw_display_value": "40.548 dB",
+          "unit": "dB"
+        }
+      ],
+      "provider_id": "rls-aec",
+      "result_id": "reference:rls-aec:cdd14373dbbd:dffd169e3b25:ff45b0417f0d",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/rls-aec/report.json"
+      },
+      "submission_id": "rls-aec",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:988e0686c884246aa1c5943588db3125b8dfdc45f766f6b80bbbcd9e6e7e66c1",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "RNNoise-style probability fixture",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:988e0686c884246aa1c5943588db3125b8dfdc45f766f6b80bbbcd9e6e7e66c1",
+        "configuration_id": "sha256:7d1343921b604ff8f21508fda3e709760641ac46e755d67f5274fc0d83a3f655",
+        "harness_digest": "sha256:7590ea4c359f9547a8ce9d0a572695f0714d8e2c1ffa0a5258dc252261c4f934",
+        "source_report_digest": "sha256:988e0686c884246aa1c5943588db3125b8dfdc45f766f6b80bbbcd9e6e7e66c1",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "122 count",
+          "finite_count": 1,
+          "label": "Detected speech frames",
+          "median": 122,
+          "metric_id": "detected_frames",
+          "raw_display_value": "122 count",
+          "unit": "count"
+        }
+      ],
+      "provider_id": "rnnoise-speech-probability",
+      "result_id": "reference:rnnoise-speech-probability:cdd14373dbbd:cd9e6e7e66c1:fc0d83a3f655",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/rnnoise-speech-probability/report.json"
+      },
+      "submission_id": "rnnoise-speech-probability",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:e352ef75bd0be91cbd5244dd69c8a5739fd1ec6bf3b86e73ae023948d6007231",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Signalsmith Stretch reference",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:e352ef75bd0be91cbd5244dd69c8a5739fd1ec6bf3b86e73ae023948d6007231",
+        "configuration_id": "sha256:54f3e9713c7a8788bf91cdd350d1cd0075259a53014dc6c034b3f1b01242f002",
+        "harness_digest": "sha256:1b18ce917b80eb79345a628c847ac1b7a8cc3d41d9a0ca83d9cfe643503d0bb8",
+        "source_report_digest": "sha256:e352ef75bd0be91cbd5244dd69c8a5739fd1ec6bf3b86e73ae023948d6007231",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Music-like duration error at 0.75\u00d7",
+          "median": 0,
+          "metric_id": "duration_error",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "signalsmith-stretch",
+      "result_id": "reference:signalsmith-stretch:cdd14373dbbd:3948d6007231:f1b01242f002",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/signalsmith-stretch/report.json"
+      },
+      "submission_id": "signalsmith-stretch",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:ad15c446442058b82c003f15527637edae02a819a2033b0f289bc89042b170b6",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "MDF residual echo postfilter",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:ad15c446442058b82c003f15527637edae02a819a2033b0f289bc89042b170b6",
+        "configuration_id": "sha256:1d9d55fe05ada86030874bb4ad55b5da93fad65817236a0b867a736fd49f729a",
+        "harness_digest": "sha256:a01492e1922fa7073455f8f8e5acd488d4f41823a0f9499b3b80c5784be8a03d",
+        "source_report_digest": "sha256:ad15c446442058b82c003f15527637edae02a819a2033b0f289bc89042b170b6",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "15.59 dB",
+          "finite_count": 1,
+          "label": "Echo-only ERLE",
+          "median": 15.590018,
+          "metric_id": "echo_only_erle",
+          "raw_display_value": "15.59 dB",
+          "unit": "dB"
+        }
+      ],
+      "provider_id": "speex-mdf-residual-postfilter",
+      "result_id": "reference:speex-mdf-residual-postfilter:cdd14373dbbd:c89042b170b6:736fd49f729a",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/speex-mdf-residual-postfilter/report.json"
+      },
+      "submission_id": "speex-mdf-residual-postfilter",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:6640c7995d3b0bb85338a508a64895d02f298b228eb4d79b8baa273713170898",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "SpeexDSP resampler",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:6640c7995d3b0bb85338a508a64895d02f298b228eb4d79b8baa273713170898",
+        "configuration_id": "sha256:0b699efcb7f25cde8c4a7d951249674c0ba6aad7237d6015d7d1ec793e7f70d4",
+        "harness_digest": "sha256:71ae7af32f53507ddfbe7a4306e67b6145b310f63dcf36e54d8f559622ecb033",
+        "source_report_digest": "sha256:6640c7995d3b0bb85338a508a64895d02f298b228eb4d79b8baa273713170898",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "0.33287 ratio",
+          "finite_count": 1,
+          "label": "Output peak at 1.25\u00d7",
+          "median": 0.332867,
+          "metric_id": "output_peak_at_1_25",
+          "raw_display_value": "0.33287 ratio",
+          "unit": "ratio"
+        }
+      ],
+      "provider_id": "speex-resampler",
+      "result_id": "reference:speex-resampler:cdd14373dbbd:273713170898:ec793e7f70d4",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/speex-resampler/report.json"
+      },
+      "submission_id": "speex-resampler",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:c1e1c232cb80d344fe6a1131ebf80caf112cd68e2baad9a2543ee8ccc1e08411",
+      "dataset_label": "Synthetic echo-only reference",
+      "display_name": "SpeexDSP MDF echo cancellation",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:c1e1c232cb80d344fe6a1131ebf80caf112cd68e2baad9a2543ee8ccc1e08411",
+        "configuration_id": "sha256:a70add6360f79ba8c549b217b7f7e2f754a0389898a6874a3df97488dffc3715",
+        "harness_digest": "sha256:39f766f8b77809418543424915831578041c1c47a4a9ef97c94d49d915b3a583",
+        "source_report_digest": "sha256:c1e1c232cb80d344fe6a1131ebf80caf112cd68e2baad9a2543ee8ccc1e08411",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "16.454 dB",
+          "finite_count": 1,
+          "label": "Echo-only ERLE",
+          "median": 16.453939,
+          "metric_id": "erle_db",
+          "raw_display_value": "16.454 dB",
+          "unit": "dB"
+        }
+      ],
+      "provider_id": "speexdsp-mdf-reference",
+      "result_id": "reference:speexdsp-mdf-reference:cdd14373dbbd:e8ccc1e08411:7488dffc3715",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/speexdsp-mdf-reference/evidence/oracle.json"
+      },
+      "submission_id": "speexdsp-mdf-reference",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:762086dffc6cfc504035c99648e66065157e852cc4fb4b2500d646d7ce77d6cb",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "WebRTC VAD fixture",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:762086dffc6cfc504035c99648e66065157e852cc4fb4b2500d646d7ce77d6cb",
+        "configuration_id": "sha256:31d1265fedd5ac8c3d817ef63b9b2b7287fed476b262d8c3b8ebd821565458e5",
+        "harness_digest": "sha256:bc42f7ba87897521c9dfbcd799ca7509722d78a20dbe0ef9850329c40345cc51",
+        "source_report_digest": "sha256:762086dffc6cfc504035c99648e66065157e852cc4fb4b2500d646d7ce77d6cb",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "0.033333 ratio",
+          "finite_count": 1,
+          "label": "False alarm rate",
+          "median": 0.033333333333,
+          "metric_id": "false_alarm_rate",
+          "raw_display_value": "0.033333 ratio",
+          "unit": "ratio"
+        }
+      ],
+      "provider_id": "webrtc-vad",
+      "result_id": "reference:webrtc-vad:cdd14373dbbd:46d7ce77d6cb:d821565458e5",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/webrtc-vad/report.json"
+      },
+      "submission_id": "webrtc-vad",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
+      "dataset_id": "sha256:3f23c4453caf289ab34ca61af6c94dacb5e9abe9b31fd71a6922ac305e7281ca",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Zero-fill packet-loss concealment",
+      "evidence": {
+        "bundle_manifest_digest": "sha256:3f23c4453caf289ab34ca61af6c94dacb5e9abe9b31fd71a6922ac305e7281ca",
+        "configuration_id": "sha256:28cdc97a5febd22d05d244c759ab896436cb11143a7b969787f1e451f8bc86a3",
+        "harness_digest": "sha256:9201f7d5ba28808c3f912680284fe5beac5adc56c07e010199dcdc72bb37f0c2",
+        "source_report_digest": "sha256:3f23c4453caf289ab34ca61af6c94dacb5e9abe9b31fd71a6922ac305e7281ca",
+        "source_report_scope": "Synthetic task-local reference"
+      },
+      "metrics": [
+        {
+          "display_value": "0.000352 ratio",
+          "finite_count": 1,
+          "label": "Concealed-region RMSE change vs hold",
+          "median": 0.000352,
+          "metric_id": "delta_rmse_vs_hold",
+          "raw_display_value": "0.000352 ratio",
+          "unit": "ratio"
+        }
+      ],
+      "provider_id": "zero-fill-plc",
+      "result_id": "reference:zero-fill-plc:cdd14373dbbd:ac305e7281ca:e451f8bc86a3",
+      "result_status": "Pinned SDK fixture evidence",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/zero-fill-plc/report.json"
+      },
+      "submission_id": "zero-fill-plc",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
     }
   ],
   "schema_id": "audio-bench/site-results/0.1",
-  "updated_at": "2026-12-20T16:40:41Z"
+  "updated_at": "2026-12-20T17:58:34Z"
 }
