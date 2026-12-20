@@ -10,11 +10,13 @@ const categoryButtons = [...document.querySelectorAll('[data-category]')];
 const categories = {
   'speech-enhancement': 'Speech enhancement',
   'real-time-processing': 'Real-time processing',
+  'sdk-reference': 'SDK references',
 };
 const suites = {
   'voicebank-demand-paired-v1': 'VoiceBank+DEMAND',
   'realtime-throughput-v1': 'Paced real-time load',
   'synthetic-smoke-v1': 'Synthetic smoke check',
+  'sdk-synthetic-reference-v1': 'SDK synthetic fixtures',
 };
 const metricInfo = {
   si_sdr_improvement_db: ['SI-SDR improvement', 'Higher is better', 'desc'],
@@ -22,6 +24,7 @@ const metricInfo = {
   stoi: ['STOI', 'Higher is better', 'desc'],
   estoi: ['ESTOI', 'Higher is better', 'desc'],
   latency_ms: ['CPU time per frame', 'Lower uses less CPU', 'asc'],
+  cpu_ms_per_frame: ['CPU time per frame', 'Lower uses less CPU', 'asc'],
   max_tested_streams_at_latency_target: ['Streams at target', 'Higher is better', 'desc'],
   p99_completion_lateness_ms: ['p99 lateness', 'Lower is better', 'asc'],
   cpu_occupancy_cores: ['CPU use', '', 'asc'],
@@ -31,7 +34,7 @@ const metricInfo = {
   sum_worker_peak_rss_bytes: ['Sum of worker memory peaks', '', 'asc'],
 };
 const highlights = {
-  'voicebank-demand-paired-v1': ['si_sdr_improvement_db', 'estoi', 'latency_ms'],
+  'voicebank-demand-paired-v1': ['si_sdr_improvement_db', 'estoi', 'cpu_ms_per_frame', 'latency_ms'],
   'realtime-throughput-v1': ['max_tested_streams_at_latency_target', 'p99_completion_lateness_ms', 'throughput_audio_seconds_per_wall_second'],
   'synthetic-smoke-v1': ['latency_ms', 'throughput_audio_seconds_per_wall_second', 'peak_worker_rss_bytes'],
 };
