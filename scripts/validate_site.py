@@ -28,8 +28,9 @@ def validate_index(index):
             if not isinstance(row.get(field), str) or not row[field]:
                 raise ValueError(f"each result needs a nonempty {field}: {row['result_id']}")
         task_key = row["task"].strip().lower().replace("_", "-").replace(" ", "-")
-        expected_category = {"noise-cancellation": "speech-enhancement", "filtering": "real-time-processing"}.get(task_key)
-        if row.get("category_id", expected_category) not in {"speech-enhancement", "real-time-processing"} or row.get("category_id", expected_category) != expected_category:
+        expected_category = {"noise-cancellation": "speech-enhancement", "filtering": "real-time-processing",
+                             "sdk-reference": "sdk-reference"}.get(task_key)
+        if row.get("category_id", expected_category) not in {"speech-enhancement", "real-time-processing", "sdk-reference"} or row.get("category_id", expected_category) != expected_category:
             raise ValueError(f"task/category mismatch in {row['result_id']}")
         if row.get("runner_mode") not in {"audio-bench", "submitter-owned"}:
             raise ValueError(f"unsupported runner mode in {row['submission_id']}")
@@ -63,6 +64,10 @@ def validate_index(index):
         if not isinstance(evidence, dict):
             raise ValueError(f"missing evidence provenance in {row['result_id']}")
         fields = ("configuration_id", "sdk_package_digest", "harness_digest", "bundle_manifest_digest") if row["runner_mode"] == "audio-bench" else ("harness_digest", "dataset_manifest_digest")
+        if expected_category == "sdk-reference":
+            if row["suite_id"] != "sdk-synthetic-reference-v1" or row["runner_mode"] != "audio-bench":
+                raise ValueError(f"invalid SDK reference row in {row['result_id']}")
+            fields = ("configuration_id", "harness_digest", "source_report_digest")
         for field in fields:
             if not isinstance(evidence.get(field), str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", evidence[field]):
                 raise ValueError(f"invalid evidence {field} in {row['result_id']}")

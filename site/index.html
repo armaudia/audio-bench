@@ -24,7 +24,7 @@
     <section class="hero" aria-labelledby="page-heading">
       <div>
         <h1 id="page-heading">Audio benchmark<br class="desktop-break"> results</h1>
-        <p>Compare how pipelines improve speech and how much audio they can process in real time. Every result shows the suite and who ran it.</p>
+        <p>Compare speech quality and real-time capacity, and explore measurements from the SDK’s synthetic algorithm and pipeline fixtures.</p>
         <a href="#methodology">How to read the results <span aria-hidden="true">↓</span></a>
       </div>
       <dl class="hero-stats" aria-label="Published benchmark counts">
@@ -44,6 +44,7 @@
           <button type="button" data-category="" aria-pressed="true">All results</button>
           <button type="button" data-category="speech-enhancement" aria-pressed="false">Speech enhancement</button>
           <button type="button" data-category="real-time-processing" aria-pressed="false">Real-time processing</button>
+          <button type="button" data-category="sdk-reference" aria-pressed="false">SDK references</button>
         </div>
         <form id="filter-form" class="filters" role="search" aria-label="Filter benchmark runs">
           <label>Search<input id="search" type="search" placeholder="Pipeline, provider or dataset"></label>
@@ -76,14 +77,14 @@
           <a href="https://github.com/armaudia/audio-bench/blob/main/suites/realtime-throughput-v1/profile.json">Real-time test profile <span aria-hidden="true">↗</span></a>
         </article>
         <article>
-          <h3>Run evidence</h3>
-          <p>Audio Bench runs use the project’s CI runner. Submitter runs come from the submitter’s environment and are not independently verified. Synthetic smoke runs check integration. Use matching suites and comparable hardware when comparing runtime.</p>
-          <a href="https://github.com/armaudia/audio-bench/blob/main/docs/SUBMISSIONS.md">Submission and evidence guide <span aria-hidden="true">↗</span></a>
+          <h3>SDK references and run evidence</h3>
+          <p>SDK reference rows link to the original synthetic fixture reports. Open Run details to see the source and runner for any row. Compare runtime within the same suite on comparable hardware.</p>
+          <a href="https://github.com/armaudia/audio-bench/blob/main/docs/SDK_BENCHMARKS.md">SDK benchmark coverage <span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </section>
   </main>
   <footer class="container"><span>Audio Bench</span><a href="https://github.com/armaudia/audio-bench">Source on GitHub <span aria-hidden="true">↗</span></a></footer>
-  <script type="module" src="assets/site.js?rev=compare-v1"></script>
+  <script type="module" src="assets/site.js?rev=sdk-results-v1"></script>
 </body>
 </html>
