@@ -2268,6 +2268,41 @@
     },
     {
       "category_id": "sdk-reference",
+      "dataset_id": "synthetic:logistic-feedback-gain-controller",
+      "dataset_label": "SDK synthetic reference",
+      "display_name": "Logistic feedback gain controller",
+      "evidence": {
+        "configuration_id": "sha256:d61c37c43065e3442bf217ad4121976930cb98cfc77135f79a708f0e0945afdd",
+        "harness_digest": "sha256:9eb3cc40cd4c44ce96c8326d98e9ee99547d9b98559e3edd9ed8627d33a33f99",
+        "source_report_digest": "sha256:8e42c3803ce593eea55f8e6e77ca1d89327533467fcc3e1bbdf6a685ac9aeffa",
+        "source_report_scope": "Fresh synthetic SDK fixture execution"
+      },
+      "metrics": [
+        {
+          "display_value": "0.9731 ratio",
+          "finite_count": 1,
+          "label": "Held-out precision",
+          "median": 0.9731,
+          "metric_id": "held_out_precision",
+          "raw_display_value": "0.9731 ratio",
+          "unit": "ratio"
+        }
+      ],
+      "provider_id": "logistic-feedback-gain-controller",
+      "result_id": "sdk-replay:logistic-feedback-gain-controller:cdd14373dbbd:a685ac9aeffa:8f0e0945afdd",
+      "result_status": "Replayed SDK synthetic fixture",
+      "runner_mode": "audio-bench",
+      "source": {
+        "repository": "armaudia/audio-sdk",
+        "revision": "cdd14373dbbd56072094f7b193345b667eff332a",
+        "url": "https://github.com/armaudia/audio-sdk/blob/cdd14373dbbd56072094f7b193345b667eff332a/docs/task-evidence/logistic-feedback-gain-controller/report.json"
+      },
+      "submission_id": "logistic-feedback-gain-controller",
+      "suite_id": "sdk-synthetic-reference-v1",
+      "task": "SDK reference"
+    },
+    {
+      "category_id": "sdk-reference",
       "dataset_id": "synthetic:median-residual-click-gate",
       "dataset_label": "Synthetic isolated clicks, wider bursts and clean speech",
       "display_name": "Median-residual click gate",
@@ -5090,5 +5125,5 @@
     }
   ],
   "schema_id": "audio-bench/site-results/0.1",
-  "updated_at": "2026-12-20T18:15:25Z"
+  "updated_at": "2026-12-20T18:17:12Z"
 }
