@@ -11,12 +11,14 @@ const categories = {
   'speech-enhancement': 'Speech enhancement',
   'real-time-processing': 'Real-time processing',
   'sdk-reference': 'SDK references',
+  'pro-reference': 'Audio Pro fixtures',
 };
 const suites = {
   'voicebank-demand-paired-v1': 'VoiceBank+DEMAND',
   'realtime-throughput-v1': 'Paced real-time load',
   'synthetic-smoke-v1': 'Synthetic smoke check',
   'sdk-synthetic-reference-v1': 'SDK synthetic fixtures',
+  'pro-synthetic-fixtures-v1': 'Audio Pro synthetic fixtures',
 };
 const metricInfo = {
   si_sdr_improvement_db: ['SI-SDR improvement', 'Higher is better', 'desc'],
@@ -111,6 +113,10 @@ function measurementList(metrics, detailed = false) {
     const label = text('dt', metricLabel(metric));
     const value = document.createElement('dd');
     fillMeasurement(value, metric);
+    if (detailed && Number.isFinite(metric.paired_delta)) {
+      const unit = metric.unit ? ` ${metric.unit}` : '';
+      value.append(text('span', `Paired change vs reference ${precise.format(metric.paired_delta)}${unit}`, 'table-subline'));
+    }
     if (detailed && Array.isArray(metric.median_interval_95)) {
       const [low, high] = metric.median_interval_95.map(number => precise.format(number));
       value.append(text('span', `95% interval ${low} to ${high}`, 'table-subline'));

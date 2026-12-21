@@ -34,7 +34,7 @@
     },
     {
       "file": "collector-summary.schema.json",
-      "sha256": "sha256:08bf233127de2040d8a158c2430005b77ee240719364a6bc7cc88c78936dc653"
+      "sha256": "sha256:895457f7e1ed2f4c03eacbbd4858e01d5d84930dc9475c996354a59d11370fce"
     },
     {
       "file": "core.schema.json",
@@ -130,7 +130,7 @@
     },
     {
       "file": "submitter-result.schema.json",
-      "sha256": "sha256:fef8e0d0b393b19fc44f4baad0c6d8384d2616eb58fe9622bd99f1e4a38c3c76"
+      "sha256": "sha256:89de28e18e2e0d969d84c77fafff14c91476be8c930f2b017b1a09d38d3a9356"
     },
     {
       "file": "workload-result.schema.json",

@@ -1,0 +1,171 @@
+{
+  "schema_id": "audio-bench/submitter-result/0.1",
+  "submission_id": "audio-pro-tiny16-voicebank",
+  "result_id": "submitter:audio-pro-tiny16-voicebank:90d5b132-898d-45d1-b2ac-37116c67d3f5",
+  "display_name": "Audio Pro FastEnhancer Tiny16 (evaluation build)",
+  "task": "noise-cancellation",
+  "category_id": "speech-enhancement",
+  "runner_mode": "submitter-owned",
+  "result_status": "Submitter-run \u00b7 not independently verified",
+  "provider_id": "pro.fastenhancer-tiny16.f32.v0",
+  "suite_id": "voicebank-demand-paired-v1",
+  "dataset_id": "sha256:200fc2a977cc94d92852c7c381ea7c3a9ddc19f7c0ca370b268b4d3619955f9d",
+  "dataset_label": "VoiceBank+DEMAND official 824-utterance paired test cohort; 48 kHz source resampled to 16 kHz; local sealed comparison only",
+  "case_count": 824,
+  "model_digest": "sha256:8673d1633ece6fbc532d6189479e876fed5cd3770c30a826401835474bff5ad5",
+  "source": {
+    "visibility": "private",
+    "revision": "953bf31c09835928883eec0f24a63dc8f4a8acb2",
+    "tree_sha": "cb35f3d5fc22df470207738679bddd13c77fcb1d",
+    "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522"
+  },
+  "metrics": [
+    {
+      "metric_id": "estoi",
+      "label": "estoi",
+      "unit": "index",
+      "median": 0.8606095197687097,
+      "finite_count": 824,
+      "mean": 0.8374736514992852,
+      "paired_delta": 0.06065607600657135,
+      "paired_ci_low": 0.05789621308625675,
+      "paired_ci_high": 0.06349961813017399,
+      "paired_finite_count": 824,
+      "paired_complete": true
+    },
+    {
+      "metric_id": "si_sdr_db",
+      "label": "si_sdr_db",
+      "unit": "dB",
+      "median": 16.104543221883567,
+      "finite_count": 824,
+      "mean": 15.708287590067041,
+      "paired_delta": 6.274406374240104,
+      "paired_ci_low": 6.026027616776921,
+      "paired_ci_high": 6.519988518682058,
+      "paired_finite_count": 824,
+      "paired_complete": true
+    },
+    {
+      "metric_id": "si_sdr_improvement_db",
+      "label": "si_sdr_improvement_db",
+      "unit": "dB",
+      "median": 6.4988048140500405,
+      "finite_count": 824,
+      "mean": 7.258853926403384,
+      "paired_delta": 6.274406374240104,
+      "paired_ci_low": 6.026027616776921,
+      "paired_ci_high": 6.51998851868206,
+      "paired_finite_count": 824,
+      "paired_complete": true
+    },
+    {
+      "metric_id": "stoi",
+      "label": "stoi",
+      "unit": "index",
+      "median": 0.9508580757976485,
+      "finite_count": 824,
+      "mean": 0.9327029774393046,
+      "paired_delta": 0.024323728289747295,
+      "paired_ci_low": 0.022726691101804943,
+      "paired_ci_high": 0.02594099134715902,
+      "paired_finite_count": 824,
+      "paired_complete": true
+    },
+    {
+      "metric_id": "cpu_ms_per_frame",
+      "label": "CPU time per frame",
+      "unit": "ms",
+      "median": 0.1353032634088774,
+      "finite_count": 1,
+      "mean": 0.1353032634088774
+    },
+    {
+      "metric_id": "cpu_occupancy_cores",
+      "label": "CPU use",
+      "unit": "cores",
+      "median": 0.8278232515093015,
+      "finite_count": 1,
+      "mean": 0.8278232515093015
+    },
+    {
+      "metric_id": "throughput_audio_seconds_per_wall_second",
+      "label": "Audio throughput",
+      "unit": "x real time",
+      "median": 61.0648009417209,
+      "finite_count": 1,
+      "mean": 61.0648009417209
+    },
+    {
+      "metric_id": "peak_worker_rss_bytes",
+      "label": "Worker peak memory",
+      "unit": "bytes",
+      "median": 2801664,
+      "finite_count": 1,
+      "mean": 2801664
+    }
+  ],
+  "baseline": {
+    "provider_id": "speex.ns.v0",
+    "run_id": "7c5ffafd-e512-471b-a0e7-3608535a3770:a6269643-c0c1-4cf4-ae40-274e9bc8be36",
+    "metrics": [
+      {
+        "metric_id": "estoi",
+        "median": 0.8054126191104984,
+        "unit": "index"
+      },
+      {
+        "metric_id": "si_sdr_db",
+        "median": 9.433345016302837,
+        "unit": "dB"
+      },
+      {
+        "metric_id": "si_sdr_improvement_db",
+        "median": 1.2185137405331556,
+        "unit": "dB"
+      },
+      {
+        "metric_id": "stoi",
+        "median": 0.9279909248190684,
+        "unit": "index"
+      },
+      {
+        "metric_id": "cpu_ms_per_frame",
+        "median": 0.013090440981671926,
+        "unit": "ms"
+      },
+      {
+        "metric_id": "cpu_occupancy_cores",
+        "median": 0.5024568727634434,
+        "unit": "cores"
+      },
+      {
+        "metric_id": "throughput_audio_seconds_per_wall_second",
+        "median": 383.0946709979561,
+        "unit": "x real time"
+      },
+      {
+        "metric_id": "peak_worker_rss_bytes",
+        "median": 2506752,
+        "unit": "bytes"
+      }
+    ]
+  },
+  "evidence": {
+    "protocol_digest": "sha256:769d1fd917ebe6f73434a317f567352e7de832de43c91d8a8073a58b8bc85511",
+    "source_build_digest": "sha256:67074bb44b8e717148444a48a741570102fcec8105a71de768f1b290f4e9f20d",
+    "bundle_manifest_digest": "sha256:d6ebc2293cf5b92150108ceb04fa7624bacd1da89ed9975fa878d20efbe0e02f",
+    "sdk_package_digest": "sha256:6786a1f91253637bbfa085ec05d9f6fd2f8e1e0913aa40c20f3a3813d4b7fe83",
+    "harness_digest": "sha256:27e854a8f9daa19796e5566e46d6bda26104dfdad8d6dad39de553c05f099db3",
+    "harness_revision": "a90fdd458864d17e8d2d8f6547a976c50552d4b3",
+    "dataset_manifest_digest": "sha256:7e0dd9f17bd7e4dab56efcc9d54dfe92a0170f41e041ced9ae05e8fff9b486c1",
+    "runner_fingerprint": "macOS-27.2.1-arm64-arm-64bit / Python 3.12.16",
+    "reference_raw_latency_ms": null,
+    "candidate_raw_latency_ms": null,
+    "reference_baseline_latency_ms": null,
+    "workflow_attestation_url": null,
+    "candidate_core_digest": "sha256:e807251e6867af5c5a96e5db86504162f91cb313a4b9adb9ccb3e81f413921ff",
+    "baseline_core_digest": "sha256:0f862c43b2150a5df23dbefd8dc85930ae4e8fbe195653a2c9f99055231c4164",
+    "baseline_bundle_digest": "sha256:d2cae1305bed5372229bd3593cf3de2b8b2a75ae5aba53097ca57651904e31d1"
+  }
+}

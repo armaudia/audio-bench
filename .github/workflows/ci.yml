@@ -37,6 +37,7 @@ jobs:
       - run: python -m pip install -r locks/requirements-ci.txt --report build-pip-install.json
       - run: python -m pip install --no-deps --no-build-isolation -e .
       - run: python scripts/prepare_sdk.py --sdk-source sdk-source
+      - run: python scripts/validate_site.py qualification/pro-synthetic-results.json
       - name: Build and run contract checks (no benchmark suite)
         if: github.event_name == 'pull_request'
         run: python scripts/ci.py --skip-benchmarks

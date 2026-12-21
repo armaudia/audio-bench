@@ -287,6 +287,9 @@ def result_from_submitter_file(path: Path) -> dict[str, Any]:
             "display_value": f"{metric['median']:.4g} {metric['unit']}".strip(),
             "raw_display_value": f"{metric['median']:.4g} {metric['unit']}".strip(),
             "normalized_display_value": f"{normalized:.4g} ms" if normalized is not None else None,
+            **{key: metric[key] for key in (
+                "paired_delta", "paired_ci_low", "paired_ci_high", "paired_finite_count", "paired_complete"
+            ) if key in metric},
         })
     row = {
         "submission_id": record["submission_id"],
@@ -365,9 +368,10 @@ def load_result_removals(paths: list[Path] | None = None) -> set[str]:
     return targets
 
 
-def merge_index_files(existing: Path, additions: Path | None, submitter_paths: list[Path] | None = None, removal_paths: list[Path] | None = None) -> dict[str, Any]:
+def merge_index_files(existing: Path, additions: Path | list[Path] | None, submitter_paths: list[Path] | None = None, removal_paths: list[Path] | None = None) -> dict[str, Any]:
     rows: dict[str, dict[str, Any]] = {}
-    for path in (existing, additions):
+    indexes = additions if isinstance(additions, list) else [additions]
+    for path in (existing, *indexes):
         if path is None:
             continue
         if not path.exists():
@@ -417,7 +421,7 @@ def _index(rows: dict[str, dict[str, Any]]) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--existing", type=Path, help="merge with a prior cumulative Pages index")
-    parser.add_argument("--from-index", type=Path, help="merge rows from a generated result index")
+    parser.add_argument("--from-index", type=Path, action="append", help="merge rows from a generated result index")
     parser.add_argument("--submitter-results", type=Path, nargs="*", default=[], help="validated submitter result files or directories")
     parser.add_argument("--remove-results", type=Path, nargs="*", default=[], help="persistent exact-result removal request files or directories")
     parser.add_argument("--output", type=Path, default=ROOT / "site/data/results.json")
