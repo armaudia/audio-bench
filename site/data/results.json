@@ -231,6 +231,349 @@
       "task": "SDK reference"
     },
     {
+      "baseline": {
+        "metrics": [
+          {
+            "median": 0.04328,
+            "metric_id": "latency_ms",
+            "unit": "ms"
+          },
+          {
+            "median": 1.0,
+            "metric_id": "max_tested_streams_at_latency_target",
+            "unit": "count"
+          },
+          {
+            "median": 4.062,
+            "metric_id": "p99_completion_lateness_ms",
+            "unit": "ms"
+          },
+          {
+            "median": 0.004288739714405866,
+            "metric_id": "cpu_occupancy_cores",
+            "unit": "cores"
+          },
+          {
+            "median": 0.9909287695022795,
+            "metric_id": "throughput_audio_seconds_per_wall_second",
+            "unit": "x real time"
+          },
+          {
+            "median": 2260992.0,
+            "metric_id": "sum_worker_peak_rss_bytes",
+            "unit": "bytes"
+          }
+        ],
+        "provider_id": "speex.ns.v0",
+        "run_id": "realtime:speex.ns.v0:9186d7fb-0f95-4cc0-aba5-024c9ffcddd8"
+      },
+      "case_count": null,
+      "category_id": "real-time-processing",
+      "dataset_id": "sha256:b5ff8fc7185216331ed004005189319cd0bc4e2ad538c87176ba6bac91504ce8",
+      "dataset_label": "sha256:b5ff8fc7185216331ed004005189319cd0bc4e2ad538c87176ba6bac91504ce8",
+      "display_name": "Audio Pro FastEnhancer Tiny16 (evaluation build)",
+      "evidence": {
+        "candidate_raw_latency_ms": 0.1823846875,
+        "dataset_manifest_digest": "sha256:99725cfd6675154d76e6b9ce625ef19531b4410742e55bb38724086fc2f88702",
+        "harness_digest": "sha256:f7452f524e4d918e4b6d5558c76bd079ae23f1994dd74580783e420bdc2e89b8",
+        "harness_revision": "a90fdd458864d17e8d2d8f6547a976c50552d4b3",
+        "reference_baseline_latency_ms": null,
+        "reference_raw_latency_ms": 0.04328,
+        "runner_fingerprint": "macOS-27.2.1-arm64-arm-64bit / Python 3.12.16",
+        "workflow_attestation_url": null
+      },
+      "metrics": [
+        {
+          "display_value": "0.2851 cores",
+          "finite_count": 1,
+          "label": "CPU use at capacity",
+          "mean": 0.28514530670519955,
+          "median": 0.28514530670519955,
+          "median_interval_95": null,
+          "metric_id": "cpu_occupancy_cores",
+          "normalized_display_value": null,
+          "raw_display_value": "0.2851 cores",
+          "unit": "cores"
+        },
+        {
+          "display_value": "0.1824 ms",
+          "finite_count": 1,
+          "label": "CPU time per 10 ms frame at capacity",
+          "mean": 0.1823846875,
+          "median": 0.1823846875,
+          "median_interval_95": null,
+          "metric_id": "latency_ms",
+          "normalized_display_value": null,
+          "raw_display_value": "0.1824 ms",
+          "unit": "ms"
+        },
+        {
+          "display_value": "16 count",
+          "finite_count": 1,
+          "label": "Streams meeting 10 ms p99 budget",
+          "mean": 16.0,
+          "median": 16.0,
+          "median_interval_95": null,
+          "metric_id": "max_tested_streams_at_latency_target",
+          "normalized_display_value": null,
+          "raw_display_value": "16 count",
+          "unit": "count"
+        },
+        {
+          "display_value": "5.731 ms",
+          "finite_count": 1,
+          "label": "Worst-stream p99 completion lateness",
+          "mean": 5.731,
+          "median": 5.731,
+          "median_interval_95": null,
+          "metric_id": "p99_completion_lateness_ms",
+          "normalized_display_value": null,
+          "raw_display_value": "5.731 ms",
+          "unit": "ms"
+        },
+        {
+          "display_value": "4.494e+07 bytes",
+          "finite_count": 1,
+          "label": "Sum of worker peak memory",
+          "mean": 44941312.0,
+          "median": 44941312.0,
+          "median_interval_95": null,
+          "metric_id": "sum_worker_peak_rss_bytes",
+          "normalized_display_value": null,
+          "raw_display_value": "4.494e+07 bytes",
+          "unit": "bytes"
+        },
+        {
+          "display_value": "15.63 x real time",
+          "finite_count": 1,
+          "label": "Aggregate throughput at capacity",
+          "mean": 15.634278875807464,
+          "median": 15.634278875807464,
+          "median_interval_95": null,
+          "metric_id": "throughput_audio_seconds_per_wall_second",
+          "normalized_display_value": null,
+          "raw_display_value": "15.63 x real time",
+          "unit": "x real time"
+        }
+      ],
+      "model_digest": "sha256:8673d1633ece6fbc532d6189479e876fed5cd3770c30a826401835474bff5ad5",
+      "provider_id": "pro.fastenhancer-tiny16.f32.v0",
+      "result_id": "submitter:audio-pro-tiny16-paced:9682c235-0836-45b4-a9e7-fa984aea543c",
+      "result_status": "Submitter-run \u00b7 not independently verified",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "b26633c76a11ee6d37f9a93ee1c16f8d456401c1",
+        "visibility": "private"
+      },
+      "submission_id": "audio-pro-tiny16-paced",
+      "suite_id": "realtime-throughput-v1",
+      "task": "Filtering"
+    },
+    {
+      "baseline": {
+        "metrics": [
+          {
+            "median": 0.8054126191104984,
+            "metric_id": "estoi",
+            "unit": "index"
+          },
+          {
+            "median": 9.433345016302837,
+            "metric_id": "si_sdr_db",
+            "unit": "dB"
+          },
+          {
+            "median": 1.2185137405331556,
+            "metric_id": "si_sdr_improvement_db",
+            "unit": "dB"
+          },
+          {
+            "median": 0.9279909248190684,
+            "metric_id": "stoi",
+            "unit": "index"
+          },
+          {
+            "median": 0.013090440981671926,
+            "metric_id": "cpu_ms_per_frame",
+            "unit": "ms"
+          },
+          {
+            "median": 0.5024568727634434,
+            "metric_id": "cpu_occupancy_cores",
+            "unit": "cores"
+          },
+          {
+            "median": 383.0946709979561,
+            "metric_id": "throughput_audio_seconds_per_wall_second",
+            "unit": "x real time"
+          },
+          {
+            "median": 2506752,
+            "metric_id": "peak_worker_rss_bytes",
+            "unit": "bytes"
+          }
+        ],
+        "provider_id": "speex.ns.v0",
+        "run_id": "7c5ffafd-e512-471b-a0e7-3608535a3770:a6269643-c0c1-4cf4-ae40-274e9bc8be36"
+      },
+      "case_count": 824,
+      "category_id": "speech-enhancement",
+      "dataset_id": "sha256:200fc2a977cc94d92852c7c381ea7c3a9ddc19f7c0ca370b268b4d3619955f9d",
+      "dataset_label": "VoiceBank+DEMAND official 824-utterance paired test cohort; 48 kHz source resampled to 16 kHz; local sealed comparison only",
+      "dataset_source_url": "https://datashare.ed.ac.uk/handle/10283/2791",
+      "display_name": "Audio Pro FastEnhancer Tiny16 (evaluation build)",
+      "evidence": {
+        "baseline_bundle_digest": "sha256:d2cae1305bed5372229bd3593cf3de2b8b2a75ae5aba53097ca57651904e31d1",
+        "baseline_core_digest": "sha256:0f862c43b2150a5df23dbefd8dc85930ae4e8fbe195653a2c9f99055231c4164",
+        "bundle_manifest_digest": "sha256:d6ebc2293cf5b92150108ceb04fa7624bacd1da89ed9975fa878d20efbe0e02f",
+        "candidate_core_digest": "sha256:e807251e6867af5c5a96e5db86504162f91cb313a4b9adb9ccb3e81f413921ff",
+        "candidate_raw_latency_ms": null,
+        "dataset_manifest_digest": "sha256:7e0dd9f17bd7e4dab56efcc9d54dfe92a0170f41e041ced9ae05e8fff9b486c1",
+        "harness_digest": "sha256:27e854a8f9daa19796e5566e46d6bda26104dfdad8d6dad39de553c05f099db3",
+        "harness_revision": "a90fdd458864d17e8d2d8f6547a976c50552d4b3",
+        "protocol_digest": "sha256:769d1fd917ebe6f73434a317f567352e7de832de43c91d8a8073a58b8bc85511",
+        "reference_baseline_latency_ms": null,
+        "reference_raw_latency_ms": null,
+        "runner_fingerprint": "macOS-27.2.1-arm64-arm-64bit / Python 3.12.16",
+        "sdk_package_digest": "sha256:6786a1f91253637bbfa085ec05d9f6fd2f8e1e0913aa40c20f3a3813d4b7fe83",
+        "source_build_digest": "sha256:67074bb44b8e717148444a48a741570102fcec8105a71de768f1b290f4e9f20d",
+        "workflow_attestation_url": null
+      },
+      "metrics": [
+        {
+          "display_value": "0.8606 index",
+          "finite_count": 824,
+          "label": "estoi",
+          "mean": 0.8374736514992852,
+          "median": 0.8606095197687097,
+          "median_interval_95": null,
+          "metric_id": "estoi",
+          "normalized_display_value": null,
+          "paired_ci_high": 0.06349961813017399,
+          "paired_ci_low": 0.05789621308625675,
+          "paired_complete": true,
+          "paired_delta": 0.06065607600657135,
+          "paired_finite_count": 824,
+          "raw_display_value": "0.8606 index",
+          "unit": "index"
+        },
+        {
+          "display_value": "16.1 dB",
+          "finite_count": 824,
+          "label": "si_sdr_db",
+          "mean": 15.708287590067041,
+          "median": 16.104543221883567,
+          "median_interval_95": null,
+          "metric_id": "si_sdr_db",
+          "normalized_display_value": null,
+          "paired_ci_high": 6.519988518682058,
+          "paired_ci_low": 6.026027616776921,
+          "paired_complete": true,
+          "paired_delta": 6.274406374240104,
+          "paired_finite_count": 824,
+          "raw_display_value": "16.1 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "6.499 dB",
+          "finite_count": 824,
+          "label": "si_sdr_improvement_db",
+          "mean": 7.258853926403384,
+          "median": 6.4988048140500405,
+          "median_interval_95": null,
+          "metric_id": "si_sdr_improvement_db",
+          "normalized_display_value": null,
+          "paired_ci_high": 6.51998851868206,
+          "paired_ci_low": 6.026027616776921,
+          "paired_complete": true,
+          "paired_delta": 6.274406374240104,
+          "paired_finite_count": 824,
+          "raw_display_value": "6.499 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0.9509 index",
+          "finite_count": 824,
+          "label": "stoi",
+          "mean": 0.9327029774393046,
+          "median": 0.9508580757976485,
+          "median_interval_95": null,
+          "metric_id": "stoi",
+          "normalized_display_value": null,
+          "paired_ci_high": 0.02594099134715902,
+          "paired_ci_low": 0.022726691101804943,
+          "paired_complete": true,
+          "paired_delta": 0.024323728289747295,
+          "paired_finite_count": 824,
+          "raw_display_value": "0.9509 index",
+          "unit": "index"
+        },
+        {
+          "display_value": "0.1353 ms",
+          "finite_count": 1,
+          "label": "CPU time per frame",
+          "mean": 0.1353032634088774,
+          "median": 0.1353032634088774,
+          "median_interval_95": null,
+          "metric_id": "cpu_ms_per_frame",
+          "normalized_display_value": null,
+          "raw_display_value": "0.1353 ms",
+          "unit": "ms"
+        },
+        {
+          "display_value": "0.8278 cores",
+          "finite_count": 1,
+          "label": "CPU use",
+          "mean": 0.8278232515093015,
+          "median": 0.8278232515093015,
+          "median_interval_95": null,
+          "metric_id": "cpu_occupancy_cores",
+          "normalized_display_value": null,
+          "raw_display_value": "0.8278 cores",
+          "unit": "cores"
+        },
+        {
+          "display_value": "61.06 x real time",
+          "finite_count": 1,
+          "label": "Audio throughput",
+          "mean": 61.0648009417209,
+          "median": 61.0648009417209,
+          "median_interval_95": null,
+          "metric_id": "throughput_audio_seconds_per_wall_second",
+          "normalized_display_value": null,
+          "raw_display_value": "61.06 x real time",
+          "unit": "x real time"
+        },
+        {
+          "display_value": "2.802e+06 bytes",
+          "finite_count": 1,
+          "label": "Worker peak memory",
+          "mean": 2801664,
+          "median": 2801664,
+          "median_interval_95": null,
+          "metric_id": "peak_worker_rss_bytes",
+          "normalized_display_value": null,
+          "raw_display_value": "2.802e+06 bytes",
+          "unit": "bytes"
+        }
+      ],
+      "model_digest": "sha256:8673d1633ece6fbc532d6189479e876fed5cd3770c30a826401835474bff5ad5",
+      "protocol_url": "https://github.com/armaudia/audio-bench/blob/main/suites/voicebank-demand-paired-v1/protocol.json",
+      "provider_id": "pro.fastenhancer-tiny16.f32.v0",
+      "result_id": "submitter:audio-pro-tiny16-voicebank:90d5b132-898d-45d1-b2ac-37116c67d3f5",
+      "result_status": "Submitter-run \u00b7 not independently verified",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "953bf31c09835928883eec0f24a63dc8f4a8acb2",
+        "visibility": "private"
+      },
+      "submission_id": "audio-pro-tiny16-voicebank",
+      "suite_id": "voicebank-demand-paired-v1",
+      "task": "Noise cancellation"
+    },
+    {
       "category_id": "sdk-reference",
       "dataset_id": "sha256:4730ceb74e03782c90dcd78332443c2129cdf56af14ef29bcc89435b68007aec",
       "dataset_label": "SDK synthetic reference",
@@ -3955,6 +4298,1690 @@
       "task": "SDK reference"
     },
     {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.capture-energy-observer-fixture-v1",
+      "dataset_label": "Quiet synthetic feature windows and gate fallback",
+      "display_name": "Audio Pro Adaptive capture with energy observer",
+      "evidence": {
+        "configuration_id": "sha256:09d75f426717abea69106ee51b31f9c4bd21d9c6d8d41fbf8c562235b690a83d",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:a50f25534fd398076713d893f271f3b7653149c65258c9b7fe09b5d31b03e106"
+      },
+      "metrics": [
+        {
+          "display_value": "6 windows",
+          "finite_count": 1,
+          "label": "Missed active windows",
+          "median": 6,
+          "metric_id": "missed",
+          "raw_display_value": "6 windows",
+          "unit": "windows"
+        },
+        {
+          "display_value": "0 windows",
+          "finite_count": 1,
+          "label": "False activations",
+          "median": 0,
+          "metric_id": "false-positive",
+          "raw_display_value": "0 windows",
+          "unit": "windows"
+        },
+        {
+          "display_value": "10 calls",
+          "finite_count": 1,
+          "label": "Continuous reference calls",
+          "median": 10,
+          "metric_id": "reference",
+          "raw_display_value": "10 calls",
+          "unit": "calls"
+        },
+        {
+          "display_value": "1 calls",
+          "finite_count": 1,
+          "label": "Continuous fallback calls",
+          "median": 1,
+          "metric_id": "fallback",
+          "raw_display_value": "1 calls",
+          "unit": "calls"
+        }
+      ],
+      "provider_id": "pro.capture-energy-observer",
+      "result_id": "pro-fixture:pro.capture-energy-observer:0ac4e8773cad:b5d31b03e106:2235b690a83d",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.capture-energy-observer",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.capture-silero-observer-fixture-v1",
+      "dataset_label": "Quiet synthetic feature windows and gate fallback",
+      "display_name": "Audio Pro Adaptive capture with synthetic Silero observer",
+      "evidence": {
+        "configuration_id": "sha256:1c2ae82ca80265dc1ddf0cd8f34589bb369a80e605d013aa74d663f694aa2af0",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:a50f25534fd398076713d893f271f3b7653149c65258c9b7fe09b5d31b03e106"
+      },
+      "metrics": [
+        {
+          "display_value": "0 windows",
+          "finite_count": 1,
+          "label": "Missed active windows",
+          "median": 0,
+          "metric_id": "missed",
+          "raw_display_value": "0 windows",
+          "unit": "windows"
+        },
+        {
+          "display_value": "0 windows",
+          "finite_count": 1,
+          "label": "False activations",
+          "median": 0,
+          "metric_id": "false-positive",
+          "raw_display_value": "0 windows",
+          "unit": "windows"
+        },
+        {
+          "display_value": "10 calls",
+          "finite_count": 1,
+          "label": "Continuous reference calls",
+          "median": 10,
+          "metric_id": "reference",
+          "raw_display_value": "10 calls",
+          "unit": "calls"
+        },
+        {
+          "display_value": "1 calls",
+          "finite_count": 1,
+          "label": "Continuous fallback calls",
+          "median": 1,
+          "metric_id": "fallback",
+          "raw_display_value": "1 calls",
+          "unit": "calls"
+        }
+      ],
+      "provider_id": "pro.capture-silero-observer",
+      "result_id": "pro-fixture:pro.capture-silero-observer:0ac4e8773cad:b5d31b03e106:63f694aa2af0",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.capture-silero-observer",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-adaptive-energy-silero-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro Adaptive energy/Silero scheduler",
+      "evidence": {
+        "configuration_id": "sha256:2ddaa4946c03973098dd1e3e7b669360eccd39abc9536316e8cc7bba4f3a9036",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:215622f77bb0c11bef7ac927e8e0c14a9669164579c0aaf49b8bb5a4875b7c92"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-adaptive-energy-silero",
+      "result_id": "pro-fixture:pro.conformance-adaptive-energy-silero:0ac4e8773cad:b5a4875b7c92:7bba4f3a9036",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-adaptive-energy-silero",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-blind-tail-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro Blind residual-tail suppressor",
+      "evidence": {
+        "configuration_id": "sha256:383c3c58bd7731777cb53012e7810eae4b3a6d3b08b6770fff13d209693125bb",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:510f9456c0ccd26bbb93ab9f0f413c58bbaeeec9cb91642267e1ebcff771f7b0"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-blind-tail",
+      "result_id": "pro-fixture:pro.conformance-blind-tail:0ac4e8773cad:ebcff771f7b0:d209693125bb",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-blind-tail",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-fastenhancer-small-scheduled-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro FastEnhancer Small scheduled reference",
+      "evidence": {
+        "configuration_id": "sha256:b1c2b2b77f86c7f85ffc9c5c596dfcb024b46ac17f74aae9214f1d229c6bb0b4",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:400ab45e97ce38554b0c23456b93b67f9c028d4e762c1eba1779f24b0299fadc"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-fastenhancer-small-scheduled",
+      "result_id": "pro-fixture:pro.conformance-fastenhancer-small-scheduled:0ac4e8773cad:f24b0299fadc:1d229c6bb0b4",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-fastenhancer-small-scheduled",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-highpass-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro 160 Hz high-pass filter",
+      "evidence": {
+        "configuration_id": "sha256:b926f3569afcb33a4da21259dd997c6848f7c57855923babdf2c65ec0d20bc82",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:9304c922c9ecf84b3133a5307f92c6c5d5d08e7423c0e611896703d4d74e9813"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-highpass",
+      "result_id": "pro-fixture:pro.conformance-highpass:0ac4e8773cad:03d4d74e9813:65ec0d20bc82",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-highpass",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-limiter-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro Sample peak limiter",
+      "evidence": {
+        "configuration_id": "sha256:f495bc892aa01e365e632a4972aabd472bad2dff31de8746726b61be9c74ebf6",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:176f4aaaaa5e9d5c965f0a2304ff9ec5ddb05f744b266e8ad5c149ddd3a97b93"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-limiter",
+      "result_id": "pro-fixture:pro.conformance-limiter:0ac4e8773cad:49ddd3a97b93:61be9c74ebf6",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-limiter",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-native-d2-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro D2 rate planner wrapper",
+      "evidence": {
+        "configuration_id": "sha256:f08a11db2bf45d9fd3aaad57a31d31dad4aa92a2d1c641d5c854e9b66aa28cfd",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:7b1c2db4db9ee8839b61f83948f35c9f6b06aaa35bf0d23495fd272b6ebc8bab"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-native-d2",
+      "result_id": "pro-fixture:pro.conformance-native-d2:0ac4e8773cad:272b6ebc8bab:e9b66aa28cfd",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-native-d2",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-native-mono-wpe-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro Native mono WPE provider",
+      "evidence": {
+        "configuration_id": "sha256:90672dca1523b0f340c254b392e221bb328daadf754e047c30621c331776daf8",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:9bee5f5910b6198472a69caaf7d5fea9900dffb482e52c9ec350cf0900d391b0"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-native-mono-wpe",
+      "result_id": "pro-fixture:pro.conformance-native-mono-wpe:0ac4e8773cad:cf0900d391b0:1c331776daf8",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-native-mono-wpe",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-native-playback-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro Native playback executor and FIFO",
+      "evidence": {
+        "configuration_id": "sha256:11b192bad2e8e657f6c07dc4cfb2e40a1290a2adb97b13759439e12c2864448b",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:c142207da1776e2f0ebbc9e2733b862b47e515477914f0ff66371fdc0329c972"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-native-playback",
+      "result_id": "pro-fixture:pro.conformance-native-playback:0ac4e8773cad:1fdc0329c972:e12c2864448b",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-native-playback",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-native-sonic-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro Sonic playback engine",
+      "evidence": {
+        "configuration_id": "sha256:d6fc9a9bd7382cee1a4c9b802b3a4e9ceeef8516c162d846a0af97873d96d317",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:5163632ca8bcb7cacd01d640eb3b5c794737879ff401468e8288141db4d5b826"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-native-sonic",
+      "result_id": "pro-fixture:pro.conformance-native-sonic:0ac4e8773cad:141db4d5b826:97873d96d317",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-native-sonic",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-playback-content-gate-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro Playback content gate",
+      "evidence": {
+        "configuration_id": "sha256:43e774a46287bcf0c6e8dd6d3a56a99f597d8aab0c10ce06c39626c9148f809d",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:3e6ae7671f9668adccd5154cd6503ab003cd58274ce89219d4d5765a5dee8131"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-playback-content-gate",
+      "result_id": "pro-fixture:pro.conformance-playback-content-gate:0ac4e8773cad:765a5dee8131:26c9148f809d",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-playback-content-gate",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-speex-mdf-render-history-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro Speex MDF render history wrapper",
+      "evidence": {
+        "configuration_id": "sha256:9ff877cdbbc56bc1c38d01fe40f855109d2a5e8d8510c830546bae8479acd772",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:8beeb2ee8d75719aaee214ef543db7a3cef822011c45a70cad7fba2a941b7583"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-speex-mdf-render-history",
+      "result_id": "pro-fixture:pro.conformance-speex-mdf-render-history:0ac4e8773cad:ba2a941b7583:ae8479acd772",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-speex-mdf-render-history",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.conformance-speex-ns-activity-fixture-v1",
+      "dataset_label": "SDK v0 provider conformance checks",
+      "display_name": "Audio Pro Speex noise suppression and activity",
+      "evidence": {
+        "configuration_id": "sha256:b8dedc9c22037008d16eb24961d7069bb424f8705294832d3f85ddc216a3b4d2",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:a836096686d6244299d7f53a03e7320d9c6978faed21a745fc0271672f2af986"
+      },
+      "metrics": [
+        {
+          "display_value": "39 checks",
+          "finite_count": 1,
+          "label": "Checks passed",
+          "median": 39,
+          "metric_id": "passed",
+          "raw_display_value": "39 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "0 checks",
+          "finite_count": 1,
+          "label": "Checks failed",
+          "median": 0,
+          "metric_id": "failed",
+          "raw_display_value": "0 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "1 checks",
+          "finite_count": 1,
+          "label": "Checks skipped",
+          "median": 1,
+          "metric_id": "skipped",
+          "raw_display_value": "1 checks",
+          "unit": "checks"
+        }
+      ],
+      "provider_id": "pro.conformance-speex-ns-activity",
+      "result_id": "pro-fixture:pro.conformance-speex-ns-activity:0ac4e8773cad:71672f2af986:ddc216a3b4d2",
+      "result_status": "Submitter-run \u00b7 SDK conformance checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.conformance-speex-ns-activity",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.dpdfnet-scheduling-v1",
+      "dataset_label": "Model-free scheduled runtime fixture",
+      "display_name": "Audio Pro DPDFNet scheduling fixture",
+      "evidence": {
+        "configuration_id": "sha256:0c46ec8c90b4a2d98eba3c494638c0617a70a847b252de528e1b03dd2f439876",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:29ded88e0600020ddebb0465f5266ebb79355426697d72805358d0975c40d2e8"
+      },
+      "metrics": [
+        {
+          "display_value": "98 keys",
+          "finite_count": 1,
+          "label": "Pinned scheduling keys matched",
+          "median": 98,
+          "metric_id": "schedule-parity",
+          "raw_display_value": "98 keys",
+          "unit": "keys"
+        }
+      ],
+      "provider_id": "pro.dpdfnet-scheduling",
+      "result_id": "pro-fixture:pro.dpdfnet-scheduling:0ac4e8773cad:d0975c40d2e8:03dd2f439876",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.dpdfnet-scheduling",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.engine-contract-v1",
+      "dataset_label": "Model-free native fixture controls",
+      "display_name": "Audio Pro Engine foundation, admission, transitions and batching",
+      "evidence": {
+        "configuration_id": "sha256:164b8af71e4ed44dd2f9ba372af28cf8093bbe3137b32eb65755308dbaa2815a",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:0a1ae17c00ac01ea557f1af47224027a769a89c1ccacd1a7288b222f784f53a6"
+      },
+      "metrics": [
+        {
+          "display_value": "4 suites",
+          "finite_count": 1,
+          "label": "Engine fixture suites passed",
+          "median": 4,
+          "metric_id": "passed",
+          "raw_display_value": "4 suites",
+          "unit": "suites"
+        }
+      ],
+      "provider_id": "pro.engine-contract",
+      "result_id": "pro-fixture:pro.engine-contract:0ac4e8773cad:222f784f53a6:308dbaa2815a",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.engine-contract",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.fastenhancer-shared-f32-v1",
+      "dataset_label": "Model-free native fixture controls",
+      "display_name": "Audio Pro Shared FastEnhancer f32 mechanics",
+      "evidence": {
+        "configuration_id": "sha256:38d78ff6612b5a5e3e45ff8b3d4a0ba3cd57b2979cb226d6eafedfb247dfff4b",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:266843b8c4f66926622a0aad146bcde13391a01679843c8caf23486ec46f89cb"
+      },
+      "metrics": [
+        {
+          "display_value": "24 checks",
+          "finite_count": 1,
+          "label": "Exact controls matched",
+          "median": 24,
+          "metric_id": "controls",
+          "raw_display_value": "24 checks",
+          "unit": "checks"
+        },
+        {
+          "display_value": "17 files",
+          "finite_count": 1,
+          "label": "Pinned files verified",
+          "median": 17,
+          "metric_id": "files",
+          "raw_display_value": "17 files",
+          "unit": "files"
+        },
+        {
+          "display_value": "3 runs",
+          "finite_count": 1,
+          "label": "Matching repeats",
+          "median": 3,
+          "metric_id": "repeats",
+          "raw_display_value": "3 runs",
+          "unit": "runs"
+        }
+      ],
+      "provider_id": "pro.fastenhancer-shared-f32",
+      "result_id": "pro-fixture:pro.fastenhancer-shared-f32:0ac4e8773cad:486ec46f89cb:dfb247dfff4b",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.fastenhancer-shared-f32",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.native48-limiter-fixture-v1",
+      "dataset_label": "48 kHz identity and limiter, synthetic full-scale vector",
+      "display_name": "Audio Pro Native48 capture control",
+      "evidence": {
+        "configuration_id": "sha256:a5a2c38f321582139649a86864492a2ae7cbca742ee2a5c6d45da3bbc880b340",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:878a45b0a6276758fe9ba6c45f41cb3b60fda86db86bb20a3610e0abdad38323"
+      },
+      "metrics": [
+        {
+          "display_value": "2880 samples",
+          "finite_count": 1,
+          "label": "Accepted samples",
+          "median": 2880,
+          "metric_id": "input",
+          "raw_display_value": "2880 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "2880 samples",
+          "finite_count": 1,
+          "label": "Delivered samples",
+          "median": 2880,
+          "metric_id": "output",
+          "raw_display_value": "2880 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "0.98 full scale",
+          "finite_count": 1,
+          "label": "Observed limited peak",
+          "median": 0.9800000190734863,
+          "metric_id": "peak",
+          "raw_display_value": "0.98 full scale",
+          "unit": "full scale"
+        },
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Identity-stage delay",
+          "median": 0,
+          "metric_id": "enhancer-delay",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "pro.native48-limiter",
+      "result_id": "pro-fixture:pro.native48-limiter:0ac4e8773cad:e0abdad38323:a3bbc880b340",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.native48-limiter",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.playback-enforced-slow-fixture-v1",
+      "dataset_label": "Synthetic explicit-clock Sonic, rate planner and FIFO recipe",
+      "display_name": "Audio Pro Playback slowdown control",
+      "evidence": {
+        "configuration_id": "sha256:93518803ee76043e2ab0ed78b4699e233a76fe76bd8b1c59f45bdb842d4b349a",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:9e94653acb56195a00f94c96d950ab431e9ed147b83e1d280d68cb427c504ace"
+      },
+      "metrics": [
+        {
+          "display_value": "192000 samples",
+          "finite_count": 1,
+          "label": "Accepted samples",
+          "median": 192000.0,
+          "metric_id": "accepted",
+          "raw_display_value": "192000 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "183077 samples",
+          "finite_count": 1,
+          "label": "Emitted samples",
+          "median": 183077.0,
+          "metric_id": "emitted",
+          "raw_display_value": "183077 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Underrun samples",
+          "median": 0.0,
+          "metric_id": "underrun",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "0 events",
+          "finite_count": 1,
+          "label": "FIFO overflows",
+          "median": 0.0,
+          "metric_id": "overflow",
+          "raw_display_value": "0 events",
+          "unit": "events"
+        },
+        {
+          "display_value": "1.5 \u00d7",
+          "finite_count": 1,
+          "label": "Maximum chosen playback rate",
+          "median": 1.5,
+          "metric_id": "rate-max",
+          "raw_display_value": "1.5 \u00d7",
+          "unit": "\u00d7"
+        }
+      ],
+      "provider_id": "pro.playback-enforced-slow",
+      "result_id": "pro-fixture:pro.playback-enforced-slow:0ac4e8773cad:cb427c504ace:db842d4b349a",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.playback-enforced-slow",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.playback-source-output-accounting-fixture-v1",
+      "dataset_label": "Synthetic explicit-clock Sonic, rate planner and FIFO recipe",
+      "display_name": "Audio Pro Explicit-clock playback pipeline",
+      "evidence": {
+        "configuration_id": "sha256:a0a85870668512f4755b2253f722af590a942814e68a794632903fb7251e51e0",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:9e94653acb56195a00f94c96d950ab431e9ed147b83e1d280d68cb427c504ace"
+      },
+      "metrics": [
+        {
+          "display_value": "28800 samples",
+          "finite_count": 1,
+          "label": "Accepted samples",
+          "median": 28800.0,
+          "metric_id": "accepted",
+          "raw_display_value": "28800 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "28800 samples",
+          "finite_count": 1,
+          "label": "Emitted samples",
+          "median": 28800.0,
+          "metric_id": "emitted",
+          "raw_display_value": "28800 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Underrun samples",
+          "median": 0.0,
+          "metric_id": "underrun",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "0 events",
+          "finite_count": 1,
+          "label": "FIFO overflows",
+          "median": 0.0,
+          "metric_id": "overflow",
+          "raw_display_value": "0 events",
+          "unit": "events"
+        },
+        {
+          "display_value": "1 \u00d7",
+          "finite_count": 1,
+          "label": "Maximum chosen playback rate",
+          "median": 1.0,
+          "metric_id": "rate-max",
+          "raw_display_value": "1 \u00d7",
+          "unit": "\u00d7"
+        }
+      ],
+      "provider_id": "pro.playback-source-output-accounting",
+      "result_id": "pro-fixture:pro.playback-source-output-accounting:0ac4e8773cad:cb427c504ace:3fb7251e51e0",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.playback-source-output-accounting",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.playback-unsafe-fast-fixture-v1",
+      "dataset_label": "Synthetic explicit-clock Sonic, rate planner and FIFO recipe",
+      "display_name": "Audio Pro Playback excessive-rate adverse control",
+      "evidence": {
+        "configuration_id": "sha256:b176e40e26aad8548a4d62d706b805f3e5bdef248748944e6ec0c5bb852fae63",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:9e94653acb56195a00f94c96d950ab431e9ed147b83e1d280d68cb427c504ace"
+      },
+      "metrics": [
+        {
+          "display_value": "192000 samples",
+          "finite_count": 1,
+          "label": "Accepted samples",
+          "median": 192000.0,
+          "metric_id": "accepted",
+          "raw_display_value": "192000 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "187345 samples",
+          "finite_count": 1,
+          "label": "Emitted samples",
+          "median": 187345.0,
+          "metric_id": "emitted",
+          "raw_display_value": "187345 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "164655 samples",
+          "finite_count": 1,
+          "label": "Underrun samples",
+          "median": 164655.0,
+          "metric_id": "underrun",
+          "raw_display_value": "164655 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "0 events",
+          "finite_count": 1,
+          "label": "FIFO overflows",
+          "median": 0.0,
+          "metric_id": "overflow",
+          "raw_display_value": "0 events",
+          "unit": "events"
+        },
+        {
+          "display_value": "1.5 \u00d7",
+          "finite_count": 1,
+          "label": "Maximum chosen playback rate",
+          "median": 1.5,
+          "metric_id": "rate-max",
+          "raw_display_value": "1.5 \u00d7",
+          "unit": "\u00d7"
+        }
+      ],
+      "provider_id": "pro.playback-unsafe-fast",
+      "result_id": "pro-fixture:pro.playback-unsafe-fast:0ac4e8773cad:cb427c504ace:c5bb852fae63",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.playback-unsafe-fast",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.reference-duplex-fixture-v1",
+      "dataset_label": "Synthetic paired render/capture with echo and overlap controls",
+      "display_name": "Audio Pro Reference-aligned duplex pipeline",
+      "evidence": {
+        "configuration_id": "sha256:c1d388ddbef1d5b49804fe3700459d1c7cc46a2e1f6c947718bc353e19f73594",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:6033ee2838fbe0d4bfe1505f37ced4695d23307dd72072686c8ecfaeed5d211a"
+      },
+      "metrics": [
+        {
+          "display_value": "-6.3616 dB",
+          "finite_count": 1,
+          "label": "Echo-only residual relative to input",
+          "median": -6.3616,
+          "metric_id": "residual",
+          "raw_display_value": "-6.3616 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "-0.7211 dB",
+          "finite_count": 1,
+          "label": "Near-end gain during overlap",
+          "median": -0.7211,
+          "metric_id": "overlap-gain",
+          "raw_display_value": "-0.7211 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "160 samples",
+          "finite_count": 1,
+          "label": "Declared capture-chain delay",
+          "median": 160,
+          "metric_id": "delay",
+          "raw_display_value": "160 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "107.08 \u00b5s",
+          "finite_count": 1,
+          "label": "Paced echo-only p99 processing time",
+          "median": 107.08,
+          "metric_id": "paced-p99",
+          "raw_display_value": "107.08 \u00b5s",
+          "unit": "\u00b5s"
+        }
+      ],
+      "provider_id": "pro.reference-duplex",
+      "result_id": "pro-fixture:pro.reference-duplex:0ac4e8773cad:cfaeed5d211a:353e19f73594",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.reference-duplex",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.room-combined-fixture-v1",
+      "dataset_label": "Strong synthetic reverberation with clean near-end control",
+      "display_name": "Audio Pro Room-treatment pipeline",
+      "evidence": {
+        "configuration_id": "sha256:0b8dddf00e0def457abeba8b6601a09df9ad24698bf6b7a91b8114eaeea2cb46",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:be71399895864f875d2cdc19f0c2517f750e5798147a3b7ca0ee5ebb39902ef3"
+      },
+      "metrics": [
+        {
+          "display_value": "3.3627 dB",
+          "finite_count": 1,
+          "label": "Late tail reduction",
+          "median": 3.3627,
+          "metric_id": "late-tail",
+          "raw_display_value": "3.3627 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "-0.7579 dB",
+          "finite_count": 1,
+          "label": "Overlap near-end gain",
+          "median": -0.7579,
+          "metric_id": "near-gain",
+          "raw_display_value": "-0.7579 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 dB",
+          "finite_count": 1,
+          "label": "Transient damage",
+          "median": 0.0,
+          "metric_id": "transient",
+          "raw_display_value": "0 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "512 samples",
+          "finite_count": 1,
+          "label": "Declared processing delay",
+          "median": 512,
+          "metric_id": "delay",
+          "raw_display_value": "512 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "pro.room-combined",
+      "result_id": "pro-fixture:pro.room-combined:0ac4e8773cad:5ebb39902ef3:14eaeea2cb46",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.room-combined",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.room-suppression-fixture-v1",
+      "dataset_label": "Strong synthetic reverberation with clean near-end control",
+      "display_name": "Audio Pro Blind residual-tail control",
+      "evidence": {
+        "configuration_id": "sha256:7f3a3f9648115bfa321e68517429415dd42ffb0e3fe126dd62b41046c21297fa",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:be71399895864f875d2cdc19f0c2517f750e5798147a3b7ca0ee5ebb39902ef3"
+      },
+      "metrics": [
+        {
+          "display_value": "-0.0707 dB",
+          "finite_count": 1,
+          "label": "Late tail reduction",
+          "median": -0.0707,
+          "metric_id": "late-tail",
+          "raw_display_value": "-0.0707 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "-0.4515 dB",
+          "finite_count": 1,
+          "label": "Overlap near-end gain",
+          "median": -0.4515,
+          "metric_id": "near-gain",
+          "raw_display_value": "-0.4515 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 dB",
+          "finite_count": 1,
+          "label": "Transient damage",
+          "median": 0.0,
+          "metric_id": "transient",
+          "raw_display_value": "0 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 samples",
+          "finite_count": 1,
+          "label": "Declared processing delay",
+          "median": 0,
+          "metric_id": "delay",
+          "raw_display_value": "0 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "pro.room-suppression",
+      "result_id": "pro-fixture:pro.room-suppression:0ac4e8773cad:5ebb39902ef3:1046c21297fa",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.room-suppression",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.room-wpe-fixture-v1",
+      "dataset_label": "Strong synthetic reverberation with clean near-end control",
+      "display_name": "Audio Pro WPE room-treatment control",
+      "evidence": {
+        "configuration_id": "sha256:87b79a992c5d345c60de39466d565509cf54b4fbfbe6cc3e53f1de25d57950c0",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:be71399895864f875d2cdc19f0c2517f750e5798147a3b7ca0ee5ebb39902ef3"
+      },
+      "metrics": [
+        {
+          "display_value": "3.5117 dB",
+          "finite_count": 1,
+          "label": "Late tail reduction",
+          "median": 3.5117,
+          "metric_id": "late-tail",
+          "raw_display_value": "3.5117 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "-0.5395 dB",
+          "finite_count": 1,
+          "label": "Overlap near-end gain",
+          "median": -0.5395,
+          "metric_id": "near-gain",
+          "raw_display_value": "-0.5395 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "0 dB",
+          "finite_count": 1,
+          "label": "Transient damage",
+          "median": 0.0,
+          "metric_id": "transient",
+          "raw_display_value": "0 dB",
+          "unit": "dB"
+        },
+        {
+          "display_value": "512 samples",
+          "finite_count": 1,
+          "label": "Declared processing delay",
+          "median": 512,
+          "metric_id": "delay",
+          "raw_display_value": "512 samples",
+          "unit": "samples"
+        }
+      ],
+      "provider_id": "pro.room-wpe",
+      "result_id": "pro-fixture:pro.room-wpe:0ac4e8773cad:5ebb39902ef3:de25d57950c0",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.room-wpe",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.service-fixed-batch-compatible-fixture-v1",
+      "dataset_label": "Synthetic timeline with bounded admission and worker-pool delivery",
+      "display_name": "Audio Pro Multi-stream service batch fixture",
+      "evidence": {
+        "configuration_id": "sha256:f1b0d6ad7accfdee830eefed8cec3143cc4516386d84bfe0af999079b1fdb97a",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:d868923a50de1c5608de5221acbed03577a7623025555de1a89a28d0d01aa389"
+      },
+      "metrics": [
+        {
+          "display_value": "3 streams",
+          "finite_count": 1,
+          "label": "Admitted streams",
+          "median": 3,
+          "metric_id": "admitted",
+          "raw_display_value": "3 streams",
+          "unit": "streams"
+        },
+        {
+          "display_value": "3 streams",
+          "finite_count": 1,
+          "label": "Requested streams",
+          "median": 3,
+          "metric_id": "requested",
+          "raw_display_value": "3 streams",
+          "unit": "streams"
+        },
+        {
+          "display_value": "1000 per mille",
+          "finite_count": 1,
+          "label": "Minimum to maximum delivered-rate ratio",
+          "median": 1000,
+          "metric_id": "fairness",
+          "raw_display_value": "1000 per mille",
+          "unit": "per mille"
+        }
+      ],
+      "provider_id": "pro.service-fixed-batch-compatible",
+      "result_id": "pro-fixture:pro.service-fixed-batch-compatible:0ac4e8773cad:28d0d01aa389:9079b1fdb97a",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.service-fixed-batch-compatible",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.service-fixed-scalar-fixture-v1",
+      "dataset_label": "Synthetic timeline with bounded admission and worker-pool delivery",
+      "display_name": "Audio Pro Multi-stream service scalar control",
+      "evidence": {
+        "configuration_id": "sha256:0d5c9c158e938e5d324922273fb9aaaa409571b53d76b7b96e8a52c1c61b3272",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:d868923a50de1c5608de5221acbed03577a7623025555de1a89a28d0d01aa389"
+      },
+      "metrics": [
+        {
+          "display_value": "3 streams",
+          "finite_count": 1,
+          "label": "Admitted streams",
+          "median": 3,
+          "metric_id": "admitted",
+          "raw_display_value": "3 streams",
+          "unit": "streams"
+        },
+        {
+          "display_value": "3 streams",
+          "finite_count": 1,
+          "label": "Requested streams",
+          "median": 3,
+          "metric_id": "requested",
+          "raw_display_value": "3 streams",
+          "unit": "streams"
+        },
+        {
+          "display_value": "1000 per mille",
+          "finite_count": 1,
+          "label": "Minimum to maximum delivered-rate ratio",
+          "median": 1000,
+          "metric_id": "fairness",
+          "raw_display_value": "1000 per mille",
+          "unit": "per mille"
+        }
+      ],
+      "provider_id": "pro.service-fixed-scalar",
+      "result_id": "pro-fixture:pro.service-fixed-scalar:0ac4e8773cad:28d0d01aa389:52c1c61b3272",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.service-fixed-scalar",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.service-overload-fixture-v1",
+      "dataset_label": "Synthetic timeline with bounded admission and worker-pool delivery",
+      "display_name": "Audio Pro Multi-stream service overload control",
+      "evidence": {
+        "configuration_id": "sha256:950aae5b89825e2e63f3aaaa51ae8d6395e53e2b4c29ed09507f4215fa3bcf6d",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:d868923a50de1c5608de5221acbed03577a7623025555de1a89a28d0d01aa389"
+      },
+      "metrics": [
+        {
+          "display_value": "2 streams",
+          "finite_count": 1,
+          "label": "Admitted streams",
+          "median": 2,
+          "metric_id": "admitted",
+          "raw_display_value": "2 streams",
+          "unit": "streams"
+        },
+        {
+          "display_value": "3 streams",
+          "finite_count": 1,
+          "label": "Requested streams",
+          "median": 3,
+          "metric_id": "requested",
+          "raw_display_value": "3 streams",
+          "unit": "streams"
+        },
+        {
+          "display_value": "1000 per mille",
+          "finite_count": 1,
+          "label": "Minimum to maximum delivered-rate ratio",
+          "median": 1000,
+          "metric_id": "fairness",
+          "raw_display_value": "1000 per mille",
+          "unit": "per mille"
+        }
+      ],
+      "provider_id": "pro.service-overload",
+      "result_id": "pro-fixture:pro.service-overload:0ac4e8773cad:28d0d01aa389:4215fa3bcf6d",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.service-overload",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.silero-v5-accelerate-v1",
+      "dataset_label": "Synthetic weights and activity intervals",
+      "display_name": "Audio Pro Silero v5 accelerate fixture",
+      "evidence": {
+        "configuration_id": "sha256:6c23226d69eba43de99d28667452d43af3a466568a4acdfb71ac4729d0d9d512",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:1533eef5004872cbddcadbd4563714786367f88e16f6680eb2e698ebed4442ed"
+      },
+      "metrics": [
+        {
+          "display_value": "30 events",
+          "finite_count": 1,
+          "label": "Matrix path activity events",
+          "median": 30,
+          "metric_id": "mmul-events",
+          "raw_display_value": "30 events",
+          "unit": "events"
+        },
+        {
+          "display_value": "30 events",
+          "finite_count": 1,
+          "label": "FFT path activity events",
+          "median": 30,
+          "metric_id": "fft-events",
+          "raw_display_value": "30 events",
+          "unit": "events"
+        }
+      ],
+      "provider_id": "pro.silero-v5-accelerate",
+      "result_id": "pro-fixture:pro.silero-v5-accelerate:0ac4e8773cad:98ebed4442ed:4729d0d9d512",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.silero-v5-accelerate",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.silero-v5-scalar-v1",
+      "dataset_label": "Synthetic weights and activity intervals",
+      "display_name": "Audio Pro Silero v5 scalar fixture",
+      "evidence": {
+        "configuration_id": "sha256:4ee1b08a158e550d8dbce63d164e2fa93b4d34e83a693d23ea3c1ee0f656e45f",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:c98f790cde70fd74ad3937b756c2d5ab811e6db10abd16bb528fae65ae2569a1"
+      },
+      "metrics": [
+        {
+          "display_value": "30 events",
+          "finite_count": 1,
+          "label": "Matrix path activity events",
+          "median": 30,
+          "metric_id": "mmul-events",
+          "raw_display_value": "30 events",
+          "unit": "events"
+        },
+        {
+          "display_value": "30 events",
+          "finite_count": 1,
+          "label": "FFT path activity events",
+          "median": 30,
+          "metric_id": "fft-events",
+          "raw_display_value": "30 events",
+          "unit": "events"
+        }
+      ],
+      "provider_id": "pro.silero-v5-scalar",
+      "result_id": "pro-fixture:pro.silero-v5-scalar:0ac4e8773cad:ae65ae2569a1:1ee0f656e45f",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture checks",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "0ac4e8773cad8662a4d378526435a98ef729e596",
+        "visibility": "private"
+      },
+      "submission_id": "pro.silero-v5-scalar",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
+      "category_id": "pro-reference",
+      "dataset_id": "pro.tiny16-capture-fixture-v1",
+      "dataset_label": "Synthetic quiet input with pinned Tiny16 and synthetic activity tap",
+      "display_name": "Audio Pro Tiny16 capture pipeline",
+      "evidence": {
+        "configuration_id": "sha256:b41f8478913e2bdd98d2e511800a93db4ea6cab5a67d8a19fab9fef50f7b18c7",
+        "harness_digest": "sha256:a469b72268418e856099d6ef19687b4224815c3d281fcf7ac3434a81ac9e07c8",
+        "source_report_digest": "sha256:f5ef85e47ab3ff55e1eb028c641f03b91177dad0ba5a16ff2dfe48e24d50d446"
+      },
+      "metrics": [
+        {
+          "display_value": "51200 samples",
+          "finite_count": 1,
+          "label": "Accepted samples",
+          "median": 51200,
+          "metric_id": "input",
+          "raw_display_value": "51200 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "51200 samples",
+          "finite_count": 1,
+          "label": "Delivered samples",
+          "median": 51200,
+          "metric_id": "output",
+          "raw_display_value": "51200 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "512 samples",
+          "finite_count": 1,
+          "label": "Declared pipeline delay",
+          "median": 512,
+          "metric_id": "delay",
+          "raw_display_value": "512 samples",
+          "unit": "samples"
+        },
+        {
+          "display_value": "4 frames",
+          "finite_count": 1,
+          "label": "Drain frames",
+          "median": 4,
+          "metric_id": "tail",
+          "raw_display_value": "4 frames",
+          "unit": "frames"
+        }
+      ],
+      "provider_id": "pro.tiny16-capture",
+      "result_id": "pro-fixture:pro.tiny16-capture:b26633c76a11:48e24d50d446:fef50f7b18c7",
+      "result_status": "Submitter-run \u00b7 Synthetic fixture measurements",
+      "runner_mode": "submitter-owned",
+      "source": {
+        "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+        "revision": "b26633c76a11ee6d37f9a93ee1c16f8d456401c1",
+        "visibility": "private"
+      },
+      "submission_id": "pro.tiny16-capture",
+      "suite_id": "pro-synthetic-fixtures-v1",
+      "task": "Audio Pro fixture"
+    },
+    {
       "category_id": "sdk-reference",
       "dataset_id": "sha256:c8126e10ec682b6960bc379a2d5a5db9222abedcd37b6fe62d176c47e07de614",
       "dataset_label": "SDK synthetic reference",
@@ -5125,5 +7152,5 @@
     }
   ],
   "schema_id": "audio-bench/site-results/0.1",
-  "updated_at": "2026-12-20T18:17:12Z"
+  "updated_at": "2026-12-21T16:26:49Z"
 }
