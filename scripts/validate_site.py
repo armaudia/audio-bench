@@ -29,8 +29,8 @@ def validate_index(index):
                 raise ValueError(f"each result needs a nonempty {field}: {row['result_id']}")
         task_key = row["task"].strip().lower().replace("_", "-").replace(" ", "-")
         expected_category = {"noise-cancellation": "speech-enhancement", "filtering": "real-time-processing",
-                             "sdk-reference": "sdk-reference"}.get(task_key)
-        if row.get("category_id", expected_category) not in {"speech-enhancement", "real-time-processing", "sdk-reference"} or row.get("category_id", expected_category) != expected_category:
+                             "sdk-reference": "sdk-reference", "audio-pro-fixture": "pro-reference"}.get(task_key)
+        if row.get("category_id", expected_category) not in {"speech-enhancement", "real-time-processing", "sdk-reference", "pro-reference"} or row.get("category_id", expected_category) != expected_category:
             raise ValueError(f"task/category mismatch in {row['result_id']}")
         if row.get("runner_mode") not in {"audio-bench", "submitter-owned"}:
             raise ValueError(f"unsupported runner mode in {row['submission_id']}")
@@ -68,6 +68,11 @@ def validate_index(index):
             if row["suite_id"] != "sdk-synthetic-reference-v1" or row["runner_mode"] != "audio-bench":
                 raise ValueError(f"invalid SDK reference row in {row['result_id']}")
             fields = ("configuration_id", "harness_digest", "source_report_digest")
+        if expected_category == "pro-reference":
+            if (row["suite_id"] != "pro-synthetic-fixtures-v1"
+                    or row["runner_mode"] != "submitter-owned" or source.get("visibility") != "private"):
+                raise ValueError(f"invalid private Pro fixture row in {row['result_id']}")
+            fields = ("configuration_id", "harness_digest", "source_report_digest")
         for field in fields:
             if not isinstance(evidence.get(field), str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", evidence[field]):
                 raise ValueError(f"invalid evidence {field} in {row['result_id']}")
@@ -75,20 +80,34 @@ def validate_index(index):
             if field.endswith("_digest") and value is not None and (not isinstance(value, str) or
                     not re.fullmatch(r"sha256:[0-9a-f]{64}", value)):
                 raise ValueError(f"invalid evidence {field} in {row['result_id']}")
-        if row["runner_mode"] == "submitter-owned":
+        if row["runner_mode"] == "submitter-owned" and expected_category != "pro-reference":
             for field in ("reference_raw_latency_ms", "candidate_raw_latency_ms", "reference_baseline_latency_ms"):
                 value = evidence.get(field)
+                may_be_absent = (
+                    (row["suite_id"] == "voicebank-demand-paired-v1" and "candidate_core_digest" in evidence)
+                    or (field == "reference_baseline_latency_ms" and row["suite_id"] == "realtime-throughput-v1")
+                )
+                if value is None and may_be_absent:
+                    continue
                 if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
                     raise ValueError(f"invalid evidence {field} in {row['result_id']}")
         metrics = row.get("metrics")
         if not isinstance(metrics, list):
             raise ValueError(f"metrics must be a list in {row['result_id']}")
+        if expected_category == "pro-reference" and not metrics:
+            raise ValueError(f"Pro fixture rows require measured metrics in {row['result_id']}")
         for metric in metrics:
             if not isinstance(metric, dict):
                 raise ValueError(f"metric entries must be objects in {row['result_id']}")
             for field in ("metric_id", "label", "unit", "display_value", "raw_display_value"):
                 if not isinstance(metric.get(field), str):
                     raise ValueError(f"invalid metric {field} in {row['result_id']}")
+            if expected_category == "pro-reference":
+                if type(metric.get("median")) not in (int, float) or any(
+                    metric.get(field) is not None
+                    for field in ("normalized_value", "normalized_median", "normalized_display_value")
+                ):
+                    raise ValueError(f"Pro fixture rows require raw measurements in {row['result_id']}")
             for field in ("median", "normalized_value", "normalized_median"):
                 value = metric.get(field)
                 if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)):
@@ -105,15 +124,15 @@ def validate_index(index):
                 raise ValueError(f"invalid normalized display value in {row['result_id']}")
         if row["runner_mode"] == "submitter-owned" and not any(token in row["result_status"].lower() for token in ("submitter", "unverified")):
             raise ValueError(f"submitter-owned results must be clearly labeled in {row['result_id']}")
-        if row["runner_mode"] == "submitter-owned":
+        if row["runner_mode"] == "submitter-owned" and expected_category != "pro-reference":
             reference_local = evidence["reference_raw_latency_ms"]
             candidate_local = evidence["candidate_raw_latency_ms"]
             reference_central = evidence["reference_baseline_latency_ms"]
-            expected = candidate_local * reference_central / reference_local
+            expected = None if reference_central is None else candidate_local * reference_central / reference_local
             for metric in metrics:
                 normalized = metric.get("normalized_median")
                 if normalized is not None:
-                    if metric.get("unit") != "ms" or not math.isclose(normalized, expected, rel_tol=1e-6, abs_tol=1e-6):
+                    if expected is None or metric.get("unit") != "ms" or not math.isclose(normalized, expected, rel_tol=1e-6, abs_tol=1e-6):
                         raise ValueError(f"invalid normalized latency in {row['result_id']}")
     return len(seen)
 

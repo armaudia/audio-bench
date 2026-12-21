@@ -147,3 +147,20 @@ def test_result_removal_requests_reject_duplicate_targets(tmp_path):
         assert "duplicate result removal" in str(exc)
     else:
         raise AssertionError("duplicate removal targets were accepted")
+
+
+def test_pro_fixtures_require_private_source_and_raw_measurements():
+    import copy
+    import pytest
+
+    index = json.loads((ROOT / "qualification/pro-synthetic-results.json").read_text())
+    assert validate_site.validate_index(index) == len(index["results"])
+    test_index = {**index, "results": [copy.deepcopy(index["results"][0])]}
+    row = test_index["results"][0]
+    row["source"]["url"] = "https://example.com/private"
+    with pytest.raises(ValueError, match="private source metadata"):
+        validate_site.validate_index(test_index)
+    del row["source"]["url"]
+    row["metrics"][0]["normalized_median"] = 1.0
+    with pytest.raises(ValueError, match="raw measurements"):
+        validate_site.validate_index(test_index)

@@ -1,0 +1,116 @@
+{
+  "baseline": {
+    "metrics": [
+      {
+        "median": 0.04328,
+        "metric_id": "latency_ms",
+        "unit": "ms"
+      },
+      {
+        "median": 1.0,
+        "metric_id": "max_tested_streams_at_latency_target",
+        "unit": "count"
+      },
+      {
+        "median": 4.062,
+        "metric_id": "p99_completion_lateness_ms",
+        "unit": "ms"
+      },
+      {
+        "median": 0.004288739714405866,
+        "metric_id": "cpu_occupancy_cores",
+        "unit": "cores"
+      },
+      {
+        "median": 0.9909287695022795,
+        "metric_id": "throughput_audio_seconds_per_wall_second",
+        "unit": "x real time"
+      },
+      {
+        "median": 2260992.0,
+        "metric_id": "sum_worker_peak_rss_bytes",
+        "unit": "bytes"
+      }
+    ],
+    "provider_id": "speex.ns.v0",
+    "run_id": "realtime:speex.ns.v0:9186d7fb-0f95-4cc0-aba5-024c9ffcddd8"
+  },
+  "category_id": "real-time-processing",
+  "dataset_id": "sha256:b5ff8fc7185216331ed004005189319cd0bc4e2ad538c87176ba6bac91504ce8",
+  "display_name": "Audio Pro FastEnhancer Tiny16 (evaluation build)",
+  "evidence": {
+    "candidate_raw_latency_ms": 0.1823846875,
+    "dataset_manifest_digest": "sha256:99725cfd6675154d76e6b9ce625ef19531b4410742e55bb38724086fc2f88702",
+    "harness_digest": "sha256:f7452f524e4d918e4b6d5558c76bd079ae23f1994dd74580783e420bdc2e89b8",
+    "harness_revision": "a90fdd458864d17e8d2d8f6547a976c50552d4b3",
+    "reference_baseline_latency_ms": null,
+    "reference_raw_latency_ms": 0.04328,
+    "runner_fingerprint": "macOS-27.2.1-arm64-arm-64bit / Python 3.12.16",
+    "workflow_attestation_url": null
+  },
+  "metrics": [
+    {
+      "finite_count": 1,
+      "label": "CPU use at capacity",
+      "mean": 0.28514530670519955,
+      "median": 0.28514530670519955,
+      "metric_id": "cpu_occupancy_cores",
+      "unit": "cores"
+    },
+    {
+      "finite_count": 1,
+      "label": "CPU time per 10 ms frame at capacity",
+      "mean": 0.1823846875,
+      "median": 0.1823846875,
+      "metric_id": "latency_ms",
+      "unit": "ms"
+    },
+    {
+      "finite_count": 1,
+      "label": "Streams meeting 10 ms p99 budget",
+      "mean": 16.0,
+      "median": 16.0,
+      "metric_id": "max_tested_streams_at_latency_target",
+      "unit": "count"
+    },
+    {
+      "finite_count": 1,
+      "label": "Worst-stream p99 completion lateness",
+      "mean": 5.731,
+      "median": 5.731,
+      "metric_id": "p99_completion_lateness_ms",
+      "unit": "ms"
+    },
+    {
+      "finite_count": 1,
+      "label": "Sum of worker peak memory",
+      "mean": 44941312.0,
+      "median": 44941312.0,
+      "metric_id": "sum_worker_peak_rss_bytes",
+      "unit": "bytes"
+    },
+    {
+      "finite_count": 1,
+      "label": "Aggregate throughput at capacity",
+      "mean": 15.634278875807464,
+      "median": 15.634278875807464,
+      "metric_id": "throughput_audio_seconds_per_wall_second",
+      "unit": "x real time"
+    }
+  ],
+  "model_digest": "sha256:8673d1633ece6fbc532d6189479e876fed5cd3770c30a826401835474bff5ad5",
+  "provider_id": "pro.fastenhancer-tiny16.f32.v0",
+  "result_id": "submitter:audio-pro-tiny16-paced:9682c235-0836-45b4-a9e7-fa984aea543c",
+  "result_status": "Submitter-run \u00b7 not independently verified",
+  "runner_mode": "submitter-owned",
+  "schema_id": "audio-bench/submitter-result/0.1",
+  "source": {
+    "repository_identity_sha256": "sha256:df3eeaee2b75d30ce5207f55ed1ab3f7dd07c9bb41f213b6337f0f5a4bdde522",
+    "revision": "b26633c76a11ee6d37f9a93ee1c16f8d456401c1",
+    "tree_sha": "39b90206d8c447cd269a2183e6b3fb60886b9f39",
+    "visibility": "private"
+  },
+  "submission_id": "audio-pro-tiny16-paced",
+  "suite_id": "realtime-throughput-v1",
+  "task": "filtering"
+}

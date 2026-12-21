@@ -37,18 +37,30 @@ def validate_submitter_result(value: Any) -> dict[str, Any]:
     reference_local = evidence["reference_raw_latency_ms"]
     candidate_local = evidence["candidate_raw_latency_ms"]
     reference_central = evidence["reference_baseline_latency_ms"]
-    if any(not math.isfinite(x) or x <= 0 for x in (reference_local, candidate_local)):
-        raise ValidationError("local latency measurements must be finite positive numbers")
-    if reference_central is None:
-        if value["suite_id"] != "realtime-throughput-v1":
-            raise ValidationError("only the uncalibrated real-time suite may omit a central latency anchor")
+    if "candidate_core_digest" in evidence:
+        required = {
+            "protocol_digest", "candidate_core_digest", "baseline_core_digest",
+            "baseline_bundle_digest", "source_build_digest", "bundle_manifest_digest",
+            "sdk_package_digest",
+        }
+        if (value["suite_id"] != "voicebank-demand-paired-v1"
+                or any(x is not None for x in (reference_local, candidate_local, reference_central))
+                or not required.issubset(evidence)):
+            raise ValidationError("invalid sealed VoiceBank evidence identities")
         expected_latency = None
     else:
-        if not math.isfinite(reference_central) or reference_central <= 0:
-            raise ValidationError("central reference latency must be finite and positive")
-        expected_latency = candidate_local * reference_central / reference_local
-        if not math.isfinite(expected_latency):
-            raise ValidationError("normalized latency estimate is not finite")
+        if any(x is None or not math.isfinite(x) or x <= 0 for x in (reference_local, candidate_local)):
+            raise ValidationError("local latency measurements must be finite positive numbers")
+        if reference_central is None:
+            if value["suite_id"] != "realtime-throughput-v1":
+                raise ValidationError("only the uncalibrated real-time suite may omit a central latency anchor")
+            expected_latency = None
+        else:
+            if not math.isfinite(reference_central) or reference_central <= 0:
+                raise ValidationError("central reference latency must be finite and positive")
+            expected_latency = candidate_local * reference_central / reference_local
+            if not math.isfinite(expected_latency):
+                raise ValidationError("normalized latency estimate is not finite")
     seen_metrics: set[str] = set()
     for metric in value["metrics"]:
         if metric["metric_id"] in seen_metrics:

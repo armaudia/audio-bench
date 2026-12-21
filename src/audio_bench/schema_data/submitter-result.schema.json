@@ -43,6 +43,11 @@
           "mean": {"type": "number"},
           "median_interval_95": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
           "finite_count": {"type": "integer", "minimum": 1},
+          "paired_delta": {"type": "number"},
+          "paired_ci_low": {"type": "number"},
+          "paired_ci_high": {"type": "number"},
+          "paired_finite_count": {"type": "integer", "minimum": 1},
+          "paired_complete": {"type": "boolean"},
           "normalized_median": {"type": ["number", "null"]},
           "normalized_unit": {"enum": ["ms", "dB", "ratio", "count", "index", "none"]}
         }
@@ -65,9 +70,16 @@
         "harness_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
         "dataset_manifest_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
         "runner_fingerprint": {"type": "string", "minLength": 1, "maxLength": 300},
-        "reference_raw_latency_ms": {"type": "number", "exclusiveMinimum": 0},
-        "candidate_raw_latency_ms": {"type": "number", "exclusiveMinimum": 0},
+        "reference_raw_latency_ms": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "candidate_raw_latency_ms": {"type": ["number", "null"], "exclusiveMinimum": 0},
         "reference_baseline_latency_ms": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "protocol_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "candidate_core_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "baseline_core_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "baseline_bundle_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "source_build_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "bundle_manifest_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "sdk_package_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
         "workflow_attestation_url": {"type": ["string", "null"], "pattern": "^https://[^\\s]+$"}
       }
     }

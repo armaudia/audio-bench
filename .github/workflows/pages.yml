@@ -58,7 +58,7 @@ jobs:
         env:
           SOURCE_WORKFLOW: ${{ github.event.workflow_run.name }}
         run: |
-          args=()
+          args=(--from-index qualification/pro-synthetic-results.json)
           if [ "$SOURCE_WORKFLOW" = "Candidate benchmark" ]; then
             args+=(--from-index build/ci/results.json)
           fi
@@ -74,7 +74,8 @@ jobs:
           fi
       - name: Load cumulative data for a manual redeploy
         if: github.event_name == 'workflow_dispatch' && steps.result-branch.outputs.exists == 'true'
-        run: cp results-store/site/data/results.json site/data/results.json
+        run: |
+          python scripts/build_site_results.py --existing results-store/site/data/results.json --from-index qualification/pro-synthetic-results.json --submitter-results submissions/results --remove-results submissions/removals --output site/data/results.json
       - run: python scripts/validate_site.py
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

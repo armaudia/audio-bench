@@ -1,0 +1,1361 @@
+[
+  {
+    "id": "pro.tiny16-capture",
+    "name": "Audio Pro Tiny16 capture pipeline",
+    "report": "tiny16-capture-report.json",
+    "dataset": "pro.tiny16-capture-fixture-v1",
+    "label": "Synthetic quiet input with pinned Tiny16 and synthetic activity tap",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "input",
+        "Accepted samples",
+        "samples",
+        [
+          "cases",
+          "quiet_full_mode2",
+          "identity",
+          "input_samples"
+        ]
+      ],
+      [
+        "output",
+        "Delivered samples",
+        "samples",
+        [
+          "cases",
+          "quiet_full_mode2",
+          "identity",
+          "output_samples"
+        ]
+      ],
+      [
+        "delay",
+        "Declared pipeline delay",
+        "samples",
+        [
+          "cases",
+          "quiet_full_mode2",
+          "identity",
+          "declared_delay_samples"
+        ]
+      ],
+      [
+        "tail",
+        "Drain frames",
+        "frames",
+        [
+          "cases",
+          "quiet_full_mode2",
+          "identity",
+          "drain_frames"
+        ]
+      ]
+    ],
+    "source": "tiny16"
+  },
+  {
+    "id": "pro.native48-limiter",
+    "name": "Audio Pro Native48 capture control",
+    "report": "native48-control-report.json",
+    "dataset": "pro.native48-limiter-fixture-v1",
+    "label": "48 kHz identity and limiter, synthetic full-scale vector",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "input",
+        "Accepted samples",
+        "samples",
+        [
+          "input_samples"
+        ]
+      ],
+      [
+        "output",
+        "Delivered samples",
+        "samples",
+        [
+          "output_samples"
+        ]
+      ],
+      [
+        "peak",
+        "Observed limited peak",
+        "full scale",
+        [
+          "observed_peak"
+        ]
+      ],
+      [
+        "enhancer-delay",
+        "Identity-stage delay",
+        "samples",
+        [
+          "enhancer",
+          "declared_delay_samples"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.reference-duplex",
+    "name": "Audio Pro Reference-aligned duplex pipeline",
+    "report": "reference-duplex-report.json",
+    "dataset": "pro.reference-duplex-fixture-v1",
+    "label": "Synthetic paired render/capture with echo and overlap controls",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "residual",
+        "Echo-only residual relative to input",
+        "dB",
+        [
+          "cases",
+          "echo_only_duplex_base_mode2",
+          "diagnostics",
+          "echo_residual_db"
+        ]
+      ],
+      [
+        "overlap-gain",
+        "Near-end gain during overlap",
+        "dB",
+        [
+          "cases",
+          "overlap_duplex_base_mode2",
+          "diagnostics",
+          "near_gain_db"
+        ]
+      ],
+      [
+        "delay",
+        "Declared capture-chain delay",
+        "samples",
+        [
+          "cases",
+          "echo_only_duplex_base_mode2",
+          "diagnostics",
+          "declared_delay_samples"
+        ]
+      ],
+      [
+        "paced-p99",
+        "Paced echo-only p99 processing time",
+        "\u00b5s",
+        [
+          "paced_duplex_echo_only",
+          "p99_us"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.room-combined",
+    "name": "Audio Pro Room-treatment pipeline",
+    "report": "room-treatment-report.json",
+    "dataset": "pro.room-combined-fixture-v1",
+    "label": "Strong synthetic reverberation with clean near-end control",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "late-tail",
+        "Late tail reduction",
+        "dB",
+        [
+          "cases",
+          "strong_combined_mode2",
+          "measured",
+          "tail_reduction_late_db"
+        ]
+      ],
+      [
+        "near-gain",
+        "Overlap near-end gain",
+        "dB",
+        [
+          "cases",
+          "strong_combined_mode2",
+          "measured",
+          "near_gain_conflict_overlap_db"
+        ]
+      ],
+      [
+        "transient",
+        "Transient damage",
+        "dB",
+        [
+          "cases",
+          "strong_combined_mode2",
+          "measured",
+          "transient_damage_db"
+        ]
+      ],
+      [
+        "delay",
+        "Declared processing delay",
+        "samples",
+        [
+          "cases",
+          "strong_combined_mode2",
+          "measured",
+          "declared_delay_samples"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.room-wpe",
+    "name": "Audio Pro WPE room-treatment control",
+    "report": "room-treatment-report.json",
+    "dataset": "pro.room-wpe-fixture-v1",
+    "label": "Strong synthetic reverberation with clean near-end control",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "late-tail",
+        "Late tail reduction",
+        "dB",
+        [
+          "cases",
+          "strong_wpe_mode2",
+          "measured",
+          "tail_reduction_late_db"
+        ]
+      ],
+      [
+        "near-gain",
+        "Overlap near-end gain",
+        "dB",
+        [
+          "cases",
+          "strong_wpe_mode2",
+          "measured",
+          "near_gain_conflict_overlap_db"
+        ]
+      ],
+      [
+        "transient",
+        "Transient damage",
+        "dB",
+        [
+          "cases",
+          "strong_wpe_mode2",
+          "measured",
+          "transient_damage_db"
+        ]
+      ],
+      [
+        "delay",
+        "Declared processing delay",
+        "samples",
+        [
+          "cases",
+          "strong_wpe_mode2",
+          "measured",
+          "declared_delay_samples"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.room-suppression",
+    "name": "Audio Pro Blind residual-tail control",
+    "report": "room-treatment-report.json",
+    "dataset": "pro.room-suppression-fixture-v1",
+    "label": "Strong synthetic reverberation with clean near-end control",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "late-tail",
+        "Late tail reduction",
+        "dB",
+        [
+          "cases",
+          "strong_suppression_mode2",
+          "measured",
+          "tail_reduction_late_db"
+        ]
+      ],
+      [
+        "near-gain",
+        "Overlap near-end gain",
+        "dB",
+        [
+          "cases",
+          "strong_suppression_mode2",
+          "measured",
+          "near_gain_conflict_overlap_db"
+        ]
+      ],
+      [
+        "transient",
+        "Transient damage",
+        "dB",
+        [
+          "cases",
+          "strong_suppression_mode2",
+          "measured",
+          "transient_damage_db"
+        ]
+      ],
+      [
+        "delay",
+        "Declared processing delay",
+        "samples",
+        [
+          "cases",
+          "strong_suppression_mode2",
+          "measured",
+          "declared_delay_samples"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.capture-energy-observer",
+    "name": "Audio Pro Adaptive capture with energy observer",
+    "report": "adaptive-capture-report.json",
+    "dataset": "pro.capture-energy-observer-fixture-v1",
+    "label": "Quiet synthetic feature windows and gate fallback",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "missed",
+        "Missed active windows",
+        "windows",
+        [
+          "strata",
+          "quiet_speech",
+          "energy_observer",
+          "false_negative"
+        ]
+      ],
+      [
+        "false-positive",
+        "False activations",
+        "windows",
+        [
+          "strata",
+          "quiet_speech",
+          "energy_observer",
+          "false_positive"
+        ]
+      ],
+      [
+        "reference",
+        "Continuous reference calls",
+        "calls",
+        [
+          "strata",
+          "quiet_speech",
+          "energy_observer",
+          "reference_calls"
+        ]
+      ],
+      [
+        "fallback",
+        "Continuous fallback calls",
+        "calls",
+        [
+          "strata",
+          "quiet_speech",
+          "energy_observer",
+          "continuous_fallback_calls"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.capture-silero-observer",
+    "name": "Audio Pro Adaptive capture with synthetic Silero observer",
+    "report": "adaptive-capture-report.json",
+    "dataset": "pro.capture-silero-observer-fixture-v1",
+    "label": "Quiet synthetic feature windows and gate fallback",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "missed",
+        "Missed active windows",
+        "windows",
+        [
+          "strata",
+          "quiet_speech",
+          "silero_observer",
+          "false_negative"
+        ]
+      ],
+      [
+        "false-positive",
+        "False activations",
+        "windows",
+        [
+          "strata",
+          "quiet_speech",
+          "silero_observer",
+          "false_positive"
+        ]
+      ],
+      [
+        "reference",
+        "Continuous reference calls",
+        "calls",
+        [
+          "strata",
+          "quiet_speech",
+          "silero_observer",
+          "reference_calls"
+        ]
+      ],
+      [
+        "fallback",
+        "Continuous fallback calls",
+        "calls",
+        [
+          "strata",
+          "quiet_speech",
+          "silero_observer",
+          "continuous_fallback_calls"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.playback-source-output-accounting",
+    "name": "Audio Pro Explicit-clock playback pipeline",
+    "report": "playback-pipeline-report.json",
+    "dataset": "pro.playback-source-output-accounting-fixture-v1",
+    "label": "Synthetic explicit-clock Sonic, rate planner and FIFO recipe",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "accepted",
+        "Accepted samples",
+        "samples",
+        [
+          "cases",
+          "source_output_accounting",
+          "trace",
+          "input_samples"
+        ]
+      ],
+      [
+        "emitted",
+        "Emitted samples",
+        "samples",
+        [
+          "cases",
+          "source_output_accounting",
+          "trace",
+          "output_samples"
+        ]
+      ],
+      [
+        "underrun",
+        "Underrun samples",
+        "samples",
+        [
+          "cases",
+          "source_output_accounting",
+          "trace",
+          "underrun_samples"
+        ]
+      ],
+      [
+        "overflow",
+        "FIFO overflows",
+        "events",
+        [
+          "cases",
+          "source_output_accounting",
+          "trace",
+          "overflow_events"
+        ]
+      ],
+      [
+        "rate-max",
+        "Maximum chosen playback rate",
+        "\u00d7",
+        [
+          "cases",
+          "source_output_accounting",
+          "trace",
+          "rate_max"
+        ]
+      ]
+    ],
+    "check": {
+      "failed_checks": []
+    }
+  },
+  {
+    "id": "pro.playback-enforced-slow",
+    "name": "Audio Pro Playback slowdown control",
+    "report": "playback-pipeline-report.json",
+    "dataset": "pro.playback-enforced-slow-fixture-v1",
+    "label": "Synthetic explicit-clock Sonic, rate planner and FIFO recipe",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "accepted",
+        "Accepted samples",
+        "samples",
+        [
+          "cases",
+          "enforced_slow",
+          "trace",
+          "input_samples"
+        ]
+      ],
+      [
+        "emitted",
+        "Emitted samples",
+        "samples",
+        [
+          "cases",
+          "enforced_slow",
+          "trace",
+          "output_samples"
+        ]
+      ],
+      [
+        "underrun",
+        "Underrun samples",
+        "samples",
+        [
+          "cases",
+          "enforced_slow",
+          "trace",
+          "underrun_samples"
+        ]
+      ],
+      [
+        "overflow",
+        "FIFO overflows",
+        "events",
+        [
+          "cases",
+          "enforced_slow",
+          "trace",
+          "overflow_events"
+        ]
+      ],
+      [
+        "rate-max",
+        "Maximum chosen playback rate",
+        "\u00d7",
+        [
+          "cases",
+          "enforced_slow",
+          "trace",
+          "rate_max"
+        ]
+      ]
+    ],
+    "check": {
+      "failed_checks": []
+    }
+  },
+  {
+    "id": "pro.playback-unsafe-fast",
+    "name": "Audio Pro Playback excessive-rate adverse control",
+    "report": "playback-pipeline-report.json",
+    "dataset": "pro.playback-unsafe-fast-fixture-v1",
+    "label": "Synthetic explicit-clock Sonic, rate planner and FIFO recipe",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "accepted",
+        "Accepted samples",
+        "samples",
+        [
+          "cases",
+          "unsafe_fast",
+          "trace",
+          "input_samples"
+        ]
+      ],
+      [
+        "emitted",
+        "Emitted samples",
+        "samples",
+        [
+          "cases",
+          "unsafe_fast",
+          "trace",
+          "output_samples"
+        ]
+      ],
+      [
+        "underrun",
+        "Underrun samples",
+        "samples",
+        [
+          "cases",
+          "unsafe_fast",
+          "trace",
+          "underrun_samples"
+        ]
+      ],
+      [
+        "overflow",
+        "FIFO overflows",
+        "events",
+        [
+          "cases",
+          "unsafe_fast",
+          "trace",
+          "overflow_events"
+        ]
+      ],
+      [
+        "rate-max",
+        "Maximum chosen playback rate",
+        "\u00d7",
+        [
+          "cases",
+          "unsafe_fast",
+          "trace",
+          "rate_max"
+        ]
+      ]
+    ],
+    "check": {
+      "failed_checks": []
+    }
+  },
+  {
+    "id": "pro.service-fixed-scalar",
+    "name": "Audio Pro Multi-stream service scalar control",
+    "report": "service-pipeline-report.json",
+    "dataset": "pro.service-fixed-scalar-fixture-v1",
+    "label": "Synthetic timeline with bounded admission and worker-pool delivery",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "admitted",
+        "Admitted streams",
+        "streams",
+        [
+          "metrics",
+          "fixed_scalar",
+          "admission",
+          "admitted_streams"
+        ]
+      ],
+      [
+        "requested",
+        "Requested streams",
+        "streams",
+        [
+          "metrics",
+          "fixed_scalar",
+          "admission",
+          "requested_streams"
+        ]
+      ],
+      [
+        "fairness",
+        "Minimum to maximum delivered-rate ratio",
+        "per mille",
+        [
+          "metrics",
+          "fixed_scalar",
+          "fairness",
+          "min_max_rate_milli"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.service-fixed-batch-compatible",
+    "name": "Audio Pro Multi-stream service batch fixture",
+    "report": "service-pipeline-report.json",
+    "dataset": "pro.service-fixed-batch-compatible-fixture-v1",
+    "label": "Synthetic timeline with bounded admission and worker-pool delivery",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "admitted",
+        "Admitted streams",
+        "streams",
+        [
+          "metrics",
+          "fixed_batch_compatible",
+          "admission",
+          "admitted_streams"
+        ]
+      ],
+      [
+        "requested",
+        "Requested streams",
+        "streams",
+        [
+          "metrics",
+          "fixed_batch_compatible",
+          "admission",
+          "requested_streams"
+        ]
+      ],
+      [
+        "fairness",
+        "Minimum to maximum delivered-rate ratio",
+        "per mille",
+        [
+          "metrics",
+          "fixed_batch_compatible",
+          "fairness",
+          "min_max_rate_milli"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.service-overload",
+    "name": "Audio Pro Multi-stream service overload control",
+    "report": "service-pipeline-report.json",
+    "dataset": "pro.service-overload-fixture-v1",
+    "label": "Synthetic timeline with bounded admission and worker-pool delivery",
+    "scope": "Synthetic fixture measurements",
+    "metrics": [
+      [
+        "admitted",
+        "Admitted streams",
+        "streams",
+        [
+          "metrics",
+          "overload",
+          "admission",
+          "admitted_streams"
+        ]
+      ],
+      [
+        "requested",
+        "Requested streams",
+        "streams",
+        [
+          "metrics",
+          "overload",
+          "admission",
+          "requested_streams"
+        ]
+      ],
+      [
+        "fairness",
+        "Minimum to maximum delivered-rate ratio",
+        "per mille",
+        [
+          "metrics",
+          "overload",
+          "fairness",
+          "min_max_rate_milli"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.conformance-adaptive-energy-silero",
+    "name": "Audio Pro Adaptive energy/Silero scheduler",
+    "report": "adaptive-energy-silero-sdk-conformance.json",
+    "dataset": "pro.conformance-adaptive-energy-silero-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.conformance-blind-tail",
+    "name": "Audio Pro Blind residual-tail suppressor",
+    "report": "blind-tail-sdk-conformance.json",
+    "dataset": "pro.conformance-blind-tail-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.conformance-highpass",
+    "name": "Audio Pro 160 Hz high-pass filter",
+    "report": "highpass-sdk-conformance.json",
+    "dataset": "pro.conformance-highpass-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.conformance-limiter",
+    "name": "Audio Pro Sample peak limiter",
+    "report": "limiter-sdk-conformance.json",
+    "dataset": "pro.conformance-limiter-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.conformance-native-d2",
+    "name": "Audio Pro D2 rate planner wrapper",
+    "report": "native-d2-sdk-conformance.json",
+    "dataset": "pro.conformance-native-d2-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.conformance-native-mono-wpe",
+    "name": "Audio Pro Native mono WPE provider",
+    "report": "native-mono-wpe-conformance.json",
+    "dataset": "pro.conformance-native-mono-wpe-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.conformance-native-playback",
+    "name": "Audio Pro Native playback executor and FIFO",
+    "report": "native-playback-conformance.json",
+    "dataset": "pro.conformance-native-playback-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.conformance-native-sonic",
+    "name": "Audio Pro Sonic playback engine",
+    "report": "native-sonic-conformance.json",
+    "dataset": "pro.conformance-native-sonic-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.conformance-playback-content-gate",
+    "name": "Audio Pro Playback content gate",
+    "report": "playback-content-gate-sdk-conformance.json",
+    "dataset": "pro.conformance-playback-content-gate-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.conformance-speex-mdf-render-history",
+    "name": "Audio Pro Speex MDF render history wrapper",
+    "report": "speex-mdf-render-history-sdk-conformance.json",
+    "dataset": "pro.conformance-speex-mdf-render-history-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.conformance-speex-ns-activity",
+    "name": "Audio Pro Speex noise suppression and activity",
+    "report": "speex-ns-activity-sdk-conformance.json",
+    "dataset": "pro.conformance-speex-ns-activity-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.conformance-fastenhancer-small-scheduled",
+    "name": "Audio Pro FastEnhancer Small scheduled reference",
+    "report": "fastenhancer-small-scheduled-conformance.json",
+    "dataset": "pro.conformance-fastenhancer-small-scheduled-fixture-v1",
+    "label": "SDK v0 provider conformance checks",
+    "scope": "SDK conformance checks",
+    "metrics": [
+      [
+        "passed",
+        "Checks passed",
+        "checks",
+        [
+          "summary",
+          "pass"
+        ]
+      ],
+      [
+        "failed",
+        "Checks failed",
+        "checks",
+        [
+          "summary",
+          "fail"
+        ]
+      ],
+      [
+        "skipped",
+        "Checks skipped",
+        "checks",
+        [
+          "summary",
+          "skip"
+        ]
+      ]
+    ],
+    "check": {
+      "result": "pass"
+    }
+  },
+  {
+    "id": "pro.silero-v5-scalar",
+    "name": "Audio Pro Silero v5 scalar fixture",
+    "report": "pro.silero-v5-scalar.json",
+    "dataset": "pro.silero-v5-scalar-v1",
+    "label": "Synthetic weights and activity intervals",
+    "scope": "Synthetic fixture checks",
+    "metrics": [
+      [
+        "mmul-events",
+        "Matrix path activity events",
+        "events",
+        [
+          "event_counts",
+          "mmul"
+        ]
+      ],
+      [
+        "fft-events",
+        "FFT path activity events",
+        "events",
+        [
+          "event_counts",
+          "fft"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.silero-v5-accelerate",
+    "name": "Audio Pro Silero v5 accelerate fixture",
+    "report": "pro.silero-v5-accelerate.json",
+    "dataset": "pro.silero-v5-accelerate-v1",
+    "label": "Synthetic weights and activity intervals",
+    "scope": "Synthetic fixture checks",
+    "metrics": [
+      [
+        "mmul-events",
+        "Matrix path activity events",
+        "events",
+        [
+          "event_counts",
+          "mmul"
+        ]
+      ],
+      [
+        "fft-events",
+        "FFT path activity events",
+        "events",
+        [
+          "event_counts",
+          "fft"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.fastenhancer-shared-f32",
+    "name": "Audio Pro Shared FastEnhancer f32 mechanics",
+    "report": "pro.fastenhancer-shared-f32.json",
+    "dataset": "pro.fastenhancer-shared-f32-v1",
+    "label": "Model-free native fixture controls",
+    "scope": "Synthetic fixture checks",
+    "metrics": [
+      [
+        "controls",
+        "Exact controls matched",
+        "checks",
+        [
+          "controls"
+        ]
+      ],
+      [
+        "files",
+        "Pinned files verified",
+        "files",
+        [
+          "files"
+        ]
+      ],
+      [
+        "repeats",
+        "Matching repeats",
+        "runs",
+        [
+          "repeats"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.dpdfnet-scheduling",
+    "name": "Audio Pro DPDFNet scheduling fixture",
+    "report": "pro.dpdfnet-scheduling.json",
+    "dataset": "pro.dpdfnet-scheduling-v1",
+    "label": "Model-free scheduled runtime fixture",
+    "scope": "Synthetic fixture checks",
+    "metrics": [
+      [
+        "schedule-parity",
+        "Pinned scheduling keys matched",
+        "keys",
+        [
+          "matched"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pro.engine-contract",
+    "name": "Audio Pro Engine foundation, admission, transitions and batching",
+    "report": "pro.engine-contract.json",
+    "dataset": "pro.engine-contract-v1",
+    "label": "Model-free native fixture controls",
+    "scope": "Synthetic fixture checks",
+    "metrics": [
+      [
+        "passed",
+        "Engine fixture suites passed",
+        "suites",
+        [
+          "passed"
+        ]
+      ]
+    ]
+  }
+]
